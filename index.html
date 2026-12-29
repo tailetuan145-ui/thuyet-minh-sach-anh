@@ -61,15 +61,15 @@
     <audio id="narrationAudio" preload="metadata"></audio>
 
     <!-- =================================================================
-         HEADER: Huy hiệu, Tiêu đề, Mục lục 56 trang, Nhạc nền & Tiến trình
+         COMPACT HEADER: Huy hiệu, Tiêu đề, Mục lục 56 trang, Nhạc nền & Tiến trình
          ================================================================= -->
-    <header class="sticky top-0 z-40 bg-police-deep/95 backdrop-blur-md border-b border-gold-base/35 shadow-2xl">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 sm:gap-3">
+    <header class="sticky top-0 z-40 bg-police-deep/95 backdrop-blur-md border-b border-gold-base/35 shadow-xl shrink-0">
+        <div class="max-w-[1520px] mx-auto px-3 sm:px-5 py-2">
+            <div class="flex items-center justify-between gap-2 sm:gap-3">
                 <!-- Emblem & Title -->
-                <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-11 h-11 sm:w-14 sm:h-14 shrink-0 rounded-full bg-gradient-to-b from-crimson-base to-crimson-dark border-2 border-gold-base flex items-center justify-center shadow-lg relative overflow-hidden">
-                        <svg viewBox="0 0 100 100" class="w-8 h-8 sm:w-9 sm:h-9" aria-hidden="true">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full bg-gradient-to-b from-crimson-base to-crimson-dark border-2 border-gold-base flex items-center justify-center shadow-lg">
+                        <svg viewBox="0 0 100 100" class="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true">
                             <circle cx="50" cy="50" r="45" fill="none" stroke="#F3E5AB" stroke-width="2" stroke-dasharray="4 3"/>
                             <path d="M22,72 C15,50 22,25 42,15" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/>
                             <path d="M78,72 C85,50 78,25 58,15" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/>
@@ -77,184 +77,162 @@
                         </svg>
                     </div>
                     <div class="min-w-0">
-                        <p class="text-[10px] sm:text-xs uppercase tracking-[0.16em] text-gold-light font-semibold truncate">
-                            Cuộc thi tìm hiểu truyền thống lực lượng
-                        </p>
-                        <h1 class="font-serif text-xs sm:text-base lg:text-lg xl:text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold-base to-gold-light leading-tight">
-                            75 NĂM NGÀY TRUYỀN THỐNG VĂN PHÒNG CƠ QUAN CẢNH SÁT ĐIỀU TRA
+                        <h1 class="font-serif text-[11px] sm:text-sm lg:text-base font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold-base to-gold-light leading-tight truncate">
+                            75 NĂM NGÀY TRUYỀN THỐNG VĂN PHÒNG CQCSĐT
                         </h1>
+                        <p class="hidden sm:block text-[10px] text-gold-light/75 truncate">
+                            <span id="progressLabel">Trang 01/56</span> · <span id="progressPercent" class="font-semibold text-gold-light">2%</span>
+                        </p>
                     </div>
                 </div>
 
                 <!-- Header Controls -->
-                <div class="flex items-center flex-wrap gap-2 self-end md:self-center shrink-0">
-                    <button id="openIndexBtn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-police-base hover:bg-police-light border border-gold-base/45 hover:border-gold-light text-[11px] sm:text-xs font-semibold text-gold-light transition shadow-md">
-                        <i data-lucide="layout-grid" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
-                        <span>Mục lục 56 trang</span>
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button id="openIndexBtn" type="button" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-police-base hover:bg-police-light border border-gold-base/45 hover:border-gold-light text-[11px] sm:text-xs font-semibold text-gold-light transition shadow">
+                        <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Mục lục 56 trang</span>
+                        <span class="sm:hidden">Mục lục</span>
                     </button>
 
-                    <button id="toggleBgmBtn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-police-base hover:bg-police-light border border-gold-base/40 hover:border-gold-light text-[11px] sm:text-xs font-medium text-gold-light transition shadow-md" title="Bật/tắt nhạc nền bảo tàng">
-                        <span id="bgmIconSlot" class="inline-flex"><i data-lucide="volume-x" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i></span>
-                        <span id="bgmLabel" class="hidden sm:inline">Nhạc nền: Tắt</span>
+                    <button id="toggleBgmBtn" type="button" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-police-base hover:bg-police-light border border-gold-base/40 hover:border-gold-light text-[11px] sm:text-xs font-medium text-gold-light transition shadow" title="Bật/tắt nhạc nền bảo tàng">
+                        <span id="bgmIconSlot" class="inline-flex"><i data-lucide="volume-x" class="w-3.5 h-3.5"></i></span>
+                        <span id="bgmLabel" class="hidden md:inline">Nhạc nền: Tắt</span>
                     </button>
 
-                    <span id="pageCounterBadge" class="px-3 py-1.5 rounded-full bg-crimson-base/85 border border-gold-base/55 text-[11px] font-bold tracking-wider text-gold-light shadow-md whitespace-nowrap">
+                    <span id="pageCounterBadge" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-crimson-base/90 border border-gold-base/55 text-[10px] sm:text-[11px] font-bold tracking-wider text-gold-light shadow whitespace-nowrap">
                         TRANG 01 / 56
                     </span>
                 </div>
             </div>
+        </div>
 
-            <!-- Exhibition Progress Bar (pageNumber / 56) -->
-            <div class="mt-2.5 pt-1">
-                <div class="flex items-center justify-between gap-2 text-[11px] text-gold-light/85 mb-1">
-                    <span id="progressLabel" class="truncate">Trang 01/56</span>
-                    <span id="progressPercent" class="font-semibold shrink-0">2%</span>
-                </div>
-                <div class="w-full h-1.5 bg-police-dark rounded-full overflow-hidden border border-gold-base/20">
-                    <div id="progressBar" class="h-full bg-gradient-to-r from-gold-dark via-gold-base to-gold-light transition-all duration-500 ease-out" style="width: 2%"></div>
-                </div>
-            </div>
+        <!-- Ultra-slim Gold Progress Bar along Header bottom edge -->
+        <div class="w-full h-1 bg-police-dark overflow-hidden">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-gold-dark via-gold-base to-gold-light transition-all duration-500 ease-out" style="width: 2%"></div>
         </div>
     </header>
 
     <!-- =================================================================
-         MAIN CONTENT
+         UNIFIED ALL-IN-ONE EXHIBITION FRAME (Image + Controls + Transcript)
          ================================================================= -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8">
+    <main class="flex-1 w-full max-w-[1520px] mx-auto px-2 sm:px-4 lg:px-5 py-2.5 sm:py-3.5 flex flex-col">
 
-        <!-- Page Title Banner -->
-        <section class="text-center mb-6 sm:mb-8 relative">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-crimson-base/45 border border-gold-base/45 text-gold-light text-[11px] sm:text-xs uppercase tracking-widest mb-2.5">
-                <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
-                <span id="pageBadgeText">Trang bìa</span>
-            </div>
-            <h2 id="pageTitle" class="font-serif text-xl sm:text-3xl lg:text-4xl font-bold text-parchment-base tracking-wide max-w-4xl mx-auto leading-snug">
-                Đang tải triển lãm...
-            </h2>
-            <div class="flex items-center justify-center gap-3 mt-2.5 sm:mt-3">
-                <span class="w-12 sm:w-24 h-px bg-gradient-to-r from-transparent to-gold-base"></span>
-                <i data-lucide="star" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-base fill-gold-base"></i>
-                <span class="w-12 sm:w-24 h-px bg-gradient-to-l from-transparent to-gold-base"></span>
-            </div>
-            <p id="pageSubtitle" class="text-xs sm:text-sm text-parchment-dark/80 max-w-3xl mx-auto mt-2 leading-relaxed">
-                Vui lòng chờ trong giây lát...
-            </p>
-        </section>
+        <div id="unifiedStage" class="unified-stage relative flex-1 grid grid-cols-1 lg:grid-cols-12 rounded-2xl bg-police-deep/95 overflow-hidden">
+            <div class="corner-ornament corner-tl"></div>
+            <div class="corner-ornament corner-tr"></div>
+            <div class="corner-ornament corner-bl"></div>
+            <div class="corner-ornament corner-br"></div>
 
-        <!-- =============================================================
-             BOOK PAGE VIEWER with Flanking Prev / Next Controls
-             ============================================================= -->
-        <section class="mb-8 sm:mb-10" aria-label="Khung trưng bày trang sách ảnh">
-            <div class="flex items-center justify-center gap-3 lg:gap-5">
+            <!-- =========================================================
+                 LEFT PANE: Title Strip + Book Page Image + Nav Arrows
+                 ========================================================= -->
+            <section class="lg:col-span-7 xl:col-span-8 flex flex-col min-w-0 min-h-0 p-2.5 sm:p-3.5 lg:border-r lg:border-gold-base/25" aria-label="Khung trưng bày trang sách ảnh">
 
-                <!-- DESKTOP: Previous Page Button -->
-                <button id="prevPageDesktop" type="button" class="nav-arrow-btn hidden md:flex flex-col items-center justify-center w-14 lg:w-16 h-28 lg:h-32 rounded-2xl shrink-0" title="Trang trước (Phím ←)" aria-label="Trang trước">
-                    <i data-lucide="chevron-left" class="w-7 h-7"></i>
-                    <span class="text-[10px] uppercase tracking-wider font-bold mt-1">Trước</span>
-                </button>
-
-                <!-- Book Page Museum Frame -->
-                <div id="bookFrameContainer" class="page-frame-card relative w-full max-w-4xl rounded-2xl bg-police-deep/95 p-2.5 sm:p-4">
-                    <div class="corner-ornament corner-tl"></div>
-                    <div class="corner-ornament corner-tr"></div>
-                    <div class="corner-ornament corner-bl"></div>
-                    <div class="corner-ornament corner-br"></div>
-
-                    <!-- Top Bar Inside Frame -->
-                    <div class="flex items-center justify-between gap-2 mb-2 px-1">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-gold-base flex items-center gap-1.5 truncate">
-                            <span class="w-2 h-2 rounded-full bg-gold-base shrink-0"></span>
-                            <span id="frameLabel" class="truncate">Tư liệu trang 01 / 56</span>
-                        </span>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <button id="copyLinkBtn" type="button" class="px-2 py-1 rounded bg-police-base hover:bg-police-light border border-gold-base/30 text-[11px] text-gold-light transition flex items-center gap-1" title="Sao chép liên kết trang này (dùng tạo mã QR)">
-                                <span id="copyLinkIconSlot" class="inline-flex"><i data-lucide="qr-code" class="w-3.5 h-3.5"></i></span>
-                                <span id="copyLinkText" class="hidden sm:inline">Link QR</span>
-                            </button>
-                            <button id="zoomBtn" type="button" class="px-2 py-1 rounded bg-police-base hover:bg-police-light border border-gold-base/30 text-[11px] text-gold-light transition flex items-center gap-1" title="Phóng to xem chi tiết toàn màn hình">
-                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                                <span class="hidden sm:inline">Phóng to</span>
-                            </button>
+                <!-- Compact Title Strip -->
+                <div class="flex items-start justify-between gap-2 pb-2 mb-2 border-b border-gold-base/20 shrink-0">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2 flex-wrap mb-0.5">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-crimson-base/55 border border-gold-base/45 text-gold-light text-[10px] font-semibold uppercase tracking-wider">
+                                <i data-lucide="landmark" class="w-3 h-3"></i>
+                                <span id="pageBadgeText">Trang bìa</span>
+                            </span>
+                            <span id="frameLabel" class="text-[10px] uppercase tracking-wider text-gold-base/85 font-semibold truncate">
+                                Tư liệu 01 / 56
+                            </span>
                         </div>
+                        <h2 id="pageTitle" class="font-serif text-base sm:text-xl font-bold text-parchment-base leading-snug line-clamp-2">
+                            Đang tải triển lãm...
+                        </h2>
+                        <p id="pageSubtitle" class="text-[11px] sm:text-xs text-parchment-dark/75 mt-0.5 line-clamp-1">
+                            Vui lòng chờ trong giây lát...
+                        </p>
                     </div>
 
-                    <!-- Book Page Image Viewport -->
-                    <div id="pageImageViewport" class="relative w-full aspect-[2000/1414] rounded-xl overflow-hidden border border-gold-base/45 bg-police-dark cursor-zoom-in group select-none">
+                    <!-- Quick Actions: QR Link & Zoom -->
+                    <div class="flex items-center gap-1.5 shrink-0 pt-0.5">
+                        <button id="copyLinkBtn" type="button" class="px-2 py-1.5 rounded-lg bg-police-base hover:bg-police-light border border-gold-base/35 text-[11px] text-gold-light transition flex items-center gap-1" title="Sao chép liên kết trang này (dùng tạo mã QR)">
+                            <span id="copyLinkIconSlot" class="inline-flex"><i data-lucide="qr-code" class="w-3.5 h-3.5"></i></span>
+                            <span id="copyLinkText" class="hidden sm:inline">Link QR</span>
+                        </button>
+                        <button id="zoomBtn" type="button" class="px-2 py-1.5 rounded-lg bg-police-base hover:bg-police-light border border-gold-base/35 text-[11px] text-gold-light transition flex items-center gap-1" title="Phóng to xem chi tiết toàn màn hình">
+                            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                            <span class="hidden sm:inline">Phóng to</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Image Stage with Floating Prev / Next Buttons -->
+                <div class="relative flex-1 min-h-[220px] flex items-center justify-center rounded-xl overflow-hidden border border-gold-base/40 bg-police-dark">
+
+                    <!-- DESKTOP: Overlay Previous Arrow -->
+                    <button id="prevPageDesktop" type="button" class="nav-arrow-overlay hidden md:flex items-center justify-center left-2" title="Trang trước (Phím ←)" aria-label="Trang trước">
+                        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                    </button>
+
+                    <!-- Clickable Image Viewport -->
+                    <div id="pageImageViewport" class="relative w-full h-full flex items-center justify-center cursor-zoom-in group select-none aspect-[2000/1414] lg:aspect-auto">
                         <img id="pageImage" src="" alt="" class="page-image-transition w-full h-full object-contain bg-police-dark">
 
                         <!-- Missing Image Fallback -->
                         <div id="pageImageFallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-police-base/70 to-police-dark">
-                            <div class="w-16 h-16 rounded-full bg-crimson-base/40 border border-gold-base/50 flex items-center justify-center mb-3">
-                                <i data-lucide="image-off" class="w-8 h-8 text-gold-light"></i>
+                            <div class="w-14 h-14 rounded-full bg-crimson-base/40 border border-gold-base/50 flex items-center justify-center mb-2.5">
+                                <i data-lucide="image-off" class="w-7 h-7 text-gold-light"></i>
                             </div>
-                            <p class="font-serif text-lg sm:text-xl font-bold text-gold-light">Chưa có ảnh cho trang này</p>
-                            <p id="missingImagePath" class="text-xs text-parchment-dark/80 mt-2 font-mono bg-police-dark/80 px-3 py-1 rounded border border-gold-base/25"></p>
-                            <p class="text-xs text-parchment-dark/70 mt-2 max-w-md">
-                                Hãy chép ảnh tương ứng vào thư mục <code class="text-gold-light">assets/pages/</code> hoặc cập nhật đường dẫn <code class="text-gold-light">pageImage</code> trong <code class="text-gold-light">data/pages.js</code>.
-                            </p>
+                            <p class="font-serif text-base sm:text-lg font-bold text-gold-light">Chưa có ảnh cho trang này</p>
+                            <p id="missingImagePath" class="text-[11px] text-parchment-dark/80 mt-1.5 font-mono bg-police-dark/80 px-3 py-1 rounded border border-gold-base/25"></p>
                         </div>
 
                         <!-- Subtle Hover Zoom Pill -->
-                        <div class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 hidden sm:flex items-center gap-1.5 absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-police-dark/85 border border-gold-base/50 text-[11px] font-medium text-gold-light shadow-lg">
-                            <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
-                            <span>Nhấn để phóng to toàn màn hình</span>
+                        <div class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 hidden sm:flex items-center gap-1.5 absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-police-dark/85 border border-gold-base/50 text-[10px] font-medium text-gold-light shadow-lg">
+                            <i data-lucide="zoom-in" class="w-3 h-3"></i>
+                            <span>Nhấn để phóng to</span>
                         </div>
                     </div>
 
-                    <!-- Mobile Navigation & Quick Hints Bar -->
-                    <div class="mt-3 flex items-center justify-between gap-2 md:hidden">
-                        <button id="prevPageMobile" type="button" class="nav-arrow-btn flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold">
-                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                            <span>Trang trước</span>
-                        </button>
-                        <button id="mobileIndexBtn" type="button" class="px-3 py-2.5 rounded-xl bg-police-dark border border-gold-base/40 text-gold-light text-xs font-semibold flex items-center gap-1.5">
-                            <i data-lucide="list" class="w-4 h-4"></i>
-                            <span id="mobileCounter">01/56</span>
-                        </button>
-                        <button id="nextPageMobile" type="button" class="nav-arrow-btn flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold">
-                            <span>Trang sau</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-
-                    <!-- Desktop subtle keyboard hint bar -->
-                    <div class="hidden md:flex items-center justify-between mt-3 pt-2 border-t border-gold-base/15 text-[11px] text-parchment-dark/65">
-                        <div class="flex items-center gap-3">
-                            <span class="flex items-center gap-1"><kbd class="kbd-hint">←</kbd> Trang trước</span>
-                            <span class="flex items-center gap-1"><kbd class="kbd-hint">→</kbd> Trang sau</span>
-                            <span class="flex items-center gap-1"><kbd class="kbd-hint">Space</kbd> Phát / Tạm dừng</span>
-                        </div>
-                        <span class="italic">Nhấn vào ảnh để xem phóng to độ phân giải cao</span>
-                    </div>
+                    <!-- DESKTOP: Overlay Next Arrow -->
+                    <button id="nextPageDesktop" type="button" class="nav-arrow-overlay hidden md:flex items-center justify-center right-2" title="Trang sau (Phím →)" aria-label="Trang sau">
+                        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                    </button>
                 </div>
 
-                <!-- DESKTOP: Next Page Button -->
-                <button id="nextPageDesktop" type="button" class="nav-arrow-btn hidden md:flex flex-col items-center justify-center w-14 lg:w-16 h-28 lg:h-32 rounded-2xl shrink-0" title="Trang sau (Phím →)" aria-label="Trang sau">
-                    <i data-lucide="chevron-right" class="w-7 h-7"></i>
-                    <span class="text-[10px] uppercase tracking-wider font-bold mt-1">Sau</span>
-                </button>
-            </div>
-        </section>
+                <!-- Mobile Navigation Bar -->
+                <div class="mt-2.5 flex items-center justify-between gap-2 md:hidden shrink-0">
+                    <button id="prevPageMobile" type="button" class="nav-arrow-btn flex-1 flex items-center justify-center gap-1 py-2 px-2.5 rounded-xl text-xs font-bold">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        <span>Trước</span>
+                    </button>
+                    <button id="mobileIndexBtn" type="button" class="px-3 py-2 rounded-xl bg-police-dark border border-gold-base/40 text-gold-light text-xs font-semibold flex items-center gap-1.5">
+                        <i data-lucide="list" class="w-3.5 h-3.5"></i>
+                        <span id="mobileCounter">01/56</span>
+                    </button>
+                    <button id="nextPageMobile" type="button" class="nav-arrow-btn flex-1 flex items-center justify-center gap-1 py-2 px-2.5 rounded-xl text-xs font-bold">
+                        <span>Sau</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
 
-        <!-- =============================================================
-             PRESENTER AUDIO STUDIO & TRANSCRIPT SECTION
-             ============================================================= -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+                <!-- Desktop subtle keyboard hints -->
+                <div class="hidden md:flex items-center justify-between mt-2 text-[10px] text-parchment-dark/60 shrink-0">
+                    <div class="flex items-center gap-3">
+                        <span class="flex items-center gap-1"><kbd class="kbd-hint">←</kbd> Trước</span>
+                        <span class="flex items-center gap-1"><kbd class="kbd-hint">→</kbd> Sau</span>
+                        <span class="flex items-center gap-1"><kbd class="kbd-hint">Space</kbd> Phát / Dừng</span>
+                    </div>
+                    <span class="italic">Nhấn vào ảnh để xem phóng to toàn màn hình</span>
+                </div>
+            </section>
 
-            <!-- LEFT: Presenter Card & Professional MP3 Audio Player -->
-            <div class="lg:col-span-5 bg-gradient-to-br from-police-base to-police-deep border border-gold-base/45 rounded-2xl p-5 sm:p-6 shadow-2xl relative overflow-hidden">
-                <div class="corner-ornament corner-tl"></div>
-                <div class="corner-ornament corner-tr"></div>
-                <div class="corner-ornament corner-bl"></div>
-                <div class="corner-ornament corner-br"></div>
+            <!-- =========================================================
+                 RIGHT PANE: Presenter + Controls + Full Transcript (ALL IN ONE!)
+                 ========================================================= -->
+            <aside class="lg:col-span-5 xl:col-span-4 flex flex-col min-w-0 min-h-0 p-2.5 sm:p-3.5 bg-gradient-to-b from-police-base/35 to-police-dark/55 border-t lg:border-t-0 border-gold-base/25" aria-label="Bảng điều khiển thuyết minh và kịch bản">
 
-                <div class="flex flex-col items-center text-center gap-4">
-                    <!-- Avatar Container with Gold Speaking Ring -->
-                    <div class="relative group">
-                        <div id="avatarRing" class="w-32 h-32 sm:w-40 sm:h-40 rounded-full p-1 bg-gradient-to-b from-gold-light via-gold-base to-gold-dark shadow-xl transition-all duration-300">
+                <!-- 1. Compact Presenter Row + Live Waveform -->
+                <div class="flex items-center gap-3 pb-2.5 mb-2.5 border-b border-gold-base/20 shrink-0">
+                    <div class="relative shrink-0">
+                        <div id="avatarRing" class="w-14 h-14 rounded-full p-0.5 bg-gradient-to-b from-gold-light via-gold-base to-gold-dark shadow-lg transition-all duration-300">
                             <div class="w-full h-full rounded-full overflow-hidden bg-police-dark relative flex items-center justify-center">
                                 <img id="presenterImg" src="" alt="Đại uý Nguyễn Phan Hiền Anh" class="w-full h-full object-cover hidden">
-                                <!-- Stylized SVG Portrait of Female Police Captain -->
                                 <svg id="presenterSvg" viewBox="0 0 200 200" class="w-full h-full" aria-label="Chân dung minh họa Đại uý Nguyễn Phan Hiền Anh">
                                     <defs>
                                         <radialGradient id="bgGlow" cx="50%" cy="40%" r="60%">
@@ -263,15 +241,11 @@
                                         </radialGradient>
                                     </defs>
                                     <rect width="200" height="200" fill="url(#bgGlow)"/>
-                                    <!-- Police Uniform Jacket -->
                                     <path d="M35,200 C35,148 65,134 100,134 C135,134 165,148 165,200 Z" fill="#1E422F" stroke="#0d1f15" stroke-width="1"/>
-                                    <!-- Uniform Shirt & Red Tie -->
                                     <polygon points="100,136 86,162 100,178 114,162" fill="#e6ebd8"/>
                                     <polygon points="96,154 104,154 102,188 100,194 98,188" fill="#8B1E1E"/>
-                                    <!-- Jacket Lapels -->
                                     <path d="M100,168 L74,142 L68,162 L92,188 Z" fill="#173324"/>
                                     <path d="M100,168 L126,142 L132,162 L108,188 Z" fill="#173324"/>
-                                    <!-- Shoulder Boards (Đại uý: 4 sao 1 gạch) -->
                                     <g transform="rotate(-14 60 144)">
                                         <rect x="44" y="138" width="32" height="11" rx="2" fill="#8B1E1E" stroke="#D4AF37" stroke-width="1"/>
                                         <line x1="65" y1="138" x2="65" y2="149" stroke="#F3E5AB" stroke-width="2"/>
@@ -288,11 +262,8 @@
                                         <circle cx="144" cy="145.5" r="1.8" fill="#F3E5AB"/>
                                         <circle cx="139.5" cy="143.5" r="1.8" fill="#F3E5AB"/>
                                     </g>
-                                    <!-- Hair (Back) -->
                                     <path d="M62,102 C56,50 144,50 138,102 C138,125 130,136 122,138 L78,138 C70,136 62,125 62,102 Z" fill="#181210"/>
-                                    <!-- Neck -->
                                     <rect x="89" y="114" width="22" height="24" rx="8" fill="#f3d2b8"/>
-                                    <!-- Face -->
                                     <ellipse cx="100" cy="96" rx="29" ry="34" fill="#f7dac4"/>
                                     <ellipse cx="83" cy="103" rx="6" ry="3" fill="#e89a8d" opacity="0.35"/>
                                     <ellipse cx="117" cy="103" rx="6" ry="3" fill="#e89a8d" opacity="0.35"/>
@@ -306,9 +277,7 @@
                                     <path d="M106,86 Q112,83 119,86" fill="none" stroke="#261914" stroke-width="1.8" stroke-linecap="round"/>
                                     <path d="M100,95 L98.5,103 L101.5,103" fill="none" stroke="#d8ab8e" stroke-width="1.4" stroke-linecap="round"/>
                                     <path d="M90,111 Q100,119 110,111" fill="none" stroke="#a64b4b" stroke-width="2.4" stroke-linecap="round"/>
-                                    <!-- Hair (Front) -->
                                     <path d="M70,84 C74,60 126,60 130,84 C118,74 102,70 86,78 Z" fill="#1d1613"/>
-                                    <!-- Police Cap -->
                                     <path d="M63,68 Q100,52 137,68 L131,52 Q100,40 69,52 Z" fill="#1E422F" stroke="#D4AF37" stroke-width="1"/>
                                     <rect x="65" y="65" width="70" height="7" rx="2" fill="#8B1E1E" stroke="#D4AF37" stroke-width="0.8"/>
                                     <circle cx="100" cy="59" r="5" fill="#F3E5AB" stroke="#8B1E1E" stroke-width="1.2"/>
@@ -316,175 +285,136 @@
                                 </svg>
                             </div>
                         </div>
-
-                        <!-- Upload Custom Portrait Button -->
-                        <label class="absolute bottom-1 right-1 w-9 h-9 rounded-full bg-gold-base hover:bg-gold-light text-police-dark flex items-center justify-center shadow-lg cursor-pointer transition border-2 border-police-dark" title="Tải ảnh chân dung Đại uý Hiền Anh thật">
-                            <i data-lucide="camera" class="w-4 h-4"></i>
+                        <label class="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-gold-base hover:bg-gold-light text-police-dark flex items-center justify-center shadow cursor-pointer transition border border-police-dark" title="Đổi ảnh chân dung Đại uý Hiền Anh">
+                            <i data-lucide="camera" class="w-3 h-3"></i>
                             <input id="presenterUploadInput" type="file" accept="image/*" class="hidden">
                         </label>
                     </div>
 
-                    <!-- Presenter Name & Title -->
-                    <div>
-                        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-crimson-base/75 border border-gold-base/50 text-[11px] font-semibold text-gold-light uppercase tracking-wider mb-1.5">
-                            Thuyết minh viên Triển lãm
-                        </div>
-                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-gold-light">
+                    <div class="min-w-0 flex-1">
+                        <p class="text-[10px] uppercase tracking-wider text-gold-base font-semibold">Thuyết minh viên</p>
+                        <h3 class="font-serif text-sm sm:text-base font-bold text-gold-light truncate">
                             Đại uý Nguyễn Phan Hiền Anh
                         </h3>
-                        <p class="text-xs text-parchment-dark/80 mt-0.5">
-                            Văn phòng Cơ quan Cảnh sát Điều tra
-                        </p>
+                        <!-- Compact Waveform Status -->
+                        <div id="waveformBox" class="inline-flex items-center gap-1 h-5 mt-0.5 px-2.5 rounded-full bg-police-dark/80 border border-gold-base/25 max-w-full">
+                            <span class="wave-bar w-0.5 h-1.5 bg-gold-base rounded-full transition-all"></span>
+                            <span class="wave-bar w-0.5 h-1.5 bg-gold-light rounded-full transition-all"></span>
+                            <span class="wave-bar w-0.5 h-1.5 bg-gold-base rounded-full transition-all"></span>
+                            <span class="wave-bar w-0.5 h-1.5 bg-gold-light rounded-full transition-all"></span>
+                            <span class="wave-bar w-0.5 h-1.5 bg-gold-base rounded-full transition-all"></span>
+                            <span id="speakingStatus" class="text-[10px] text-gold-light/90 ml-1 font-medium truncate">Sẵn sàng thuyết minh</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Compact Audio Controls Box -->
+                <div class="bg-police-dark/70 border border-gold-base/25 rounded-xl p-2.5 sm:p-3 space-y-2.5 mb-2.5 shrink-0">
+                    <!-- Seek Bar & Times -->
+                    <div>
+                        <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" class="audio-seek" aria-label="Thanh tua thời gian thuyết minh" disabled>
+                        <div class="flex items-center justify-between text-[10px] font-mono text-gold-light/85 mt-1">
+                            <span id="currentTimeLabel">00:00</span>
+                            <span id="audioSourceTag" class="font-sans uppercase tracking-wider text-parchment-dark/65">Audio MP3</span>
+                            <span id="durationLabel">00:00</span>
+                        </div>
                     </div>
 
-                    <!-- Live Audio Waveform Indicator -->
-                    <div id="waveformBox" class="flex items-center justify-center gap-1.5 h-8 px-5 rounded-full bg-police-dark/75 border border-gold-base/25">
-                        <span class="wave-bar w-1 h-1.5 bg-gold-base rounded-full transition-all"></span>
-                        <span class="wave-bar w-1 h-1.5 bg-gold-light rounded-full transition-all"></span>
-                        <span class="wave-bar w-1 h-1.5 bg-gold-base rounded-full transition-all"></span>
-                        <span class="wave-bar w-1 h-1.5 bg-gold-light rounded-full transition-all"></span>
-                        <span class="wave-bar w-1 h-1.5 bg-gold-base rounded-full transition-all"></span>
-                        <span id="speakingStatus" class="text-[11px] text-gold-light/90 ml-2 font-medium">Sẵn sàng thuyết minh</span>
+                    <!-- Play/Pause + Restart Row -->
+                    <div class="flex items-center gap-2">
+                        <button id="playBtn" type="button" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-gradient-to-r from-gold-dark via-gold-base to-gold-dark hover:from-gold-base hover:to-gold-light text-police-dark font-bold text-xs sm:text-sm shadow transition transform active:scale-95 whitespace-nowrap">
+                            <span id="playIconSlot" class="inline-flex"><i data-lucide="play" class="w-4 h-4 fill-police-dark"></i></span>
+                            <span id="playBtnText">Phát thuyết minh</span>
+                        </button>
+                        <button id="restartBtn" type="button" class="flex items-center justify-center gap-1 px-3 py-2 rounded-lg bg-police-base/80 hover:bg-police-light border border-gold-base/40 text-gold-light text-xs font-semibold transition whitespace-nowrap" title="Đọc lại từ đầu">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>Đọc lại</span>
+                        </button>
                     </div>
 
-                    <!-- Audio MP3 Player Controls -->
-                    <div class="w-full space-y-3 pt-3 border-t border-gold-base/25">
-
-                        <!-- Seek Bar & Duration -->
-                        <div class="bg-police-dark/65 px-3.5 py-2.5 rounded-xl border border-gold-base/20">
-                            <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" class="audio-seek" aria-label="Thanh tua thời gian thuyết minh" disabled>
-                            <div class="flex items-center justify-between text-[11px] font-mono text-gold-light/85 mt-1.5">
-                                <span id="currentTimeLabel">00:00</span>
-                                <span id="audioSourceTag" class="text-[10px] font-sans uppercase tracking-wider text-parchment-dark/65">Audio MP3</span>
-                                <span id="durationLabel">00:00</span>
-                            </div>
+                    <!-- Speed & Auto-Next Row -->
+                    <div class="flex items-center justify-between gap-2 flex-wrap pt-1 border-t border-gold-base/15">
+                        <div class="flex items-center gap-0.5 bg-police-deep/90 rounded-lg p-0.5 border border-gold-base/20">
+                            <button type="button" class="rate-btn px-1.5 py-0.5 rounded text-[11px] font-semibold transition text-parchment-dark/80 hover:text-gold-light" data-rate="0.9">0.9x</button>
+                            <button type="button" class="rate-btn px-1.5 py-0.5 rounded text-[11px] font-semibold transition bg-gold-base text-police-dark" data-rate="1.0">1.0x</button>
+                            <button type="button" class="rate-btn px-1.5 py-0.5 rounded text-[11px] font-semibold transition text-parchment-dark/80 hover:text-gold-light" data-rate="1.2">1.2x</button>
+                            <button type="button" class="rate-btn px-1.5 py-0.5 rounded text-[11px] font-semibold transition text-parchment-dark/80 hover:text-gold-light" data-rate="1.5">1.5x</button>
                         </div>
 
-                        <!-- Main Buttons: Play/Pause & Restart -->
-                        <div class="flex items-center justify-center gap-2.5">
-                            <button id="playBtn" type="button" class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold-dark via-gold-base to-gold-dark hover:from-gold-base hover:to-gold-light text-police-dark font-bold text-sm shadow-lg transition transform active:scale-95">
-                                <span id="playIconSlot" class="inline-flex"><i data-lucide="play" class="w-4 h-4 fill-police-dark"></i></span>
-                                <span id="playBtnText">Phát thuyết minh</span>
-                            </button>
-                            <button id="restartBtn" type="button" class="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-police-dark hover:bg-police-light border border-gold-base/40 text-gold-light text-sm font-medium transition" title="Đọc lại từ đầu">
-                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                                <span>Đọc lại</span>
-                            </button>
-                        </div>
-
-                        <!-- Playback Speed Selector -->
-                        <div class="flex items-center justify-between bg-police-dark/60 px-3.5 py-2 rounded-xl border border-gold-base/20">
-                            <span class="text-xs text-parchment-dark/80 flex items-center gap-1.5">
-                                <i data-lucide="gauge" class="w-3.5 h-3.5 text-gold-base"></i>
-                                Tốc độ phát
-                            </span>
-                            <div class="flex items-center gap-1">
-                                <button type="button" class="rate-btn px-2 py-1 rounded text-xs font-semibold transition text-parchment-dark/80 hover:text-gold-light" data-rate="0.9">0.9x</button>
-                                <button type="button" class="rate-btn px-2 py-1 rounded text-xs font-semibold transition bg-gold-base text-police-dark" data-rate="1.0">1.0x</button>
-                                <button type="button" class="rate-btn px-2 py-1 rounded text-xs font-semibold transition text-parchment-dark/80 hover:text-gold-light" data-rate="1.2">1.2x</button>
-                                <button type="button" class="rate-btn px-2 py-1 rounded text-xs font-semibold transition text-parchment-dark/80 hover:text-gold-light" data-rate="1.5">1.5x</button>
-                            </div>
-                        </div>
-
-                        <!-- Auto-Next Page Toggle -->
-                        <div class="flex items-center justify-between bg-police-dark/60 px-3.5 py-2.5 rounded-xl border border-gold-base/20 gap-3">
-                            <label for="autoNextToggle" class="text-xs text-parchment-base/90 flex items-center gap-2 cursor-pointer text-left">
-                                <i data-lucide="skip-forward" class="w-3.5 h-3.5 text-gold-base shrink-0"></i>
-                                <span>Tự động chuyển trang khi nghe xong</span>
+                        <div class="flex items-center gap-2">
+                            <label for="autoNextToggle" class="text-[11px] text-parchment-base/85 cursor-pointer select-none whitespace-nowrap">
+                                Tự chuyển trang
                             </label>
-                            <label class="toggle-switch">
+                            <label class="toggle-switch scale-90">
                                 <input id="autoNextToggle" type="checkbox">
                                 <span class="toggle-slider"></span>
                             </label>
                         </div>
+                    </div>
 
-                        <!-- Friendly Missing Audio Notice + Web Speech API Fallback -->
-                        <div id="audioFallbackNotice" class="hidden text-left bg-crimson-dark/45 border border-gold-base/40 rounded-xl p-3 space-y-2">
-                            <div class="flex items-start gap-2">
-                                <i data-lucide="info" class="w-4 h-4 text-gold-light shrink-0 mt-0.5"></i>
-                                <div class="text-[11px] sm:text-xs text-parchment-base/90 leading-relaxed">
-                                    <p class="font-semibold text-gold-light">Chưa có file âm thanh thuyết minh cho trang này</p>
-                                    <p class="text-parchment-dark/80 mt-0.5">
-                                        Đường dẫn dự kiến: <code id="expectedAudioPath" class="text-gold-light font-mono break-all"></code>
-                                    </p>
-                                </div>
-                            </div>
-                            <button id="fallbackTtsBtn" type="button" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-police-base hover:bg-police-light border border-gold-base/55 text-xs font-semibold text-gold-light transition">
-                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                                <span>Đọc bằng giọng AI trình duyệt (dự phòng)</span>
-                            </button>
+                    <!-- Missing Audio Friendly Notice + TTS Fallback -->
+                    <div id="audioFallbackNotice" class="hidden text-left bg-crimson-dark/50 border border-gold-base/40 rounded-lg p-2 space-y-1.5">
+                        <div class="flex items-start gap-1.5 text-[11px] leading-snug">
+                            <i data-lucide="info" class="w-3.5 h-3.5 text-gold-light shrink-0 mt-0.5"></i>
+                            <p class="text-parchment-dark/90">
+                                Chưa có MP3 (<code id="expectedAudioPath" class="text-gold-light font-mono break-all"></code>).
+                            </p>
                         </div>
+                        <button id="fallbackTtsBtn" type="button" class="w-full flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md bg-police-base hover:bg-police-light border border-gold-base/55 text-[11px] font-semibold text-gold-light transition">
+                            <i data-lucide="sparkles" class="w-3 h-3"></i>
+                            <span>Đọc bằng giọng AI trình duyệt</span>
+                        </button>
                     </div>
                 </div>
-            </div>
 
-            <!-- RIGHT: Full Narration Transcript Panel -->
-            <div class="lg:col-span-7 bg-police-deep/90 border border-gold-base/35 rounded-2xl p-5 sm:p-6 shadow-2xl relative">
-                <div class="corner-ornament corner-tl"></div>
-                <div class="corner-ornament corner-br"></div>
-
-                <div class="flex items-center justify-between flex-wrap gap-2 border-b border-gold-base/25 pb-3 mb-4">
-                    <div class="flex items-center gap-2.5">
-                        <i data-lucide="scroll-text" class="w-5 h-5 text-gold-base"></i>
-                        <h3 class="font-serif text-lg sm:text-xl font-bold text-gold-light">
-                            Kịch bản thuyết minh
-                        </h3>
-                    </div>
-                    <span id="transcriptPageTag" class="text-xs px-2.5 py-0.5 rounded-full bg-police-base border border-gold-base/30 text-gold-light font-medium">
+                <!-- 3. Scrollable Transcript inside the SAME frame -->
+                <div class="flex items-center justify-between gap-2 pb-1.5 mb-2 border-b border-gold-base/20 shrink-0">
+                    <h4 class="font-serif text-sm font-bold text-gold-light flex items-center gap-1.5">
+                        <i data-lucide="scroll-text" class="w-4 h-4 text-gold-base"></i>
+                        Lời thuyết minh
+                    </h4>
+                    <span id="transcriptPageTag" class="text-[10px] px-2 py-0.5 rounded-full bg-police-base border border-gold-base/30 text-gold-light font-medium">
                         Trang 01 / 56
                     </span>
                 </div>
 
-                <!-- Transcript Content Container -->
-                <div id="transcriptContent" class="transcript-body max-h-[430px] overflow-y-auto pr-2 text-sm sm:text-[15px] leading-relaxed text-parchment-base/90">
-                    <!-- Populated dynamically by app.js -->
+                <div class="flex-1 min-h-[160px] lg:min-h-0 overflow-y-auto pr-1.5">
+                    <div id="transcriptContent" class="transcript-body text-[13px] sm:text-[13.5px] leading-relaxed text-parchment-base/90">
+                        <!-- Populated dynamically by app.js -->
+                    </div>
+
+                    <div id="transcriptEmpty" class="hidden py-6 px-3 text-center border border-dashed border-gold-base/30 rounded-xl bg-police-dark/40">
+                        <i data-lucide="file-text" class="w-6 h-6 text-gold-base/60 mx-auto mb-1.5"></i>
+                        <p class="font-serif text-sm text-gold-light">Chưa có lời thuyết minh</p>
+                        <p class="text-[11px] text-parchment-dark/70 mt-0.5">
+                            Bổ sung vào <code class="text-gold-light">transcript</code> trong <code class="text-gold-light">data/pages.js</code>.
+                        </p>
+                    </div>
                 </div>
 
-                <!-- Empty Transcript Placeholder -->
-                <div id="transcriptEmpty" class="hidden py-10 px-4 text-center border border-dashed border-gold-base/30 rounded-xl bg-police-dark/40">
-                    <i data-lucide="file-text" class="w-8 h-8 text-gold-base/60 mx-auto mb-2"></i>
-                    <p class="font-serif text-base text-gold-light">Kịch bản thuyết minh đang được cập nhật</p>
-                    <p class="text-xs text-parchment-dark/70 mt-1 max-w-md mx-auto">
-                        Bạn có thể thêm nội dung vào trường <code class="text-gold-light">transcript</code> của trang này trong file <code class="text-gold-light">data/pages.js</code>.
-                    </p>
-                </div>
-
-                <!-- Bottom Inline Page Switcher -->
-                <div class="mt-5 pt-4 border-t border-gold-base/20 flex items-center justify-between gap-2">
-                    <button id="prevPageBottom" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-police-dark hover:bg-police-base border border-gold-base/35 text-xs font-semibold text-gold-light transition disabled:opacity-35 disabled:cursor-not-allowed">
+                <!-- 4. Bottom Inline Page Switcher -->
+                <div class="mt-2.5 pt-2.5 border-t border-gold-base/20 flex items-center justify-between gap-2 shrink-0">
+                    <button id="prevPageBottom" type="button" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-police-dark hover:bg-police-base border border-gold-base/35 text-[11px] font-semibold text-gold-light transition disabled:opacity-35 disabled:cursor-not-allowed">
                         <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
                         <span>Trang trước</span>
                     </button>
-                    <button id="openIndexBottom" type="button" class="px-3 py-2 rounded-lg bg-crimson-base/55 hover:bg-crimson-base/85 border border-gold-base/40 text-xs font-semibold text-gold-light transition">
+                    <button id="openIndexBottom" type="button" class="px-2.5 py-1.5 rounded-lg bg-crimson-base/60 hover:bg-crimson-base/90 border border-gold-base/40 text-[11px] font-semibold text-gold-light transition">
                         Mục lục (56)
                     </button>
-                    <button id="nextPageBottom" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-police-dark hover:bg-police-base border border-gold-base/35 text-xs font-semibold text-gold-light transition disabled:opacity-35 disabled:cursor-not-allowed">
+                    <button id="nextPageBottom" type="button" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-police-dark hover:bg-police-base border border-gold-base/35 text-[11px] font-semibold text-gold-light transition disabled:opacity-35 disabled:cursor-not-allowed">
                         <span>Trang sau</span>
                         <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                     </button>
                 </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- =================================================================
-         FOOTER
-         ================================================================= -->
-    <footer class="mt-10 sm:mt-12 border-t border-gold-base/25 bg-police-dark/95 py-5 text-center text-xs text-parchment-dark/70">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-            <p class="font-serif text-gold-light/90">
-                Triển lãm Sách ảnh Tương tác · 75 Năm Ngày Truyền Thống Văn Phòng Cơ Quan Cảnh Sát Điều Tra
-            </p>
-            <p>Phục vụ Cuộc thi tìm hiểu truyền thống · Hỗ trợ tra cứu qua mã QR (<code class="text-gold-light/85">?page=1..56</code>)</p>
+            </aside>
         </div>
-    </footer>
+    </main>
 
     <!-- =================================================================
          MODAL: MỤC LỤC 56 TRANG (Search + Thumbnail Grid)
          ================================================================= -->
     <div id="indexModal" class="modal-overlay fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="indexModalTitle">
         <div class="modal-panel relative w-full max-w-5xl max-h-[90vh] bg-police-deep border-2 border-gold-base rounded-2xl shadow-2xl flex flex-col overflow-hidden">
-            <!-- Modal Header -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-6 py-4 border-b border-gold-base/30 bg-police-dark/80 shrink-0">
                 <div>
                     <h3 id="indexModalTitle" class="font-serif text-lg sm:text-2xl font-bold text-gold-light flex items-center gap-2">
@@ -498,7 +428,6 @@
                 </button>
             </div>
 
-            <!-- Search Bar -->
             <div class="px-4 sm:px-6 py-3 bg-police-base/40 border-b border-gold-base/20 shrink-0">
                 <div class="relative flex items-center">
                     <i data-lucide="search" class="w-4 h-4 text-gold-base absolute left-3.5 pointer-events-none"></i>
@@ -510,7 +439,6 @@
                 </div>
             </div>
 
-            <!-- 56-Page Thumbnail Grid -->
             <div id="indexGrid" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 flex-1">
                 <!-- Populated dynamically by app.js -->
             </div>

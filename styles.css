@@ -54,6 +54,59 @@ body {
 .corner-bl { bottom: 6px; left: 6px; border-bottom: 2px solid; border-left: 2px solid; }
 .corner-br { bottom: 6px; right: 6px; border-bottom: 2px solid; border-right: 2px solid; }
 
+/* Unified All-in-One Exhibition Stage */
+.unified-stage {
+    border: 1.5px solid rgba(212, 175, 55, 0.45);
+    box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.68),
+        0 0 36px rgba(212, 175, 55, 0.14),
+        inset 0 0 0 1px rgba(243, 229, 171, 0.08);
+}
+
+@media (min-width: 1024px) {
+    .unified-stage {
+        height: calc(100vh - 88px);
+        min-height: 560px;
+        max-height: 820px;
+    }
+}
+
+/* Floating Overlay Prev / Next Arrows inside Image Stage */
+.nav-arrow-overlay {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 15;
+    width: 42px;
+    height: 64px;
+    border-radius: 12px;
+    background: rgba(16, 36, 26, 0.78);
+    backdrop-filter: blur(4px);
+    border: 1.5px solid rgba(212, 175, 55, 0.55);
+    color: var(--gold-light);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-arrow-overlay:hover:not(:disabled) {
+    background: linear-gradient(180deg, #D4AF37 0%, #AA8220 100%);
+    color: var(--police-dark);
+    border-color: var(--gold-light);
+    transform: translateY(-50%) scale(1.06);
+}
+.nav-arrow-overlay:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+}
+
+/* Compact waveform height in single-frame header */
+@keyframes soundWaveCompact {
+    0%, 100% { height: 4px; opacity: 0.55; }
+    50% { height: 14px; opacity: 1; }
+}
+#waveformBox.speaking .wave-bar {
+    animation: soundWaveCompact 0.7s ease-in-out infinite;
+}
+
 /* Main Book Page Museum Frame */
 .page-frame-card {
     border: 1px solid rgba(212, 175, 55, 0.42);
@@ -120,9 +173,9 @@ body {
 
 /* Speaking Ring Pulse around Avatar */
 @keyframes pulseGold {
-    0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.72), 0 0 24px rgba(212, 175, 55, 0.4); }
-    70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0), 0 0 28px rgba(243, 229, 171, 0.3); }
-    100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0), 0 0 24px rgba(212, 175, 55, 0.2); }
+    0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.72), 0 0 18px rgba(212, 175, 55, 0.4); }
+    70% { box-shadow: 0 0 0 9px rgba(212, 175, 55, 0), 0 0 22px rgba(243, 229, 171, 0.3); }
+    100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0), 0 0 18px rgba(212, 175, 55, 0.2); }
 }
 .speaking-ring {
     animation: pulseGold 1.8s infinite;
