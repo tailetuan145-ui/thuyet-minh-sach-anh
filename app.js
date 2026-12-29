@@ -142,16 +142,16 @@
         }
     }
 
-    // --- Real-Time Lip-Sync Helpers ---
+    // --- Real-Time Lip-Sync Helpers (Zero-flash opaque base + instant overlay swap) ---
     function setMouthState(state, force = false) {
         if (!force && state === currentMouthState) return;
         const now = performance.now();
-        // Slight minimum hold time avoids unnatural jitter
-        if (!force && state !== 'closed' && now - lastMouthChangeAt < 75) return;
+        // Calm minimum hold time keeps lip motion dignified and broadcast-smooth
+        if (!force && now - lastMouthChangeAt < 95) return;
         currentMouthState = state;
         lastMouthChangeAt = now;
 
-        if (el.lipClosedImg) el.lipClosedImg.classList.toggle('is-active', state === 'closed');
+        // lipClosedImg stays permanently visible at z-index 1 (never fades out!)
         if (el.lipHalfImg) el.lipHalfImg.classList.toggle('is-active', state === 'half');
         if (el.lipOpenImg) el.lipOpenImg.classList.toggle('is-active', state === 'open');
     }
@@ -245,9 +245,9 @@
                 }
 
                 const energy = Math.max(0, avg - noiseFloor);
-                if (energy < 9) {
+                if (energy < 10) {
                     setMouthState('closed');
-                } else if (energy < 34) {
+                } else if (energy < 38) {
                     setMouthState('half');
                 } else {
                     setMouthState('open');
