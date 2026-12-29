@@ -270,19 +270,17 @@
         setMouthState('closed', true);
     }
 
-    // --- Speaking Visual State (Waveform + Gold Avatar Ring + Lip-Sync) ---
+    // --- Speaking Visual State (Waveform + Steady Gold Halo + Zero-Bounce Lip-Sync) ---
     function setSpeakingVisual(active, statusText) {
         if (active) {
             el.avatarRing.classList.add('speaking-ring');
             el.waveformBox.classList.add('speaking');
-            if (el.presenterStage) el.presenterStage.classList.add('is-speaking');
             setIcon(el.playIconSlot, 'pause', 'w-4 h-4 fill-police-dark');
             el.playBtnText.textContent = 'Tạm dừng';
             startLipSyncLoop();
         } else {
             el.avatarRing.classList.remove('speaking-ring');
             el.waveformBox.classList.remove('speaking');
-            if (el.presenterStage) el.presenterStage.classList.remove('is-speaking');
             setIcon(el.playIconSlot, 'play', 'w-4 h-4 fill-police-dark');
             el.playBtnText.textContent = 'Phát thuyết minh';
             stopLipSyncLoop();

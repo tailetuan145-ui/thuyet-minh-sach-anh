@@ -218,12 +218,12 @@
                  ========================================================= -->
             <aside class="lg:col-span-5 xl:col-span-4 flex-1 lg:flex-none flex flex-col min-w-0 min-h-0 p-2 sm:p-3 bg-gradient-to-b from-police-base/30 to-police-dark/60 border-t lg:border-t-0 border-gold-base/25" aria-label="Bảng điều khiển thuyết minh và kịch bản">
 
-                <!-- 1. Presenter Row with Zero-Flash Lip-Sync Portrait + Waveform -->
-                <div class="flex items-center gap-2.5 sm:gap-3 pb-2 mb-2 border-b border-gold-base/20 shrink-0">
+                <!-- 1. Large Centered Presenter Portrait (Broadcast Anchor Style, Zero Bounce) -->
+                <div class="flex flex-row lg:flex-col items-center lg:text-center gap-3 lg:gap-1.5 pb-2 mb-2 border-b border-gold-base/20 shrink-0">
                     <div class="relative shrink-0">
-                        <div id="avatarRing" class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full p-[3px] bg-gradient-to-b from-gold-light via-gold-base to-gold-dark shadow-lg transition-shadow duration-300">
+                        <div id="avatarRing" class="w-24 h-24 sm:w-28 sm:h-28 lg:w-[152px] lg:h-[152px] xl:w-[172px] xl:h-[172px] rounded-full p-[3px] bg-gradient-to-b from-gold-light via-gold-base to-gold-dark shadow-xl">
                             <div id="presenterStage" class="presenter-stage w-full h-full rounded-full overflow-hidden bg-police-dark relative">
-                                <!-- Base layer ALWAYS opaque (opacity: 1) — eliminates white alpha-blend flash! -->
+                                <!-- Base layer ALWAYS opaque (opacity: 1) — zero white flash & zero bounce -->
                                 <img id="lipClosedImg" src="./assets/presenter/closed.jpg" alt="Đại uý Nguyễn Phan Hiền Anh" class="lip-frame lip-base" decoding="async">
                                 <img id="lipHalfImg" src="./assets/presenter/half.jpg" alt="" aria-hidden="true" class="lip-frame lip-overlay" decoding="async">
                                 <img id="lipOpenImg" src="./assets/presenter/open.jpg" alt="" aria-hidden="true" class="lip-frame lip-overlay" decoding="async">
@@ -232,18 +232,18 @@
                                 <svg id="presenterSvg" viewBox="0 0 1 1" class="hidden" aria-hidden="true"></svg>
                             </div>
                         </div>
-                        <label class="absolute -bottom-0.5 -right-0.5 z-20 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gold-base hover:bg-gold-light text-police-dark flex items-center justify-center shadow cursor-pointer transition border border-police-dark" title="Đổi ảnh chân dung Đại uý Hiền Anh">
-                            <i data-lucide="camera" class="w-2.5 h-2.5 sm:w-3 sm:h-3"></i>
+                        <label class="absolute bottom-0 right-0 z-20 w-6 h-6 lg:w-7 lg:h-7 rounded-full bg-gold-base hover:bg-gold-light text-police-dark flex items-center justify-center shadow cursor-pointer transition border border-police-dark" title="Đổi ảnh chân dung Đại uý Hiền Anh">
+                            <i data-lucide="camera" class="w-3 h-3 lg:w-3.5 lg:h-3.5"></i>
                             <input id="presenterUploadInput" type="file" accept="image/*" class="hidden">
                         </label>
                     </div>
 
-                    <div class="min-w-0 flex-1">
-                        <p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-gold-base font-semibold leading-tight">Thuyết minh viên</p>
-                        <h3 class="font-serif text-sm sm:text-[15px] font-bold text-gold-light truncate leading-snug">
+                    <div class="min-w-0 flex-1 lg:flex-none lg:w-full">
+                        <p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-gold-base font-semibold leading-tight">Thuyết minh viên Triển lãm</p>
+                        <h3 class="font-serif text-sm sm:text-base lg:text-[17px] font-bold text-gold-light truncate leading-snug">
                             Đại uý Nguyễn Phan Hiền Anh
                         </h3>
-                        <div id="waveformBox" class="inline-flex items-center gap-1 h-5 mt-0.5 px-2 rounded-full bg-police-dark/80 border border-gold-base/25 max-w-full">
+                        <div id="waveformBox" class="inline-flex items-center justify-center gap-1 h-5 mt-1 px-2.5 rounded-full bg-police-dark/80 border border-gold-base/25 max-w-full">
                             <span class="wave-bar w-0.5 h-1.5 bg-gold-base rounded-full"></span>
                             <span class="wave-bar w-0.5 h-1.5 bg-gold-light rounded-full"></span>
                             <span class="wave-bar w-0.5 h-1.5 bg-gold-base rounded-full"></span>
@@ -313,26 +313,25 @@
                     </div>
                 </div>
 
-                <!-- 3. Transcript Header + Flex Scroll Area (fills exact remaining height inside frame) -->
-                <div class="flex items-center justify-between gap-2 pb-1 mb-1.5 border-b border-gold-base/20 shrink-0">
-                    <h4 class="font-serif text-xs sm:text-sm font-bold text-gold-light flex items-center gap-1.5">
-                        <i data-lucide="scroll-text" class="w-3.5 h-3.5 text-gold-base"></i>
+                <!-- 3. Compact Transcript Header + Smaller Scroll Area -->
+                <div class="flex items-center justify-between gap-2 pb-1 mb-1 border-b border-gold-base/20 shrink-0">
+                    <h4 class="font-serif text-[11px] sm:text-xs font-bold text-gold-light flex items-center gap-1.5">
+                        <i data-lucide="scroll-text" class="w-3 h-3 text-gold-base"></i>
                         Lời thuyết minh
                     </h4>
-                    <span id="transcriptPageTag" class="text-[10px] px-2 py-0.5 rounded-full bg-police-base border border-gold-base/30 text-gold-light font-medium">
+                    <span id="transcriptPageTag" class="text-[9px] px-1.5 py-0.5 rounded-full bg-police-base border border-gold-base/30 text-gold-light font-medium">
                         Trang 01 / 56
                     </span>
                 </div>
 
-                <div class="flex-1 min-h-0 overflow-y-auto pr-1.5 overscroll-contain">
-                    <div id="transcriptContent" class="transcript-body text-[12px] sm:text-[13px] leading-relaxed text-parchment-base/90">
+                <div class="flex-1 min-h-0 overflow-y-auto pr-1.5 overscroll-contain bg-police-dark/35 rounded-lg p-2 border border-gold-base/15">
+                    <div id="transcriptContent" class="transcript-body text-[11px] sm:text-[11.5px] leading-snug text-parchment-base/85">
                         <!-- Populated dynamically by app.js -->
                     </div>
 
-                    <div id="transcriptEmpty" class="hidden py-4 px-3 text-center border border-dashed border-gold-base/30 rounded-xl bg-police-dark/40">
-                        <i data-lucide="file-text" class="w-5 h-5 text-gold-base/60 mx-auto mb-1"></i>
-                        <p class="font-serif text-xs sm:text-sm text-gold-light">Chưa có lời thuyết minh</p>
-                        <p class="text-[10px] text-parchment-dark/70 mt-0.5">
+                    <div id="transcriptEmpty" class="hidden py-3 px-2 text-center">
+                        <p class="font-serif text-xs text-gold-light/90">Chưa có lời thuyết minh</p>
+                        <p class="text-[10px] text-parchment-dark/65 mt-0.5">
                             Bổ sung vào <code class="text-gold-light">transcript</code> trong <code class="text-gold-light">data/pages.js</code>.
                         </p>
                     </div>
