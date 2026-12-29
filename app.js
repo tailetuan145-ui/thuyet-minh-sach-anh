@@ -270,7 +270,7 @@
         setMouthState('closed', true);
     }
 
-    // --- Speaking Visual State (Waveform + Steady Gold Halo + Zero-Bounce Lip-Sync) ---
+    // --- Speaking Visual State (Waveform + Steady Gold Halo + Zero-Jump Lip-Sync) ---
     function setSpeakingVisual(active, statusText) {
         if (active) {
             el.avatarRing.classList.add('speaking-ring');
