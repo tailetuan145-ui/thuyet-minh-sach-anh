@@ -40,6 +40,19 @@
     let bgmRunning = false;
     let bgmTimer = null;
 
+    // Real-time Lip-Sync Engine (Web Audio API AnalyserNode + TTS fallback cadence)
+    let lipCtx = null;
+    let lipAnalyser = null;
+    let lipSource = null;
+    let lipData = null;
+    let lipReady = false;
+    let lipFailed = false;
+    let lipRafId = null;
+    let lipFallbackTimer = null;
+    let currentMouthState = 'closed'; // 'closed' | 'half' | 'open'
+    let lastMouthChangeAt = 0;
+    let noiseFloor = 8;
+
     // --- DOM References ---
     const el = {};
     const ids = [
@@ -55,7 +68,7 @@
         'openIndexBtn', 'indexModal', 'closeIndexBtn', 'indexSearchInput', 'indexResultCount', 'indexGrid',
         'lightboxModal', 'closeLightboxBtn', 'lightboxPrevBtn', 'lightboxNextBtn',
         'lightboxImage', 'lightboxBadge', 'lightboxTitle', 'lightboxSubtitle',
-        'avatarRing', 'presenterImg', 'presenterSvg', 'presenterUploadInput',
+        'avatarRing', 'presenterStage', 'lipClosedImg', 'lipHalfImg', 'lipOpenImg', 'presenterImg', 'presenterSvg', 'presenterUploadInput',
         'waveformBox', 'speakingStatus',
         'seekBar', 'currentTimeLabel', 'durationLabel', 'audioSourceTag',
         'playBtn', 'playIconSlot', 'playBtnText', 'restartBtn',
@@ -129,18 +142,150 @@
         }
     }
 
-    // --- Speaking Visual State (Waveform + Gold Avatar Ring) ---
+    // --- Real-Time Lip-Sync Helpers ---
+    function setMouthState(state, force = false) {
+        if (!force && state === currentMouthState) return;
+        const now = performance.now();
+        // Slight minimum hold time avoids unnatural jitter
+        if (!force && state !== 'closed' && now - lastMouthChangeAt < 75) return;
+        currentMouthState = state;
+        lastMouthChangeAt = now;
+
+        if (el.lipClosedImg) el.lipClosedImg.classList.toggle('is-active', state === 'closed');
+        if (el.lipHalfImg) el.lipHalfImg.classList.toggle('is-active', state === 'half');
+        if (el.lipOpenImg) el.lipOpenImg.classList.toggle('is-active', state === 'open');
+    }
+
+    function ensureLipAnalyser() {
+        if (lipReady) {
+            if (lipCtx && lipCtx.state === 'suspended') {
+                lipCtx.resume().catch(() => {});
+            }
+            return true;
+        }
+        if (lipFailed) return false;
+        // On file:// origins, createMediaElementSource can taint & mute audio in Chromium
+        if (window.location.protocol === 'file:') {
+            lipFailed = true;
+            return false;
+        }
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) {
+                lipFailed = true;
+                return false;
+            }
+            lipCtx = new AudioCtx();
+            lipAnalyser = lipCtx.createAnalyser();
+            lipAnalyser.fftSize = 256;
+            lipAnalyser.smoothingTimeConstant = 0.42;
+            lipSource = lipCtx.createMediaElementSource(el.narrationAudio);
+            lipSource.connect(lipAnalyser);
+            lipAnalyser.connect(lipCtx.destination);
+            lipData = new Uint8Array(lipAnalyser.frequencyBinCount);
+            lipReady = true;
+            if (lipCtx.state === 'suspended') {
+                lipCtx.resume().catch(() => {});
+            }
+            return true;
+        } catch (_) {
+            lipFailed = true;
+            return false;
+        }
+    }
+
+    function startFallbackLipCadence() {
+        stopFallbackLipCadence();
+        const sequence = ['half', 'open', 'half', 'closed', 'half', 'open', 'open', 'half', 'half', 'closed'];
+        let i = 0;
+        const tick = () => {
+            if (isSpeakingMode === 'none' || isTtsPaused) {
+                setMouthState('closed', true);
+                return;
+            }
+            const nextState = sequence[i % sequence.length];
+            i++;
+            setMouthState(nextState, true);
+            const delay = nextState === 'closed' ? 140 : (nextState === 'open' ? 120 : 105);
+            lipFallbackTimer = setTimeout(tick, delay);
+        };
+        tick();
+    }
+
+    function stopFallbackLipCadence() {
+        if (lipFallbackTimer) {
+            clearTimeout(lipFallbackTimer);
+            lipFallbackTimer = null;
+        }
+    }
+
+    function startLipSyncLoop() {
+        stopLipSyncLoop();
+        if (isSpeakingMode === 'mp3' && ensureLipAnalyser()) {
+            const loop = () => {
+                if (isSpeakingMode !== 'mp3' || el.narrationAudio.paused || el.narrationAudio.ended) {
+                    setMouthState('closed', true);
+                    return;
+                }
+                lipAnalyser.getByteFrequencyData(lipData);
+                // Human speech formant focus (skip ultra-low rumble and top hiss)
+                let sum = 0;
+                const startBin = 2;
+                const endBin = Math.min(36, lipData.length);
+                for (let b = startBin; b < endBin; b++) {
+                    sum += lipData[b];
+                }
+                const avg = sum / (endBin - startBin);
+
+                // Smoothly track ambient noise floor downward so quiet pauses close lips
+                if (avg < noiseFloor) {
+                    noiseFloor = noiseFloor * 0.85 + avg * 0.15;
+                } else {
+                    noiseFloor = Math.min(18, noiseFloor * 0.995 + avg * 0.005);
+                }
+
+                const energy = Math.max(0, avg - noiseFloor);
+                if (energy < 9) {
+                    setMouthState('closed');
+                } else if (energy < 34) {
+                    setMouthState('half');
+                } else {
+                    setMouthState('open');
+                }
+
+                lipRafId = requestAnimationFrame(loop);
+            };
+            lipRafId = requestAnimationFrame(loop);
+        } else {
+            startFallbackLipCadence();
+        }
+    }
+
+    function stopLipSyncLoop() {
+        if (lipRafId) {
+            cancelAnimationFrame(lipRafId);
+            lipRafId = null;
+        }
+        stopFallbackLipCadence();
+        setMouthState('closed', true);
+    }
+
+    // --- Speaking Visual State (Waveform + Gold Avatar Ring + Lip-Sync) ---
     function setSpeakingVisual(active, statusText) {
         if (active) {
             el.avatarRing.classList.add('speaking-ring');
             el.waveformBox.classList.add('speaking');
+            if (el.presenterStage) el.presenterStage.classList.add('is-speaking');
             setIcon(el.playIconSlot, 'pause', 'w-4 h-4 fill-police-dark');
             el.playBtnText.textContent = 'Tạm dừng';
+            startLipSyncLoop();
         } else {
             el.avatarRing.classList.remove('speaking-ring');
             el.waveformBox.classList.remove('speaking');
+            if (el.presenterStage) el.presenterStage.classList.remove('is-speaking');
             setIcon(el.playIconSlot, 'play', 'w-4 h-4 fill-police-dark');
             el.playBtnText.textContent = 'Phát thuyết minh';
+            stopLipSyncLoop();
         }
         if (statusText) {
             el.speakingStatus.textContent = statusText;
@@ -387,6 +532,7 @@
         const audio = el.narrationAudio;
         if (audioAvailable || audio.readyState >= 1) {
             stopTtsOnly();
+            ensureLipAnalyser();
             isSpeakingMode = 'mp3';
             audio.playbackRate = playbackRate;
             const playPromise = audio.play();

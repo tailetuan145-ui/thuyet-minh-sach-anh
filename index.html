@@ -227,65 +227,22 @@
                  ========================================================= -->
             <aside class="lg:col-span-5 xl:col-span-4 flex flex-col min-w-0 min-h-0 p-2.5 sm:p-3.5 bg-gradient-to-b from-police-base/35 to-police-dark/55 border-t lg:border-t-0 border-gold-base/25" aria-label="Bảng điều khiển thuyết minh và kịch bản">
 
-                <!-- 1. Compact Presenter Row + Live Waveform -->
+                <!-- 1. Presenter Row with Real-time Lip-Sync Portrait + Live Waveform -->
                 <div class="flex items-center gap-3 pb-2.5 mb-2.5 border-b border-gold-base/20 shrink-0">
                     <div class="relative shrink-0">
-                        <div id="avatarRing" class="w-14 h-14 rounded-full p-0.5 bg-gradient-to-b from-gold-light via-gold-base to-gold-dark shadow-lg transition-all duration-300">
-                            <div class="w-full h-full rounded-full overflow-hidden bg-police-dark relative flex items-center justify-center">
-                                <img id="presenterImg" src="" alt="Đại uý Nguyễn Phan Hiền Anh" class="w-full h-full object-cover hidden">
-                                <svg id="presenterSvg" viewBox="0 0 200 200" class="w-full h-full" aria-label="Chân dung minh họa Đại uý Nguyễn Phan Hiền Anh">
-                                    <defs>
-                                        <radialGradient id="bgGlow" cx="50%" cy="40%" r="60%">
-                                            <stop offset="0%" stop-color="#2e5942"/>
-                                            <stop offset="100%" stop-color="#0f2117"/>
-                                        </radialGradient>
-                                    </defs>
-                                    <rect width="200" height="200" fill="url(#bgGlow)"/>
-                                    <path d="M35,200 C35,148 65,134 100,134 C135,134 165,148 165,200 Z" fill="#1E422F" stroke="#0d1f15" stroke-width="1"/>
-                                    <polygon points="100,136 86,162 100,178 114,162" fill="#e6ebd8"/>
-                                    <polygon points="96,154 104,154 102,188 100,194 98,188" fill="#8B1E1E"/>
-                                    <path d="M100,168 L74,142 L68,162 L92,188 Z" fill="#173324"/>
-                                    <path d="M100,168 L126,142 L132,162 L108,188 Z" fill="#173324"/>
-                                    <g transform="rotate(-14 60 144)">
-                                        <rect x="44" y="138" width="32" height="11" rx="2" fill="#8B1E1E" stroke="#D4AF37" stroke-width="1"/>
-                                        <line x1="65" y1="138" x2="65" y2="149" stroke="#F3E5AB" stroke-width="2"/>
-                                        <circle cx="51" cy="143.5" r="1.8" fill="#F3E5AB"/>
-                                        <circle cx="56" cy="141.5" r="1.8" fill="#F3E5AB"/>
-                                        <circle cx="56" cy="145.5" r="1.8" fill="#F3E5AB"/>
-                                        <circle cx="60.5" cy="143.5" r="1.8" fill="#F3E5AB"/>
-                                    </g>
-                                    <g transform="rotate(14 140 144)">
-                                        <rect x="124" y="138" width="32" height="11" rx="2" fill="#8B1E1E" stroke="#D4AF37" stroke-width="1"/>
-                                        <line x1="135" y1="138" x2="135" y2="149" stroke="#F3E5AB" stroke-width="2"/>
-                                        <circle cx="149" cy="143.5" r="1.8" fill="#F3E5AB"/>
-                                        <circle cx="144" cy="141.5" r="1.8" fill="#F3E5AB"/>
-                                        <circle cx="144" cy="145.5" r="1.8" fill="#F3E5AB"/>
-                                        <circle cx="139.5" cy="143.5" r="1.8" fill="#F3E5AB"/>
-                                    </g>
-                                    <path d="M62,102 C56,50 144,50 138,102 C138,125 130,136 122,138 L78,138 C70,136 62,125 62,102 Z" fill="#181210"/>
-                                    <rect x="89" y="114" width="22" height="24" rx="8" fill="#f3d2b8"/>
-                                    <ellipse cx="100" cy="96" rx="29" ry="34" fill="#f7dac4"/>
-                                    <ellipse cx="83" cy="103" rx="6" ry="3" fill="#e89a8d" opacity="0.35"/>
-                                    <ellipse cx="117" cy="103" rx="6" ry="3" fill="#e89a8d" opacity="0.35"/>
-                                    <g fill="#261914">
-                                        <ellipse cx="88" cy="93" rx="3.8" ry="3.2"/>
-                                        <ellipse cx="112" cy="93" rx="3.8" ry="3.2"/>
-                                    </g>
-                                    <circle cx="89" cy="91.8" r="1.1" fill="#fff"/>
-                                    <circle cx="113" cy="91.8" r="1.1" fill="#fff"/>
-                                    <path d="M81,86 Q88,83 94,86" fill="none" stroke="#261914" stroke-width="1.8" stroke-linecap="round"/>
-                                    <path d="M106,86 Q112,83 119,86" fill="none" stroke="#261914" stroke-width="1.8" stroke-linecap="round"/>
-                                    <path d="M100,95 L98.5,103 L101.5,103" fill="none" stroke="#d8ab8e" stroke-width="1.4" stroke-linecap="round"/>
-                                    <path d="M90,111 Q100,119 110,111" fill="none" stroke="#a64b4b" stroke-width="2.4" stroke-linecap="round"/>
-                                    <path d="M70,84 C74,60 126,60 130,84 C118,74 102,70 86,78 Z" fill="#1d1613"/>
-                                    <path d="M63,68 Q100,52 137,68 L131,52 Q100,40 69,52 Z" fill="#1E422F" stroke="#D4AF37" stroke-width="1"/>
-                                    <rect x="65" y="65" width="70" height="7" rx="2" fill="#8B1E1E" stroke="#D4AF37" stroke-width="0.8"/>
-                                    <circle cx="100" cy="59" r="5" fill="#F3E5AB" stroke="#8B1E1E" stroke-width="1.2"/>
-                                    <polygon points="100,56 101.2,58.6 104,58.6 101.8,60.3 102.6,63 100,61.3 97.4,63 98.2,60.3 96,58.6 98.8,58.6" fill="#8B1E1E"/>
-                                </svg>
+                        <div id="avatarRing" class="w-20 h-20 sm:w-[88px] sm:h-[88px] rounded-full p-[3px] bg-gradient-to-b from-gold-light via-gold-base to-gold-dark shadow-xl transition-all duration-300">
+                            <div id="presenterStage" class="presenter-stage w-full h-full rounded-full overflow-hidden bg-white relative flex items-center justify-center">
+                                <!-- Stacked 3-state photorealistic lip-sync frames (zero flicker, preloaded) -->
+                                <img id="lipClosedImg" src="./assets/presenter/closed.jpg" alt="Đại uý Nguyễn Phan Hiền Anh" class="lip-frame is-active" decoding="async">
+                                <img id="lipHalfImg" src="./assets/presenter/half.jpg" alt="" aria-hidden="true" class="lip-frame" decoding="async">
+                                <img id="lipOpenImg" src="./assets/presenter/open.jpg" alt="" aria-hidden="true" class="lip-frame" decoding="async">
+                                <!-- Optional user-uploaded custom portrait override -->
+                                <img id="presenterImg" src="" alt="Đại uý Nguyễn Phan Hiền Anh" class="w-full h-full object-cover object-top relative z-10 hidden">
+                                <!-- Legacy hidden placeholder kept for compatibility -->
+                                <svg id="presenterSvg" viewBox="0 0 1 1" class="hidden" aria-hidden="true"></svg>
                             </div>
                         </div>
-                        <label class="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-gold-base hover:bg-gold-light text-police-dark flex items-center justify-center shadow cursor-pointer transition border border-police-dark" title="Đổi ảnh chân dung Đại uý Hiền Anh">
+                        <label class="absolute -bottom-0.5 -right-0.5 z-20 w-6 h-6 rounded-full bg-gold-base hover:bg-gold-light text-police-dark flex items-center justify-center shadow cursor-pointer transition border border-police-dark" title="Đổi ảnh chân dung Đại uý Hiền Anh">
                             <i data-lucide="camera" class="w-3 h-3"></i>
                             <input id="presenterUploadInput" type="file" accept="image/*" class="hidden">
                         </label>
