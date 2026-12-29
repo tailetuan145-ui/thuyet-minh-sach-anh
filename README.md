@@ -20,12 +20,12 @@ thuyet-minh-sach-anh/
 
 ## Quy ước ánh xạ ảnh & audio thuyết minh (`assets/pages/` và `assets/audio/`)
 
-Toàn bộ 56 ảnh gốc trong `SÁCH ẢNH/` đã được chuyển sang JPG tối ưu tại `assets/pages/`. Các file âm thanh MP3 cho **18 trang nội dung đầu tiên** (từ `audio-20261229T072904Z-1-001/audio/`) đã được chép chuẩn hóa vào `assets/audio/` (~27.14 MB, **15 file MP3**):
+Toàn bộ 56 ảnh gốc trong `SÁCH ẢNH/` đã được chuyển sang JPG tối ưu tại `assets/pages/`. Hiện đã tích hợp **29 file audio MP3 (~56.26 MB)** tại `assets/audio/` phục vụ **38 trang** (Bìa, Lời mở đầu, trang sách số 1–18 và trang sách số 31–48):
 
 | Trang web (`?page=`) | Ảnh (`assets/pages/`) | Audio (`assets/audio/`) | Nguồn audio gốc | Nội dung |
 |---|---|---|---|---|
-| `?page=1` | `page-01.jpg` | — | — | Trang bìa: Biên niên hình ảnh kỷ niệm 75 năm |
-| `?page=2` | `page-02.jpg` | — | — | Lời mở đầu |
+| `?page=1` | `page-01.jpg` | `page-01.mp3` | `BÌA.mp3` | Trang bìa: Biên niên hình ảnh kỷ niệm 75 năm |
+| `?page=2` | `page-02.jpg` | `page-02.mp3` | `LỜI MỞ ĐẦU.mp3` | Lời mở đầu |
 | `?page=3` | `page-03.jpg` | — | — | Chương 1: Cội nguồn lịch sử |
 | `?page=4` | `page-04.jpg` | `page-04.mp3` | `1.mp3` | Trang sách số 1: Cách mạng Tháng Tám thành công năm 1945 |
 | `?page=5` | `page-05.jpg` | `page-05.mp3` | `2.mp3` | Trang sách số 2: Những tổ chức đầu tiên đặt nền móng cho lực lượng CAND |
@@ -46,7 +46,22 @@ Toàn bộ 56 ảnh gốc trong `SÁCH ẢNH/` đã được chuyển sang JPG t
 | `?page=20` | `page-20.jpg` | `page-20.mp3` | `16.mp3` | Trang sách số 16: Hiệp định Paris 1973 – Bước ngoặt tiến tới hòa bình |
 | `?page=21` | `page-21.jpg` | `page-21.mp3` | `17.mp3` | Trang sách số 17: Công tác sau ngày thống nhất |
 | `?page=22` | `page-22.jpg` | `page-22.mp3` | `18.mp3` | Trang sách số 18: Hoàn thiện cơ sở pháp lý – Kiện toàn bộ máy |
-| `?page=54..55` | `page-54..55.jpg` | — | — | Trang sách số 47..48: Tiếp bước tương lai |
+| `?page=23..34` | `page-23..34.jpg` | — | — | Đang chờ bổ sung audio & lời thuyết minh |
+| `?page=35` | `page-35.jpg` | — | — | Trang sách số 30: Vụ án Rance Pharma, Hacofood (2025) |
+| `?page=36` | `page-36.jpg` | `page-36.mp3` | `31.mp3` | Trang sách số 31: Đấu tranh với tội phạm ma túy & xuyên quốc gia |
+| `?page=37` | `page-37.jpg` | `page-37.mp3` | `32.mp3` | Trang sách số 32: Đấu tranh với tội phạm trên không gian mạng |
+| `?page=38` | `page-38.jpg` | `page-38.mp3` | `33.mp3` | Trang sách số 33: Hiệp đồng, phối hợp trong điều tra tội phạm |
+| `?page=39` | `page-39.jpg` | — | — | Chương 4: Dấu ấn lịch sử, sự kiện trọng đại |
+| `?page=40..42` | `page-40..42.jpg` | `page-40.mp3` *(dùng chung)* | `34 35 36.mp3` | Trang sách số 34–36: Bảng vàng thi đua |
+| `?page=43` | `page-43.jpg` | `page-43.mp3` | `37.mp3` | Trang sách số 37: Lễ khánh thành trụ sở mới |
+| `?page=44..45` | `page-44..45.jpg` | `page-44.mp3` *(dùng chung)* | `38 39.mp3` | Trang sách số 38–39: Hội nhập quốc tế |
+| `?page=46..47` | `page-46..47.jpg` | `page-46.mp3` *(dùng chung)* | `40 41.mp3` | Trang sách số 40–41: Dấu ấn 75 năm |
+| `?page=48` | `page-48.jpg` | — | — | Chương 5: Tiếp nối truyền thống, hướng đến tương lai |
+| `?page=49` | `page-49.jpg` | `page-49.mp3` | `42.mp3` | Trang sách số 42: Vững vàng từ truyền thống |
+| `?page=50` | `page-50.jpg` | `page-50.mp3` | `43.mp3` | Trang sách số 43: Bứt phá bằng trí tuệ |
+| `?page=51` | `page-51.jpg` | `page-51.mp3` | `44.mp3` | Trang sách số 44: Nòng cốt xây dựng xã hội không tội phạm |
+| `?page=52..53` | `page-52..53.jpg` | `page-52.mp3` *(dùng chung)* | `45 46.mp3` | Trang sách số 45–46: Kỷ luật nhất – Trung thành nhất – Gần dân nhất |
+| `?page=54..55` | `page-54..55.jpg` | `page-54.mp3` *(dùng chung)* | `47 48.mp3` | Trang sách số 47–48: Tiếp bước tương lai |
 | `?page=56` | `page-56.jpg` | — | — | Trang bìa sau: 75 năm vì sự thật và công lý |
 
 ## Hướng dẫn thêm file Audio thuyết minh MP3

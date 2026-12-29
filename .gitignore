@@ -4,6 +4,8 @@ SÁCH ẢNH/
 
 # Bỏ qua thư mục audio gốc đã giải nén (đã chép & đổi tên chuẩn vào assets/audio/).
 audio-20261229T072904Z-1-001/
+audio-20261229T165057Z-1-001/
+*.zip
 
 # File hệ điều hành & editor
 .DS_Store

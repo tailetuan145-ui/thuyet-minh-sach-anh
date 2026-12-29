@@ -307,16 +307,148 @@ const customPages = {
             "Những dấu mốc từ năm 1988 đến năm 2004 và quá trình bổ sung sau đó cho thấy hệ thống pháp luật về tố tụng và tổ chức điều tra hình sự ngày càng được hoàn thiện. Việc chính thức ghi nhận Văn phòng Cơ quan Cảnh sát điều tra về mặt pháp lý đã tạo nền tảng vững chắc để đơn vị không ngừng lớn mạnh, phát huy vai trò tham mưu, hướng dẫn, kiểm tra và phối hợp trong hoạt động điều tra, đáp ứng yêu cầu đấu tranh phòng, chống tội phạm qua từng giai đoạn."
         ].join("\n\n")
     },
+    35: {
+        badge: "Trang sách số 30",
+        title: "Vụ án Rance Pharma, Hacofood (2025)",
+        subtitle: "Đấu tranh, kiểm kê, niêm phong tang vật và làm rõ đường dây sản xuất, tiêu thụ sữa giả",
+        transcript: ""
+    },
+    36: {
+        badge: "Trang sách số 31",
+        title: "Đấu tranh với tội phạm ma túy và các đường dây tội phạm xuyên quốc gia",
+        subtitle: "Phối hợp INTERPOL, bắt giữ và bàn giao đối tượng truy nã quốc tế, triệt phá đường dây ma túy",
+        audioSrc: "./assets/audio/page-36.mp3",
+        transcript: ""
+    },
+    37: {
+        badge: "Trang sách số 32",
+        title: "Đấu tranh với tội phạm trên không gian mạng",
+        subtitle: "Triệt phá đường dây cho vay lãi nặng xuyên quốc gia trên 600 tỷ đồng và lừa đảo chiếm đoạt tài sản online",
+        audioSrc: "./assets/audio/page-37.mp3",
+        transcript: ""
+    },
+    38: {
+        badge: "Trang sách số 33",
+        title: "Hiệp đồng, phối hợp trong điều tra tội phạm",
+        subtitle: "Phối hợp cùng Bộ Quốc phòng, Thanh tra Chính phủ, Viện kiểm sát nhân dân tối cao, Tòa án nhân dân tối cao và các cục nghiệp vụ",
+        audioSrc: "./assets/audio/page-38.mp3",
+        transcript: ""
+    },
+    39: {
+        badge: "Chương 4",
+        title: "Chương 4: Dấu ấn lịch sử, sự kiện trọng đại",
+        subtitle: "Những phần thưởng cao quý, sự kiện trọng đại và dấu ấn hội nhập quốc tế của Văn phòng Cơ quan Cảnh sát điều tra",
+        transcript: ""
+    },
+    40: {
+        badge: "Trang sách số 34",
+        title: "Bảng vàng thi đua",
+        subtitle: "Danh hiệu Anh hùng LLVTND (2026), Huân chương Hồ Chí Minh (2026), Cờ thi đua của Chính phủ (Audio chung trang 34, 35, 36)",
+        audioSrc: "./assets/audio/page-40.mp3",
+        transcript: ""
+    },
+    41: {
+        badge: "Trang sách số 35",
+        title: "Bảng vàng thi đua (tiếp)",
+        subtitle: "Lễ kỷ niệm 65 năm Ngày truyền thống lực lượng Văn phòng Cơ quan Cảnh sát điều tra (2016) (Audio chung trang 34, 35, 36)",
+        audioSrc: "./assets/audio/page-40.mp3",
+        transcript: ""
+    },
+    42: {
+        badge: "Trang sách số 36",
+        title: "Bảng vàng thi đua (tiếp)",
+        subtitle: "Cờ thi đua của Chính phủ (2021) và Huân chương Chiến công hạng Nhất tặng Phòng 3 (2025) (Audio chung trang 34, 35, 36)",
+        audioSrc: "./assets/audio/page-40.mp3",
+        transcript: ""
+    },
+    43: {
+        badge: "Trang sách số 37",
+        title: "Lễ khánh thành trụ sở mới",
+        subtitle: "Lễ cắt nóc (02/2025) và Lễ khánh thành, gắn biển Trụ sở Cơ quan Cảnh sát điều tra Bộ Công an",
+        audioSrc: "./assets/audio/page-43.mp3",
+        transcript: ""
+    },
+    44: {
+        badge: "Trang sách số 38",
+        title: "Hội nhập quốc tế — Hội nghị INTERPOL Việt Nam – Hàn Quốc",
+        subtitle: "Hội nghị INTERPOL song phương Việt Nam – Hàn Quốc lần thứ 8 tại Hà Nội (Audio chung trang 38 & 39)",
+        audioSrc: "./assets/audio/page-44.mp3",
+        transcript: ""
+    },
+    45: {
+        badge: "Trang sách số 39",
+        title: "Hội nhập quốc tế — Hợp tác ASEANPOL & INTERPOL",
+        subtitle: "Tập huấn Sĩ quan Cảnh sát cấp cao ASEAN, Hội nghị ASEANPOL và bàn giao đối tượng truy nã quốc tế (Audio chung trang 38 & 39)",
+        audioSrc: "./assets/audio/page-44.mp3",
+        transcript: ""
+    },
+    46: {
+        badge: "Trang sách số 40",
+        title: "Dấu ấn 75 năm",
+        subtitle: "Lễ kỷ niệm 75 năm Ngày truyền thống lực lượng Văn phòng Cơ quan Cảnh sát điều tra, Bộ Công an (Audio chung trang 40 & 41)",
+        audioSrc: "./assets/audio/page-46.mp3",
+        transcript: ""
+    },
+    47: {
+        badge: "Trang sách số 41",
+        title: "Dấu ấn 75 năm (tiếp)",
+        subtitle: "Phát biểu chỉ đạo của Tổng Bí thư, Chủ tịch nước Tô Lâm và Lễ trao danh hiệu Anh hùng LLVTND (Audio chung trang 40 & 41)",
+        audioSrc: "./assets/audio/page-46.mp3",
+        transcript: ""
+    },
+    48: {
+        badge: "Chương 5",
+        title: "Chương 5: Tiếp nối truyền thống, hướng đến tương lai",
+        subtitle: "Vững vàng từ truyền thống, bứt phá bằng trí tuệ, gần dân và tiếp bước thế hệ mai sau",
+        transcript: ""
+    },
+    49: {
+        badge: "Trang sách số 42",
+        title: "Vững vàng từ truyền thống",
+        subtitle: "Sáu điều Chủ tịch Hồ Chí Minh dạy Công an nhân dân và lời căn dặn đối với lực lượng",
+        audioSrc: "./assets/audio/page-49.mp3",
+        transcript: ""
+    },
+    50: {
+        badge: "Trang sách số 43",
+        title: "Bứt phá bằng trí tuệ",
+        subtitle: "Ứng dụng phần mềm điều tra hình sự hiện đại, phòng thí nghiệm và hợp tác quốc tế INTERPOL, ASEANPOL",
+        audioSrc: "./assets/audio/page-50.mp3",
+        transcript: ""
+    },
+    51: {
+        badge: "Trang sách số 44",
+        title: "Nòng cốt xây dựng xã hội không tội phạm",
+        subtitle: "Bám dân, bám cơ sở, mô hình camera an ninh cộng đồng và tuyên truyền pháp luật tại trường học",
+        audioSrc: "./assets/audio/page-51.mp3",
+        transcript: ""
+    },
+    52: {
+        badge: "Trang sách số 45",
+        title: "Kỷ luật nhất – Trung thành nhất – Gần dân nhất",
+        subtitle: "Công tác Đảng, đối thoại đoàn viên, hiến máu nhân đạo và bàn giao nhà Đại đoàn kết (Audio chung trang 45 & 46)",
+        audioSrc: "./assets/audio/page-52.mp3",
+        transcript: ""
+    },
+    53: {
+        badge: "Trang sách số 46",
+        title: "Kỷ luật nhất – Trung thành nhất – Gần dân nhất (tiếp)",
+        subtitle: "Hoạt động an sinh xã hội, khám chữa bệnh tại Hà Nam và khánh thành mái ấm, thăm học sinh tại Cà Mau (Audio chung trang 45 & 46)",
+        audioSrc: "./assets/audio/page-52.mp3",
+        transcript: ""
+    },
     54: {
         badge: "Trang sách số 47",
         title: "Tiếp bước tương lai",
-        subtitle: "Lễ ra mắt mô hình dân vận khéo và khóa luận tốt nghiệp chuyên ngành Điều tra tội phạm về trật tự xã hội",
+        subtitle: "Lễ ra mắt mô hình dân vận khéo và khóa luận tốt nghiệp chuyên ngành Điều tra tội phạm về trật tự xã hội (Audio chung trang 47 & 48)",
+        audioSrc: "./assets/audio/page-54.mp3",
         transcript: ""
     },
     55: {
         badge: "Trang sách số 48",
-        title: "Tiếp bước tương lai",
-        subtitle: "Cuộc thi Olympic Điều tra hình sự, tọa đàm khoa học quốc tế và hoạt động sinh hoạt chính trị của sinh viên Cảnh sát",
+        title: "Tiếp bước tương lai (tiếp)",
+        subtitle: "Cuộc thi Olympic Điều tra hình sự, tọa đàm khoa học quốc tế và sinh hoạt chính trị của sinh viên Cảnh sát (Audio chung trang 47 & 48)",
+        audioSrc: "./assets/audio/page-54.mp3",
         transcript: ""
     },
     56: {
