@@ -1,0 +1,903 @@
+/**
+ * TRIỂN LÃM SÁCH ẢNH TƯƠNG TÁC — 56 TRANG
+ * 75 Năm Ngày Truyền Thống Văn Phòng Cơ Quan Cảnh Sát Điều Tra
+ *
+ * Tính năng chính:
+ * 1. Điều hướng 56 trang từ data/pages.js (Nút trước/sau, phím mũi tên, vuốt cảm ứng, Mục lục tìm kiếm)
+ * 2. Deep-link URL query (?page=N) phục vụ quét mã QR in trên sách giấy
+ * 3. Trình phát Audio MP3 HTML5 chuyên nghiệp (Play/Pause, Restart, Seek bar, 0.9x–1.5x, Auto-next)
+ * 4. Tự động kích hoạt hiệu ứng sóng âm & vòng sáng vàng kim quanh ảnh Đại uý Nguyễn Phan Hiền Anh
+ * 5. Dự phòng giọng đọc AI trình duyệt (Web Speech API) khi file MP3 chưa được tải lên
+ * 6. Lightbox phóng to toàn màn hình & Nhạc nền bảo tàng (Web Audio API)
+ */
+
+(function () {
+    'use strict';
+
+    const TOTAL_PAGES = Array.isArray(window.pagesData) ? window.pagesData.length : 56;
+    const STORAGE_KEY_AUTO_NEXT = 'vp_cqcsdt_auto_next';
+    const STORAGE_KEY_RATE = 'vp_cqcsdt_playback_rate';
+
+    // --- State ---
+    let currentPageNumber = 1;
+    let playbackRate = parseFloat(localStorage.getItem(STORAGE_KEY_RATE) || '1.0') || 1.0;
+    let autoNext = localStorage.getItem(STORAGE_KEY_AUTO_NEXT) === 'true';
+
+    let audioAvailable = false;
+    let isSeeking = false;
+    let isSpeakingMode = 'none'; // 'none' | 'mp3' | 'tts'
+    let isTtsSpeaking = false;
+    let isTtsPaused = false;
+    let ttsAutoAdvanceGuard = false;
+    let selectedVoice = null;
+    let indexRendered = false;
+    let touchStartX = null;
+    let touchStartY = null;
+
+    // Web Audio API Ambient Pad
+    let audioCtx = null;
+    let bgmGain = null;
+    let bgmRunning = false;
+    let bgmTimer = null;
+
+    // --- DOM References ---
+    const el = {};
+    const ids = [
+        'narrationAudio',
+        'toggleBgmBtn', 'bgmIconSlot', 'bgmLabel',
+        'pageCounterBadge', 'progressLabel', 'progressPercent', 'progressBar',
+        'pageBadgeText', 'pageTitle', 'pageSubtitle',
+        'frameLabel', 'copyLinkBtn', 'copyLinkIconSlot', 'copyLinkText', 'zoomBtn',
+        'pageImageViewport', 'pageImage', 'pageImageFallback', 'missingImagePath',
+        'prevPageDesktop', 'nextPageDesktop',
+        'prevPageMobile', 'nextPageMobile', 'mobileIndexBtn', 'mobileCounter',
+        'prevPageBottom', 'nextPageBottom', 'openIndexBottom',
+        'openIndexBtn', 'indexModal', 'closeIndexBtn', 'indexSearchInput', 'indexResultCount', 'indexGrid',
+        'lightboxModal', 'closeLightboxBtn', 'lightboxPrevBtn', 'lightboxNextBtn',
+        'lightboxImage', 'lightboxBadge', 'lightboxTitle', 'lightboxSubtitle',
+        'avatarRing', 'presenterImg', 'presenterSvg', 'presenterUploadInput',
+        'waveformBox', 'speakingStatus',
+        'seekBar', 'currentTimeLabel', 'durationLabel', 'audioSourceTag',
+        'playBtn', 'playIconSlot', 'playBtnText', 'restartBtn',
+        'autoNextToggle',
+        'audioFallbackNotice', 'expectedAudioPath', 'fallbackTtsBtn',
+        'transcriptPageTag', 'transcriptContent', 'transcriptEmpty'
+    ];
+
+    function cacheElements() {
+        ids.forEach((id) => {
+            el[id] = document.getElementById(id);
+        });
+    }
+
+    // --- Helpers ---
+    function pad2(n) {
+        return String(n).padStart(2, '0');
+    }
+
+    function formatTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '00:00';
+        const total = Math.floor(sec);
+        const m = Math.floor(total / 60);
+        const s = total % 60;
+        return `${pad2(m)}:${pad2(s)}`;
+    }
+
+    function stripVietnameseAccents(str) {
+        return (str || '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/đ/g, 'd')
+            .trim();
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function setIcon(slotEl, iconName, className = 'w-4 h-4') {
+        if (!slotEl) return;
+        slotEl.innerHTML = `<i data-lucide="${iconName}" class="${className}"></i>`;
+        if (window.lucide) {
+            lucide.createIcons({ nodes: [slotEl] });
+        }
+    }
+
+    function getPageData(pageNumber) {
+        return window.pagesData.find((p) => p.pageNumber === pageNumber) || window.pagesData[0];
+    }
+
+    function getInitialPageFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const raw = parseInt(params.get('page'), 10);
+        if (!Number.isNaN(raw) && raw >= 1 && raw <= TOTAL_PAGES) {
+            return raw;
+        }
+        return 1;
+    }
+
+    function syncUrlWithPage(pageNumber) {
+        try {
+            const url = new URL(window.location.href);
+            url.searchParams.set('page', String(pageNumber));
+            window.history.replaceState({ page: pageNumber }, '', url.toString());
+        } catch (_) {
+            // Safe fallback for restricted file:// origins
+        }
+    }
+
+    // --- Speaking Visual State (Waveform + Gold Avatar Ring) ---
+    function setSpeakingVisual(active, statusText) {
+        if (active) {
+            el.avatarRing.classList.add('speaking-ring');
+            el.waveformBox.classList.add('speaking');
+            setIcon(el.playIconSlot, 'pause', 'w-4 h-4 fill-police-dark');
+            el.playBtnText.textContent = 'Tạm dừng';
+        } else {
+            el.avatarRing.classList.remove('speaking-ring');
+            el.waveformBox.classList.remove('speaking');
+            setIcon(el.playIconSlot, 'play', 'w-4 h-4 fill-police-dark');
+            el.playBtnText.textContent = 'Phát thuyết minh';
+        }
+        if (statusText) {
+            el.speakingStatus.textContent = statusText;
+        }
+    }
+
+    function updateSeekBarVisual(percent) {
+        const clamped = Math.max(0, Math.min(100, percent || 0));
+        el.seekBar.style.setProperty('--seek-progress', `${clamped}%`);
+        if (!isSeeking) {
+            el.seekBar.value = clamped;
+        }
+    }
+
+    // --- Stop Everything (Audio MP3 & Browser TTS) ---
+    function stopAllNarration() {
+        // Stop MP3
+        el.narrationAudio.pause();
+        try {
+            el.narrationAudio.currentTime = 0;
+        } catch (_) {
+            // ignore before metadata loaded
+        }
+
+        // Stop TTS
+        ttsAutoAdvanceGuard = false;
+        isTtsSpeaking = false;
+        isTtsPaused = false;
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+
+        isSpeakingMode = 'none';
+        updateSeekBarVisual(0);
+        el.currentTimeLabel.textContent = '00:00';
+        setSpeakingVisual(false, 'Sẵn sàng thuyết minh');
+    }
+
+    // --- Load Page ---
+    function loadPage(pageNumber, options = {}) {
+        const { autoPlay = false, updateHistory = true } = options;
+        const target = Math.max(1, Math.min(TOTAL_PAGES, Number(pageNumber) || 1));
+        const page = getPageData(target);
+
+        currentPageNumber = target;
+        stopAllNarration();
+
+        if (updateHistory) {
+            syncUrlWithPage(target);
+        }
+
+        // Header badges & progress bar (pageNumber / 56)
+        const padded = pad2(target);
+        const pct = Math.round((target / TOTAL_PAGES) * 100);
+        el.pageCounterBadge.textContent = `TRANG ${padded} / ${TOTAL_PAGES}`;
+        el.mobileCounter.textContent = `${padded}/${TOTAL_PAGES}`;
+        el.transcriptPageTag.textContent = `Trang ${padded} / ${TOTAL_PAGES}`;
+        el.frameLabel.textContent = `${page.badge || `Trang ${padded}`} · ${padded} / ${TOTAL_PAGES}`;
+        el.progressLabel.textContent = `Trang ${padded}/${TOTAL_PAGES}: ${page.title}`;
+        el.progressPercent.textContent = `${pct}%`;
+        el.progressBar.style.width = `${pct}%`;
+
+        // Page Banner Text
+        el.pageBadgeText.textContent = page.badge || `Trang trưng bày số ${padded}`;
+        el.pageTitle.textContent = page.title;
+        el.pageSubtitle.textContent = page.subtitle;
+        document.title = `Trang ${padded}/56 — ${page.title} | Triển lãm 75 năm VP CQCSĐT`;
+
+        // Nav Buttons Disabled State
+        const atStart = target <= 1;
+        const atEnd = target >= TOTAL_PAGES;
+        [el.prevPageDesktop, el.prevPageMobile, el.prevPageBottom, el.lightboxPrevBtn].forEach((btn) => {
+            if (btn) btn.disabled = atStart;
+        });
+        [el.nextPageDesktop, el.nextPageMobile, el.nextPageBottom, el.lightboxNextBtn].forEach((btn) => {
+            if (btn) btn.disabled = atEnd;
+        });
+
+        // Book Page Image with smooth fade transition
+        el.pageImage.classList.add('is-switching');
+        el.pageImageFallback.classList.add('hidden');
+        el.pageImage.classList.remove('hidden');
+        el.missingImagePath.textContent = page.pageImage;
+
+        const imgLoader = new Image();
+        imgLoader.onload = () => {
+            if (currentPageNumber !== target) return;
+            el.pageImage.src = page.pageImage;
+            el.pageImage.alt = `${page.title} (Trang ${padded}/${TOTAL_PAGES})`;
+            el.pageImage.classList.remove('is-switching');
+            // Sync lightbox if open
+            if (!el.lightboxModal.classList.contains('hidden')) {
+                syncLightboxContent(page);
+            }
+        };
+        imgLoader.onerror = () => {
+            if (currentPageNumber !== target) return;
+            el.pageImage.classList.add('hidden');
+            el.pageImage.classList.remove('is-switching');
+            el.pageImageFallback.classList.remove('hidden');
+        };
+        imgLoader.src = page.pageImage;
+
+        // Transcript Panel
+        renderTranscript(page);
+
+        // Lightbox Metadata Sync
+        if (!el.lightboxModal.classList.contains('hidden')) {
+            syncLightboxContent(page);
+        }
+
+        // Highlight current page inside Index Modal if already built
+        if (indexRendered) {
+            document.querySelectorAll('.index-page-card').forEach((card) => {
+                const isCurrent = Number(card.dataset.page) === target;
+                card.classList.toggle('is-current', isCurrent);
+            });
+        }
+
+        // Reset & Load HTML5 MP3 Audio
+        audioAvailable = false;
+        el.audioFallbackNotice.classList.add('hidden');
+        el.expectedAudioPath.textContent = page.audioSrc;
+        el.durationLabel.textContent = '00:00';
+        el.currentTimeLabel.textContent = '00:00';
+        el.audioSourceTag.textContent = 'Đang kiểm tra audio...';
+        el.seekBar.disabled = true;
+        updateSeekBarVisual(0);
+
+        el.narrationAudio.src = page.audioSrc;
+        el.narrationAudio.playbackRate = playbackRate;
+        el.narrationAudio.load();
+
+        if (autoPlay) {
+            // Try playing MP3 right away when auto-advancing
+            setTimeout(() => {
+                if (currentPageNumber !== target) return;
+                playMp3OrFallback();
+            }, 350);
+        }
+    }
+
+    function renderTranscript(page) {
+        const text = (page.transcript || '').trim();
+        if (!text) {
+            el.transcriptContent.classList.add('hidden');
+            el.transcriptEmpty.classList.remove('hidden');
+            el.transcriptContent.innerHTML = '';
+            return;
+        }
+        el.transcriptEmpty.classList.add('hidden');
+        el.transcriptContent.classList.remove('hidden');
+        const paragraphs = text.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+        el.transcriptContent.innerHTML = paragraphs
+            .map((p) => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`)
+            .join('');
+        el.transcriptContent.scrollTop = 0;
+    }
+
+    // --- MP3 Audio Events ---
+    function bindAudioEvents() {
+        const audio = el.narrationAudio;
+
+        audio.addEventListener('loadedmetadata', () => {
+            audioAvailable = true;
+            el.audioFallbackNotice.classList.add('hidden');
+            el.seekBar.disabled = false;
+            el.durationLabel.textContent = formatTime(audio.duration);
+            el.audioSourceTag.textContent = 'Audio MP3';
+            audio.playbackRate = playbackRate;
+        });
+
+        audio.addEventListener('canplay', () => {
+            audioAvailable = true;
+            el.audioFallbackNotice.classList.add('hidden');
+            el.seekBar.disabled = false;
+            el.audioSourceTag.textContent = 'Audio MP3';
+        });
+
+        audio.addEventListener('play', () => {
+            if (isSpeakingMode === 'tts') return;
+            isSpeakingMode = 'mp3';
+            el.audioSourceTag.textContent = 'Audio MP3';
+            setSpeakingVisual(true, 'Đang phát thuyết minh...');
+        });
+
+        audio.addEventListener('pause', () => {
+            if (isSpeakingMode !== 'mp3') return;
+            if (!audio.ended) {
+                setSpeakingVisual(false, 'Đã tạm dừng');
+            }
+        });
+
+        audio.addEventListener('timeupdate', () => {
+            if (isSpeakingMode !== 'mp3' && audio.paused) return;
+            if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+            const pct = (audio.currentTime / audio.duration) * 100;
+            updateSeekBarVisual(pct);
+            el.currentTimeLabel.textContent = formatTime(audio.currentTime);
+        });
+
+        audio.addEventListener('ended', () => {
+            isSpeakingMode = 'none';
+            updateSeekBarVisual(100);
+            el.currentTimeLabel.textContent = formatTime(audio.duration);
+            setSpeakingVisual(false, 'Đã hoàn thành thuyết minh');
+            handleAutoNext();
+        });
+
+        audio.addEventListener('error', () => {
+            audioAvailable = false;
+            el.seekBar.disabled = true;
+            el.durationLabel.textContent = '00:00';
+            el.audioSourceTag.textContent = 'Chưa có MP3';
+            el.audioFallbackNotice.classList.remove('hidden');
+            if (isSpeakingMode === 'mp3') {
+                isSpeakingMode = 'none';
+                setSpeakingVisual(false, 'Chưa có file audio MP3');
+            }
+        });
+
+        // Seek bar interaction
+        el.seekBar.addEventListener('input', () => {
+            if (!audioAvailable || !Number.isFinite(audio.duration)) return;
+            isSeeking = true;
+            const pct = parseFloat(el.seekBar.value) || 0;
+            el.seekBar.style.setProperty('--seek-progress', `${pct}%`);
+            el.currentTimeLabel.textContent = formatTime((pct / 100) * audio.duration);
+        });
+
+        el.seekBar.addEventListener('change', () => {
+            if (!audioAvailable || !Number.isFinite(audio.duration)) {
+                isSeeking = false;
+                return;
+            }
+            const pct = parseFloat(el.seekBar.value) || 0;
+            audio.currentTime = (pct / 100) * audio.duration;
+            isSeeking = false;
+        });
+    }
+
+    // --- Play / Pause / Restart Logic (MP3 + TTS Fallback) ---
+    function playMp3OrFallback() {
+        const audio = el.narrationAudio;
+        if (audioAvailable || audio.readyState >= 1) {
+            stopTtsOnly();
+            isSpeakingMode = 'mp3';
+            audio.playbackRate = playbackRate;
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.catch((err) => {
+                    if (err && err.name === 'NotAllowedError') {
+                        setSpeakingVisual(false, 'Nhấn Phát để nghe thuyết minh');
+                    } else {
+                        // File likely missing -> show fallback notice
+                        audioAvailable = false;
+                        isSpeakingMode = 'none';
+                        el.seekBar.disabled = true;
+                        el.audioSourceTag.textContent = 'Chưa có MP3';
+                        el.audioFallbackNotice.classList.remove('hidden');
+                        setSpeakingVisual(false, 'Chưa có file audio MP3');
+                    }
+                });
+            }
+        } else {
+            // Try loading / playing MP3 once; if rejected show fallback notice
+            el.audioFallbackNotice.classList.remove('hidden');
+            el.audioSourceTag.textContent = 'Chưa có MP3';
+            setSpeakingVisual(false, 'Chưa có MP3 · Dùng giọng AI dự phòng');
+        }
+    }
+
+    function togglePlayPause() {
+        if (isSpeakingMode === 'tts') {
+            if ('speechSynthesis' in window && window.speechSynthesis.speaking && !isTtsPaused) {
+                window.speechSynthesis.pause();
+                isTtsPaused = true;
+                setSpeakingVisual(false, 'Đã tạm dừng giọng AI');
+                return;
+            }
+            if ('speechSynthesis' in window && isTtsPaused) {
+                window.speechSynthesis.resume();
+                isTtsPaused = false;
+                setSpeakingVisual(true, 'Đang đọc bằng giọng AI...');
+                return;
+            }
+        }
+
+        const audio = el.narrationAudio;
+        if (!audio.paused && isSpeakingMode === 'mp3') {
+            audio.pause();
+            return;
+        }
+
+        // If MP3 exists (or hasn't errored yet), play it
+        if (audioAvailable) {
+            if (audio.ended) audio.currentTime = 0;
+            playMp3OrFallback();
+            return;
+        }
+
+        // Otherwise fallback to browser Web Speech API if transcript is available
+        const page = getPageData(currentPageNumber);
+        if ((page.transcript || '').trim()) {
+            startBrowserTts();
+        } else {
+            el.audioFallbackNotice.classList.remove('hidden');
+            setSpeakingVisual(false, 'Chưa có audio & kịch bản');
+        }
+    }
+
+    function restartNarration() {
+        if (isSpeakingMode === 'tts' || (!audioAvailable && (getPageData(currentPageNumber).transcript || '').trim())) {
+            stopAllNarration();
+            startBrowserTts();
+            return;
+        }
+        el.narrationAudio.currentTime = 0;
+        updateSeekBarVisual(0);
+        el.currentTimeLabel.textContent = '00:00';
+        playMp3OrFallback();
+    }
+
+    // --- Web Speech API Fallback ---
+    function loadVoices() {
+        if (!('speechSynthesis' in window)) return;
+        const voices = window.speechSynthesis.getVoices();
+        selectedVoice =
+            voices.find((v) => v.lang.toLowerCase().includes('vi') && /female|linh|an|hoai|google/i.test(v.name)) ||
+            voices.find((v) => v.lang.toLowerCase().includes('vi')) ||
+            null;
+    }
+
+    function stopTtsOnly() {
+        ttsAutoAdvanceGuard = false;
+        isTtsSpeaking = false;
+        isTtsPaused = false;
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+    }
+
+    function startBrowserTts() {
+        const page = getPageData(currentPageNumber);
+        const text = (page.transcript || '').trim();
+        if (!text) {
+            setSpeakingVisual(false, 'Trang này chưa có kịch bản để đọc');
+            return;
+        }
+        if (!('speechSynthesis' in window)) {
+            setSpeakingVisual(false, 'Trình duyệt không hỗ trợ giọng đọc AI');
+            return;
+        }
+
+        el.narrationAudio.pause();
+        window.speechSynthesis.cancel();
+        loadVoices();
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'vi-VN';
+        utterance.rate = playbackRate;
+        if (selectedVoice) utterance.voice = selectedVoice;
+
+        isSpeakingMode = 'tts';
+        isTtsSpeaking = true;
+        isTtsPaused = false;
+        ttsAutoAdvanceGuard = true;
+        el.audioSourceTag.textContent = 'Giọng AI dự phòng';
+
+        utterance.onstart = () => {
+            if (!ttsAutoAdvanceGuard) return;
+            setSpeakingVisual(true, 'Đang đọc bằng giọng AI...');
+        };
+
+        utterance.onend = () => {
+            if (!ttsAutoAdvanceGuard) return;
+            isSpeakingMode = 'none';
+            isTtsSpeaking = false;
+            isTtsPaused = false;
+            setSpeakingVisual(false, 'Đã hoàn thành thuyết minh AI');
+            handleAutoNext();
+        };
+
+        utterance.onerror = () => {
+            if (!ttsAutoAdvanceGuard) return;
+            isSpeakingMode = 'none';
+            isTtsSpeaking = false;
+            isTtsPaused = false;
+            setSpeakingVisual(false, 'Không thể phát giọng AI');
+        };
+
+        setSpeakingVisual(true, 'Đang đọc bằng giọng AI...');
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // --- Auto-Next Page ---
+    function handleAutoNext() {
+        if (!autoNext) return;
+        if (currentPageNumber >= TOTAL_PAGES) {
+            el.speakingStatus.textContent = 'Đã hoàn thành toàn bộ 56 trang!';
+            return;
+        }
+        el.speakingStatus.textContent = `Đang chuyển sang trang ${pad2(currentPageNumber + 1)}...`;
+        const scheduledPage = currentPageNumber;
+        setTimeout(() => {
+            if (autoNext && currentPageNumber === scheduledPage && isSpeakingMode === 'none') {
+                loadPage(currentPageNumber + 1, { autoPlay: true });
+            }
+        }, 1200);
+    }
+
+    // --- Playback Speed ---
+    function setPlaybackRate(rate) {
+        playbackRate = rate;
+        localStorage.setItem(STORAGE_KEY_RATE, String(rate));
+        el.narrationAudio.playbackRate = rate;
+
+        document.querySelectorAll('.rate-btn').forEach((btn) => {
+            const isActive = Math.abs(parseFloat(btn.dataset.rate) - rate) < 0.01;
+            btn.className = isActive
+                ? 'rate-btn px-2 py-1 rounded text-xs font-semibold transition bg-gold-base text-police-dark'
+                : 'rate-btn px-2 py-1 rounded text-xs font-semibold transition text-parchment-dark/80 hover:text-gold-light';
+        });
+
+        // If TTS is actively reading, restart with new speed
+        if (isSpeakingMode === 'tts' && isTtsSpeaking && !isTtsPaused) {
+            startBrowserTts();
+        }
+    }
+
+    // --- Navigation ---
+    function goPrev() {
+        if (currentPageNumber > 1) {
+            loadPage(currentPageNumber - 1);
+        }
+    }
+
+    function goNext() {
+        if (currentPageNumber < TOTAL_PAGES) {
+            loadPage(currentPageNumber + 1);
+        }
+    }
+
+    // --- 56-Page Index Modal ---
+    function buildIndexGrid() {
+        if (indexRendered) return;
+        el.indexGrid.innerHTML = window.pagesData
+            .map((p) => {
+                const padded = pad2(p.pageNumber);
+                const hasText = Boolean((p.transcript || '').trim());
+                return `
+                    <button type="button" data-page="${p.pageNumber}" class="index-page-card text-left rounded-xl p-2 flex flex-col gap-2 focus:outline-none focus:ring-2 focus:ring-gold-light">
+                        <div class="relative w-full aspect-[2000/1414] rounded-lg overflow-hidden bg-police-dark border border-gold-base/30">
+                            <img src="${p.pageImage}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                            <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded bg-crimson-base/95 border border-gold-light/70 text-[10px] font-bold text-gold-light shadow">
+                                ${padded}
+                            </span>
+                            ${hasText ? '<span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-gold-light border border-police-dark shadow" title="Đã có kịch bản thuyết minh"></span>' : ''}
+                        </div>
+                        <div class="px-0.5">
+                            <p class="text-[10px] uppercase tracking-wider text-gold-base font-semibold truncate">${escapeHtml(p.badge || `Trang ${padded}`)}</p>
+                            <p class="font-serif text-xs sm:text-[13px] font-bold text-parchment-base leading-snug line-clamp-2 mt-0.5">${escapeHtml(p.title)}</p>
+                        </div>
+                    </button>
+                `;
+            })
+            .join('');
+
+        el.indexGrid.querySelectorAll('.index-page-card').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const pageNum = Number(btn.dataset.page);
+                closeIndexModal();
+                loadPage(pageNum);
+            });
+        });
+
+        indexRendered = true;
+    }
+
+    function openIndexModal() {
+        buildIndexGrid();
+        document.querySelectorAll('.index-page-card').forEach((card) => {
+            card.classList.toggle('is-current', Number(card.dataset.page) === currentPageNumber);
+        });
+        el.indexModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        el.indexSearchInput.value = '';
+        filterIndexGrid('');
+
+        setTimeout(() => {
+            const currentCard = el.indexGrid.querySelector('.index-page-card.is-current');
+            if (currentCard) {
+                currentCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }, 80);
+    }
+
+    function closeIndexModal() {
+        el.indexModal.classList.add('hidden');
+        document.body.style.overflow = '';
+    }
+
+    function filterIndexGrid(query) {
+        const q = stripVietnameseAccents(query);
+        let visibleCount = 0;
+
+        el.indexGrid.querySelectorAll('.index-page-card').forEach((card) => {
+            const pageNum = Number(card.dataset.page);
+            const p = getPageData(pageNum);
+            const haystack = stripVietnameseAccents(`${pageNum} ${pad2(pageNum)} ${p.badge || ''} ${p.title} ${p.subtitle}`);
+            const match = !q || haystack.includes(q);
+            card.classList.toggle('hidden', !match);
+            if (match) visibleCount++;
+        });
+
+        el.indexResultCount.textContent = `Hiển thị ${visibleCount} / ${TOTAL_PAGES} trang`;
+    }
+
+    // --- Lightbox ---
+    function syncLightboxContent(page) {
+        const padded = pad2(page.pageNumber);
+        el.lightboxImage.src = page.pageImage;
+        el.lightboxImage.alt = `${page.title} (Trang ${padded}/${TOTAL_PAGES})`;
+        el.lightboxBadge.textContent = `${page.badge || `Trang ${padded}`} · ${padded} / ${TOTAL_PAGES}`;
+        el.lightboxTitle.textContent = page.title;
+        el.lightboxSubtitle.textContent = page.subtitle;
+    }
+
+    function openLightbox() {
+        if (el.pageImage.classList.contains('hidden')) return;
+        const page = getPageData(currentPageNumber);
+        syncLightboxContent(page);
+        el.lightboxModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        el.lightboxModal.classList.add('hidden');
+        document.body.style.overflow = '';
+    }
+
+    // --- Copy Deep-Link URL for QR Generation ---
+    function copyCurrentQrLink() {
+        const url = new URL(window.location.href);
+        url.searchParams.set('page', String(currentPageNumber));
+        const link = url.toString();
+
+        const showCopied = () => {
+            setIcon(el.copyLinkIconSlot, 'check', 'w-3.5 h-3.5 text-gold-light');
+            el.copyLinkText.textContent = 'Đã chép';
+            setTimeout(() => {
+                setIcon(el.copyLinkIconSlot, 'qr-code', 'w-3.5 h-3.5');
+                el.copyLinkText.textContent = 'Link QR';
+            }, 1800);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(link).then(showCopied).catch(() => {
+                window.prompt('Sao chép liên kết trang này để tạo mã QR:', link);
+            });
+        } else {
+            window.prompt('Sao chép liên kết trang này để tạo mã QR:', link);
+        }
+    }
+
+    // --- Presenter Portrait Upload ---
+    function handlePresenterUpload(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            el.presenterImg.src = e.target.result;
+            el.presenterImg.classList.remove('hidden');
+            el.presenterSvg.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // --- Soft Ambient Museum Music (Web Audio API) ---
+    function toggleAmbientMusic() {
+        if (!bgmRunning) {
+            if (!audioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                audioCtx = new AudioCtx();
+                bgmGain = audioCtx.createGain();
+                // Very soft background level so it never overpowers narration
+                bgmGain.gain.value = 0.032;
+                bgmGain.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const chords = [
+                [220.0, 261.63, 329.63], // Am
+                [174.61, 220.0, 261.63], // F
+                [196.0, 246.94, 293.66], // G
+                [220.0, 261.63, 329.63]  // Am
+            ];
+            let step = 0;
+
+            const playPad = () => {
+                if (!bgmRunning) return;
+                const now = audioCtx.currentTime;
+                chords[step % chords.length].forEach((freq) => {
+                    const osc = audioCtx.createOscillator();
+                    const noteGain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+                    noteGain.gain.setValueAtTime(0, now);
+                    noteGain.gain.linearRampToValueAtTime(0.32, now + 1.5);
+                    noteGain.gain.linearRampToValueAtTime(0, now + 4.8);
+                    osc.connect(noteGain);
+                    noteGain.connect(bgmGain);
+                    osc.start(now);
+                    osc.stop(now + 5);
+                });
+                step++;
+            };
+
+            bgmRunning = true;
+            playPad();
+            bgmTimer = setInterval(playPad, 4800);
+            setIcon(el.bgmIconSlot, 'volume-2', 'w-3.5 h-3.5 sm:w-4 sm:h-4');
+            el.bgmLabel.textContent = 'Nhạc nền: Bật';
+        } else {
+            bgmRunning = false;
+            clearInterval(bgmTimer);
+            setIcon(el.bgmIconSlot, 'volume-x', 'w-3.5 h-3.5 sm:w-4 sm:h-4');
+            el.bgmLabel.textContent = 'Nhạc nền: Tắt';
+        }
+    }
+
+    // --- Event Listeners ---
+    function bindEvents() {
+        // Navigation buttons
+        [el.prevPageDesktop, el.prevPageMobile, el.prevPageBottom, el.lightboxPrevBtn].forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                goPrev();
+            });
+        });
+        [el.nextPageDesktop, el.nextPageMobile, el.nextPageBottom, el.lightboxNextBtn].forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                goNext();
+            });
+        });
+
+        // Index Modal
+        [el.openIndexBtn, el.mobileIndexBtn, el.openIndexBottom].forEach((btn) => {
+            btn.addEventListener('click', openIndexModal);
+        });
+        el.closeIndexBtn.addEventListener('click', closeIndexModal);
+        el.indexModal.addEventListener('click', (e) => {
+            if (e.target === el.indexModal) closeIndexModal();
+        });
+        el.indexSearchInput.addEventListener('input', (e) => filterIndexGrid(e.target.value));
+
+        // Lightbox
+        el.pageImageViewport.addEventListener('click', openLightbox);
+        el.zoomBtn.addEventListener('click', openLightbox);
+        el.closeLightboxBtn.addEventListener('click', closeLightbox);
+        el.lightboxModal.addEventListener('click', (e) => {
+            if (e.target === el.lightboxModal) closeLightbox();
+        });
+
+        // Copy QR link
+        el.copyLinkBtn.addEventListener('click', copyCurrentQrLink);
+
+        // Audio controls
+        el.playBtn.addEventListener('click', togglePlayPause);
+        el.restartBtn.addEventListener('click', restartNarration);
+        el.fallbackTtsBtn.addEventListener('click', startBrowserTts);
+
+        document.querySelectorAll('.rate-btn').forEach((btn) => {
+            btn.addEventListener('click', () => setPlaybackRate(parseFloat(btn.dataset.rate)));
+        });
+
+        el.autoNextToggle.checked = autoNext;
+        el.autoNextToggle.addEventListener('change', (e) => {
+            autoNext = Boolean(e.target.checked);
+            localStorage.setItem(STORAGE_KEY_AUTO_NEXT, String(autoNext));
+        });
+
+        // Presenter upload
+        el.presenterUploadInput.addEventListener('change', handlePresenterUpload);
+
+        // BGM toggle
+        el.toggleBgmBtn.addEventListener('click', toggleAmbientMusic);
+
+        // Keyboard shortcuts
+        window.addEventListener('keydown', (e) => {
+            const tag = (e.target && e.target.tagName) || '';
+            const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || e.target.isContentEditable;
+
+            if (e.key === 'Escape') {
+                if (!el.lightboxModal.classList.contains('hidden')) closeLightbox();
+                else if (!el.indexModal.classList.contains('hidden')) closeIndexModal();
+                return;
+            }
+
+            if (isTyping) return;
+
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                goPrev();
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                goNext();
+            } else if (e.key === ' ' && el.indexModal.classList.contains('hidden') && el.lightboxModal.classList.contains('hidden')) {
+                e.preventDefault();
+                togglePlayPause();
+            }
+        });
+
+        // Mobile touch swipe left/right on page image
+        el.pageImageViewport.addEventListener('touchstart', (e) => {
+            if (e.touches.length !== 1) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        el.pageImageViewport.addEventListener('touchend', (e) => {
+            if (touchStartX === null || touchStartY === null) return;
+            const endX = e.changedTouches[0].clientX;
+            const endY = e.changedTouches[0].clientY;
+            const dx = endX - touchStartX;
+            const dy = endY - touchStartY;
+            touchStartX = null;
+            touchStartY = null;
+
+            if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                if (dx < 0) goNext();
+                else goPrev();
+            }
+        }, { passive: true });
+
+        // Voices list update
+        if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+    }
+
+    // --- Initialize App ---
+    document.addEventListener('DOMContentLoaded', () => {
+        cacheElements();
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+        loadVoices();
+        bindAudioEvents();
+        bindEvents();
+        setPlaybackRate(playbackRate);
+
+        const initialPage = getInitialPageFromUrl();
+        loadPage(initialPage, { updateHistory: true });
+    });
+})();

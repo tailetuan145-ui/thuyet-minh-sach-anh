@@ -1,0 +1,11 @@
+# Bỏ qua thư mục ảnh PNG gốc rất nặng (~164 MB).
+# Website đã dùng bộ 56 ảnh JPG tối ưu tại assets/pages/ (~27 MB).
+SÁCH ẢNH/
+
+# File hệ điều hành & editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/

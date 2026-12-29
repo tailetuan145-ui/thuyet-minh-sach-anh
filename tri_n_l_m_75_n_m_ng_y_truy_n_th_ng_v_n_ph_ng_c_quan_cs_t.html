@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triển lãm: 75 Năm Ngày Truyền Thống Văn Phòng Cơ Quan Cảnh Sát Điều Tra</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts supporting Vietnamese -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        police: {
+                            dark: '#0A1811',
+                            deep: '#10241A',
+                            base: '#1B3B2B',
+                            light: '#27523C'
+                        },
+                        gold: {
+                            light: '#F3E5AB',
+                            base: '#D4AF37',
+                            dark: '#AA8220',
+                            muted: '#8C6D1F'
+                        },
+                        crimson: {
+                            base: '#8B1E1E',
+                            dark: '#5E1111'
+                        },
+                        parchment: {
+                            base: '#F8F5EC',
+                            dark: '#EAE2CE'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Museum Background & Textures */
+        body {
+            background-color: #0A1811;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(27, 59, 43, 0.85) 0%, rgba(10, 24, 17, 0.98) 70%),
+                repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.02) 0px, rgba(212, 175, 55, 0.02) 2px, transparent 2px, transparent 8px);
+            color: #F8F5EC;
+            overflow-x: hidden;
+        }
+
+        /* Vintage Sepia Filter for Museum Documents */
+        .sepia-photo {
+            filter: sepia(0.35) contrast(1.08) brightness(0.95);
+            transition: filter 0.5s ease, transform 0.6s ease;
+        }
+        .exhibit-card.active-highlight .sepia-photo {
+            filter: sepia(0.05) contrast(1.12) brightness(1.04);
+        }
+
+        /* Gold Museum Frame Glow */
+        .exhibit-card {
+            transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+        .exhibit-card.active-highlight {
+            transform: translateY(-10px) scale(1.03);
+            border-color: #F3E5AB;
+            box-shadow: 0 0 35px rgba(212, 175, 55, 0.45), 0 18px 40px rgba(0, 0, 0, 0.75);
+            z-index: 20;
+        }
+        .exhibit-card.dimmed {
+            opacity: 0.52;
+            transform: scale(0.97);
+        }
+
+        /* Voice Waveform Animation */
+        @keyframes soundWave {
+            0%, 100% { height: 6px; opacity: 0.6; }
+            50% { height: 22px; opacity: 1; }
+        }
+        .speaking .wave-bar {
+            animation: soundWave 0.7s ease-in-out infinite;
+        }
+        .wave-bar:nth-child(1) { animation-delay: 0.0s; }
+        .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+        .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+        .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+        .wave-bar:nth-child(5) { animation-delay: 0.2s; }
+
+        /* Speaking Ring Pulse */
+        @keyframes pulseGold {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.65); }
+            70% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+        .speaking-ring {
+            animation: pulseGold 1.8s infinite;
+        }
+
+        /* Subtle Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #10241A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8C6D1F;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+
+        /* Decorative Gold Border Corner */
+        .corner-ornament {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-color: #D4AF37;
+            pointer-events: none;
+        }
+        .corner-tl { top: 6px; left: 6px; border-top: 2px solid; border-left: 2px solid; }
+        .corner-tr { top: 6px; right: 6px; border-top: 2px solid; border-right: 2px solid; }
+        .corner-bl { bottom: 6px; left: 6px; border-bottom: 2px solid; border-left: 2px solid; }
+        .corner-br { bottom: 6px; right: 6px; border-bottom: 2px solid; border-right: 2px solid; }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- HEADER: Quốc huy, Tiêu đề cuộc thi, Thanh tiến trình & Nhạc nền -->
+    <header class="sticky top-0 z-40 bg-police-deep/95 backdrop-blur-md border-b border-gold-base/35 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <!-- Emblem & Title -->
+                <div class="flex items-center gap-3.5">
+                    <!-- Stylized Emblem SVG (Công an hiệu / Ngôi sao vàng) -->
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full bg-gradient-to-b from-crimson-base to-crimson-dark border-2 border-gold-base flex items-center justify-center shadow-lg relative overflow-hidden">
+                        <svg viewBox="0 0 100 100" class="w-9 h-9">
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="#F3E5AB" stroke-width="2" stroke-dasharray="4 3"/>
+                            <!-- Rice ears subtle arcs -->
+                            <path d="M22,72 C15,50 22,25 42,15" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M78,72 C85,50 78,25 58,15" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/>
+                            <!-- Gold Star -->
+                            <polygon points="50,18 59,41 84,41 64,56 71,79 50,65 29,79 36,56 16,41 41,41" fill="#F3E5AB" stroke="#AA8220" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-[11px] sm:text-xs uppercase tracking-[0.18em] text-gold-light font-semibold">
+                            Cuộc thi tìm hiểu truyền thống lực lượng
+                        </p>
+                        <h1 class="font-serif text-sm sm:text-lg lg:text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold-base to-gold-light leading-tight">
+                            75 NĂM NGÀY TRUYỀN THỐNG VĂN PHÒNG CƠ QUAN CẢNH SÁT ĐIỀU TRA
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Header Controls: Ambient Audio Toggle & Upload Info -->
+                <div class="flex items-center gap-2.5 self-end md:self-center">
+                    <button id="toggleBgmBtn" onclick="toggleAmbientMusic()" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-police-base border border-gold-base/40 hover:border-gold-light text-xs font-medium text-gold-light transition shadow-md">
+                        <i data-lucide="volume-x" id="bgmIcon" class="w-4 h-4"></i>
+                        <span id="bgmLabel" class="hidden sm:inline">Nhạc nền: Tắt</span>
+                    </button>
+                    <span class="px-3 py-1.5 rounded-full bg-crimson-base/80 border border-gold-base/50 text-[11px] font-semibold tracking-wider text-gold-light">
+                        TRANG 01 / 05
+                    </span>
+                </div>
+            </div>
+
+            <!-- Progress Bar synchronized with narration -->
+            <div class="mt-3 pt-1">
+                <div class="flex items-center justify-between text-[11px] text-gold-light/80 mb-1">
+                    <span id="progressLabel">Phần 1/5: Mở đầu — Thắng lợi Cách mạng Tháng Tám 1945</span>
+                    <span id="progressPercent">20%</span>
+                </div>
+                <div class="w-full h-1.5 bg-police-dark rounded-full overflow-hidden border border-gold-base/20">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-gold-dark via-gold-base to-gold-light transition-all duration-700 ease-out" style="width: 20%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <!-- Exhibition Page Title Banner -->
+        <section class="text-center mb-8 relative">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-crimson-base/40 border border-gold-base/40 text-gold-light text-xs uppercase tracking-widest mb-3">
+                <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
+                <span>Trang trưng bày số 1</span>
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-parchment-base tracking-wide">
+                Cách mạng Tháng Tám thành công năm 1945
+            </h2>
+            <div class="flex items-center justify-center gap-3 mt-3">
+                <span class="w-12 sm:w-24 h-px bg-gradient-to-r from-transparent to-gold-base"></span>
+                <i data-lucide="star" class="w-4 h-4 text-gold-base fill-gold-base"></i>
+                <span class="w-12 sm:w-24 h-px bg-gradient-to-l from-transparent to-gold-base"></span>
+            </div>
+            <p class="text-sm text-parchment-dark/80 max-w-2xl mx-auto mt-2">
+                Ba tư liệu lịch sử tiêu biểu tái hiện tiến trình Tổng khởi nghĩa và sự ra đời của nước Việt Nam Dân chủ Cộng hòa — tiền đề cho sự hình thành lực lượng Công an Nhân dân.
+            </p>
+        </section>
+
+        <!-- 3 HISTORICAL EXHIBITS GRID (LEFT - CENTER - RIGHT) -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7 mb-10 items-stretch">
+            
+            <!-- EXHIBIT 1: BÊN TRÁI (Highlight at Segment 2) -->
+            <article id="exhibit-left" class="exhibit-card rounded-xl bg-police-deep/90 p-3.5 relative flex flex-col cursor-pointer" onclick="jumpToSegment(1)">
+                <div class="corner-ornament corner-tl"></div>
+                <div class="corner-ornament corner-tr"></div>
+                <div class="corner-ornament corner-bl"></div>
+                <div class="corner-ornament corner-br"></div>
+
+                <!-- Badge Indicator -->
+                <div class="flex items-center justify-between mb-2.5 px-1">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-gold-base flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-gold-base"></span>
+                        Tư liệu 01 · Bên trái
+                    </span>
+                    <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                        <label class="cursor-pointer text-[11px] px-2 py-0.5 rounded bg-police-base hover:bg-police-light border border-gold-base/30 text-gold-light transition flex items-center gap-1" title="Tải ảnh tư liệu thật từ máy tính">
+                            <i data-lucide="upload" class="w-3 h-3"></i>
+                            <span class="hidden sm:inline">Đổi ảnh</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleExhibitUpload(event, 'left')">
+                        </label>
+                        <button onclick="openLightbox('left')" class="p-1 rounded bg-police-base hover:bg-police-light border border-gold-base/30 text-gold-light transition" title="Phóng to xem chi tiết">
+                            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Frame Image Container -->
+                <div class="relative aspect-[4/3] w-full rounded-lg overflow-hidden border border-gold-base/40 bg-[#1a1510] shadow-inner">
+                    <img id="img-left" src="" alt="Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập" class="sepia-photo w-full h-full object-cover hidden">
+                    <!-- Custom Artistic Historical SVG Placeholder -->
+                    <div id="svg-left" class="sepia-photo w-full h-full flex items-center justify-center bg-gradient-to-b from-[#3d3122] via-[#2a2015] to-[#17110b] relative overflow-hidden">
+                        <svg viewBox="0 0 400 300" class="w-full h-full">
+                            <!-- Sunburst Rays -->
+                            <g opacity="0.2" stroke="#F3E5AB" stroke-width="2">
+                                <line x1="200" y1="90" x2="40" y2="0"/><line x1="200" y1="90" x2="120" y2="0"/>
+                                <line x1="200" y1="90" x2="200" y2="0"/><line x1="200" y1="90" x2="280" y2="0"/>
+                                <line x1="200" y1="90" x2="360" y2="0"/><line x1="200" y1="90" x2="0" y2="70"/>
+                                <line x1="200" y1="90" x2="400" y2="70"/>
+                            </g>
+                            <!-- Flagpole & Flag -->
+                            <rect x="65" y="25" width="4" height="220" fill="#D4AF37"/>
+                            <path d="M69,30 L135,30 L127,52 L135,74 L69,74 Z" fill="#8B1E1E" stroke="#D4AF37" stroke-width="1"/>
+                            <polygon points="102,42 105,50 113,50 107,55 109,63 102,58 95,63 97,55 91,50 99,50" fill="#F3E5AB"/>
+                            <!-- Ba Dinh Podium Silhouette -->
+                            <rect x="130" y="165" width="140" height="90" fill="#4f402c" stroke="#D4AF37" stroke-width="1.5"/>
+                            <rect x="120" y="155" width="160" height="12" fill="#6b563a"/>
+                            <rect x="155" y="190" width="90" height="65" fill="#2b2116"/>
+                            <!-- Leader Silhouette & Microphones -->
+                            <circle cx="200" cy="112" r="14" fill="#e8dcc0"/>
+                            <path d="M182,155 C182,130 218,130 218,155 Z" fill="#d9c8a2"/>
+                            <line x1="200" y1="140" x2="200" y2="155" stroke="#17110b" stroke-width="2"/>
+                            <rect x="195" y="128" width="10" height="6" rx="2" fill="#222"/>
+                            <!-- Crowd Silhouettes -->
+                            <g fill="#1d160e">
+                                <circle cx="40" cy="255" r="10"/><rect x="28" y="265" width="24" height="35" rx="6"/>
+                                <circle cx="80" cy="260" r="9"/><rect x="69" y="269" width="22" height="35" rx="6"/>
+                                <circle cx="120" cy="258" r="10"/><rect x="108" y="268" width="24" height="35" rx="6"/>
+                                <circle cx="280" cy="258" r="10"/><rect x="268" y="268" width="24" height="35" rx="6"/>
+                                <circle cx="320" cy="260" r="9"/><rect x="309" y="269" width="22" height="35" rx="6"/>
+                                <circle cx="360" cy="255" r="10"/><rect x="348" y="265" width="24" height="35" rx="6"/>
+                            </g>
+                            <!-- Archival Stamp -->
+                            <text x="200" y="232" text-anchor="middle" fill="#F3E5AB" font-family="Playfair Display, serif" font-size="13" letter-spacing="2" opacity="0.9">02 / 09 / 1945</text>
+                        </svg>
+                    </div>
+                    <!-- Active Label Overlay -->
+                    <div class="active-badge hidden absolute top-2.5 left-2.5 px-2.5 py-1 rounded bg-crimson-base/95 border border-gold-light text-[11px] font-bold text-gold-light shadow-lg flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-gold-light animate-ping"></span>
+                        Đang thuyết minh
+                    </div>
+                </div>
+
+                <!-- Caption -->
+                <div class="mt-3.5 px-1 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded bg-gold-base/15 text-gold-light border border-gold-base/30 mb-1.5">
+                            02 tháng 9 năm 1945
+                        </span>
+                        <h3 class="font-serif text-base font-bold text-parchment-base leading-snug">
+                            Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập tại Quảng trường Ba Đình
+                        </h3>
+                        <p class="text-xs text-parchment-dark/75 mt-1.5 leading-relaxed">
+                            Đánh dấu sự ra đời của nước Việt Nam Dân chủ Cộng hòa, mở ra kỷ nguyên độc lập dân tộc gắn liền với chủ nghĩa xã hội.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- EXHIBIT 2: TRUNG TÂM (Highlight at Segment 3) -->
+            <article id="exhibit-center" class="exhibit-card rounded-xl bg-police-deep/90 p-3.5 relative flex flex-col cursor-pointer" onclick="jumpToSegment(2)">
+                <div class="corner-ornament corner-tl"></div>
+                <div class="corner-ornament corner-tr"></div>
+                <div class="corner-ornament corner-bl"></div>
+                <div class="corner-ornament corner-br"></div>
+
+                <!-- Badge Indicator -->
+                <div class="flex items-center justify-between mb-2.5 px-1">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-gold-base flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-gold-base"></span>
+                        Tư liệu 02 · Trung tâm
+                    </span>
+                    <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                        <label class="cursor-pointer text-[11px] px-2 py-0.5 rounded bg-police-base hover:bg-police-light border border-gold-base/30 text-gold-light transition flex items-center gap-1" title="Tải ảnh tư liệu thật từ máy tính">
+                            <i data-lucide="upload" class="w-3 h-3"></i>
+                            <span class="hidden sm:inline">Đổi ảnh</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleExhibitUpload(event, 'center')">
+                        </label>
+                        <button onclick="openLightbox('center')" class="p-1 rounded bg-police-base hover:bg-police-light border border-gold-base/30 text-gold-light transition" title="Phóng to xem chi tiết">
+                            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Frame Image Container -->
+                <div class="relative aspect-[4/3] w-full rounded-lg overflow-hidden border border-gold-base/40 bg-[#1a1510] shadow-inner">
+                    <img id="img-center" src="" alt="Nhân dân Hà Nội giành chính quyền tại Bắc Bộ Phủ" class="sepia-photo w-full h-full object-cover hidden">
+                    <!-- Custom Artistic Historical SVG Placeholder -->
+                    <div id="svg-center" class="sepia-photo w-full h-full flex items-center justify-center bg-gradient-to-b from-[#3d3122] via-[#2a2015] to-[#17110b] relative overflow-hidden">
+                        <svg viewBox="0 0 400 300" class="w-full h-full">
+                            <!-- Classic French Colonial Facade of Bac Bo Phu -->
+                            <rect x="45" y="75" width="310" height="165" fill="#4f402c" stroke="#D4AF37" stroke-width="1"/>
+                            <!-- Triangular Roof Pediment -->
+                            <polygon points="35,75 200,28 365,75" fill="#6b563a" stroke="#D4AF37" stroke-width="1"/>
+                            <!-- Columns -->
+                            <rect x="70" y="90" width="16" height="140" fill="#7c6647"/>
+                            <rect x="125" y="90" width="16" height="140" fill="#7c6647"/>
+                            <rect x="192" y="90" width="16" height="140" fill="#7c6647"/>
+                            <rect x="259" y="90" width="16" height="140" fill="#7c6647"/>
+                            <rect x="314" y="90" width="16" height="140" fill="#7c6647"/>
+                            <!-- Balcony & Flags -->
+                            <rect x="55" y="155" width="290" height="10" fill="#3a2d1e"/>
+                            <!-- Waving Red Flag -->
+                            <line x1="200" y1="28" x2="200" y2="5" stroke="#D4AF37" stroke-width="2.5"/>
+                            <path d="M200,6 Q225,2 248,10 Q225,22 200,26 Z" fill="#8B1E1E" stroke="#D4AF37" stroke-width="0.8"/>
+                            <circle cx="222" cy="15" r="3.5" fill="#F3E5AB"/>
+                            <!-- Iron Fence -->
+                            <line x1="20" y1="215" x2="380" y2="215" stroke="#1a140d" stroke-width="4"/>
+                            <!-- Crowd rushing forward with banners -->
+                            <g fill="#1c150e">
+                                <circle cx="50" cy="240" r="11"/><path d="M35,290 L38,252 L62,252 L65,290 Z"/>
+                                <circle cx="95" cy="232" r="12"/><path d="M78,290 L82,246 L108,246 L112,290 Z"/>
+                                <circle cx="148" cy="238" r="11"/><path d="M132,290 L136,250 L160,250 L164,290 Z"/>
+                                <circle cx="200" cy="230" r="13"/><path d="M180,290 L185,245 L215,245 L220,290 Z"/>
+                                <circle cx="255" cy="238" r="11"/><path d="M238,290 L242,250 L268,250 L272,290 Z"/>
+                                <circle cx="305" cy="234" r="12"/><path d="M288,290 L292,248 L318,248 L322,290 Z"/>
+                                <circle cx="350" cy="240" r="11"/><path d="M335,290 L338,252 L362,252 L365,290 Z"/>
+                            </g>
+                            <!-- Raised Flags in crowd -->
+                            <line x1="100" y1="246" x2="88" y2="175" stroke="#D4AF37" stroke-width="2"/>
+                            <path d="M88,175 L125,182 L120,202 L90,196 Z" fill="#8B1E1E" opacity="0.9"/>
+                            <line x1="298" y1="248" x2="312" y2="178" stroke="#D4AF37" stroke-width="2"/>
+                            <path d="M312,178 L345,186 L338,205 L310,198 Z" fill="#8B1E1E" opacity="0.9"/>
+                            <!-- Archival Stamp -->
+                            <text x="200" y="138" text-anchor="middle" fill="#F3E5AB" font-family="Playfair Display, serif" font-size="12" letter-spacing="2" opacity="0.9">19 / 08 / 1945</text>
+                        </svg>
+                    </div>
+                    <!-- Active Label Overlay -->
+                    <div class="active-badge hidden absolute top-2.5 left-2.5 px-2.5 py-1 rounded bg-crimson-base/95 border border-gold-light text-[11px] font-bold text-gold-light shadow-lg flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-gold-light animate-ping"></span>
+                        Đang thuyết minh
+                    </div>
+                </div>
+
+                <!-- Caption -->
+                <div class="mt-3.5 px-1 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded bg-gold-base/15 text-gold-light border border-gold-base/30 mb-1.5">
+                            19 tháng 8 năm 1945
+                        </span>
+                        <h3 class="font-serif text-base font-bold text-parchment-base leading-snug">
+                            Nhân dân Hà Nội giành chính quyền tại Bắc Bộ Phủ
+                        </h3>
+                        <p class="text-xs text-parchment-dark/75 mt-1.5 leading-relaxed">
+                            Tái hiện khí thế cách mạng sục sôi của quần chúng nhân dân trong những ngày Tổng khởi nghĩa Tháng Tám.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- EXHIBIT 3: BÊN PHẢI (Highlight at Segment 4) -->
+            <article id="exhibit-right" class="exhibit-card rounded-xl bg-police-deep/90 p-3.5 relative flex flex-col cursor-pointer" onclick="jumpToSegment(3)">
+                <div class="corner-ornament corner-tl"></div>
+                <div class="corner-ornament corner-tr"></div>
+                <div class="corner-ornament corner-bl"></div>
+                <div class="corner-ornament corner-br"></div>
+
+                <!-- Badge Indicator -->
+                <div class="flex items-center justify-between mb-2.5 px-1">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-gold-base flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-gold-base"></span>
+                        Tư liệu 03 · Bên phải
+                    </span>
+                    <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                        <label class="cursor-pointer text-[11px] px-2 py-0.5 rounded bg-police-base hover:bg-police-light border border-gold-base/30 text-gold-light transition flex items-center gap-1" title="Tải ảnh tư liệu thật từ máy tính">
+                            <i data-lucide="upload" class="w-3 h-3"></i>
+                            <span class="hidden sm:inline">Đổi ảnh</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleExhibitUpload(event, 'right')">
+                        </label>
+                        <button onclick="openLightbox('right')" class="p-1 rounded bg-police-base hover:bg-police-light border border-gold-base/30 text-gold-light transition" title="Phóng to xem chi tiết">
+                            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Frame Image Container -->
+                <div class="relative aspect-[4/3] w-full rounded-lg overflow-hidden border border-gold-base/40 bg-[#1a1510] shadow-inner">
+                    <img id="img-right" src="" alt="Tư liệu Mệnh lệnh khởi nghĩa" class="sepia-photo w-full h-full object-cover hidden">
+                    <!-- Custom Artistic Historical Document SVG -->
+                    <div id="svg-right" class="sepia-photo w-full h-full flex items-center justify-center bg-gradient-to-b from-[#2e2418] to-[#1a140d] p-4 relative overflow-hidden">
+                        <div class="w-full h-full bg-[#e9dfca] text-[#2a2117] rounded shadow-xl border border-[#b59c6c] p-4 flex flex-col justify-between relative">
+                            <!-- Aged paper corners -->
+                            <div class="text-center border-b border-[#8c734b] pb-1.5">
+                                <p class="text-[8px] font-bold tracking-widest uppercase">Ủy ban chỉ huy lâm thời Khu giải phóng</p>
+                                <p class="font-serif text-base font-bold tracking-wide text-[#5e1111] mt-0.5">MỆNH LỆNH KHỞI NGHĨA</p>
+                            </div>
+                            <div class="space-y-2 my-auto py-2">
+                                <div class="h-1.5 bg-[#2a2117]/25 rounded w-full"></div>
+                                <div class="h-1.5 bg-[#2a2117]/25 rounded w-11/12"></div>
+                                <div class="h-1.5 bg-[#2a2117]/25 rounded w-full"></div>
+                                <div class="h-1.5 bg-[#2a2117]/25 rounded w-4/5"></div>
+                                <div class="h-1.5 bg-[#2a2117]/25 rounded w-10/12"></div>
+                                <div class="h-1.5 bg-[#2a2117]/25 rounded w-3/4"></div>
+                            </div>
+                            <div class="flex items-end justify-between border-t border-[#8c734b]/60 pt-1.5">
+                                <span class="text-[9px] italic font-serif">Ngày 12 tháng 8 năm 1945</span>
+                                <!-- Red Historical Stamp -->
+                                <div class="w-10 h-10 rounded-full border-2 border-[#8B1E1E] flex items-center justify-center text-[6px] font-bold text-[#8B1E1E] uppercase text-center leading-tight opacity-85 -rotate-12">
+                                    Khu<br>Giải Phóng
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Active Label Overlay -->
+                    <div class="active-badge hidden absolute top-2.5 left-2.5 px-2.5 py-1 rounded bg-crimson-base/95 border border-gold-light text-[11px] font-bold text-gold-light shadow-lg flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-gold-light animate-ping"></span>
+                        Đang thuyết minh
+                    </div>
+                </div>
+
+                <!-- Caption -->
+                <div class="mt-3.5 px-1 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded bg-gold-base/15 text-gold-light border border-gold-base/30 mb-1.5">
+                            12 tháng 8 năm 1945
+                        </span>
+                        <h3 class="font-serif text-base font-bold text-parchment-base leading-snug">
+                            Mệnh lệnh khởi nghĩa của Ủy ban chỉ huy lâm thời Khu giải phóng
+                        </h3>
+                        <p class="text-xs text-parchment-dark/75 mt-1.5 leading-relaxed">
+                            Phản ánh vai trò chỉ đạo, tổ chức của các lực lượng cách mạng trong thời khắc trước Tổng khởi nghĩa.
+                        </p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- PRESENTER & NARRATION STUDIO SECTION -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- LEFT: Interactive Presenter Card — Đại uý Nguyễn Phan Hiền Anh -->
+            <div class="lg:col-span-5 bg-gradient-to-br from-police-base to-police-deep border border-gold-base/45 rounded-2xl p-5 sm:p-6 shadow-2xl relative overflow-hidden">
+                <div class="corner-ornament corner-tl"></div>
+                <div class="corner-ornament corner-br"></div>
+
+                <div class="flex flex-col sm:flex-row lg:flex-col items-center text-center gap-4">
+                    <!-- Avatar Container with Speaking Ring -->
+                    <div class="relative group">
+                        <div id="avatarRing" class="w-36 h-36 sm:w-40 sm:h-40 rounded-full p-1 bg-gradient-to-b from-gold-light via-gold-base to-gold-dark shadow-xl transition-all duration-300">
+                            <div class="w-full h-full rounded-full overflow-hidden bg-police-dark relative flex items-center justify-center">
+                                <img id="presenterImg" src="" alt="Đại uý Nguyễn Phan Hiền Anh" class="w-full h-full object-cover hidden">
+                                <!-- Stylized SVG Portrait of Female Police Captain (Đại uý Công an Nhân dân) -->
+                                <svg id="presenterSvg" viewBox="0 0 200 200" class="w-full h-full">
+                                    <!-- Subtle Studio Backdrop -->
+                                    <defs>
+                                        <radialGradient id="bgGlow" cx="50%" cy="40%" r="60%">
+                                            <stop offset="0%" stop-color="#2e5942"/>
+                                            <stop offset="100%" stop-color="#0f2117"/>
+                                        </radialGradient>
+                                    </defs>
+                                    <rect width="200" height="200" fill="url(#bgGlow)"/>
+                                    <!-- Police Uniform Jacket (Xanh rêu) -->
+                                    <path d="M35,200 C35,148 65,134 100,134 C135,134 165,148 165,200 Z" fill="#1E422F" stroke="#0d1f15" stroke-width="1"/>
+                                    <!-- Uniform Shirt & Red Tie -->
+                                    <polygon points="100,136 86,162 100,178 114,162" fill="#e6ebd8"/>
+                                    <polygon points="96,154 104,154 102,188 100,194 98,188" fill="#8B1E1E"/>
+                                    <!-- Jacket Lapels -->
+                                    <path d="M100,168 L74,142 L68,162 L92,188 Z" fill="#173324"/>
+                                    <path d="M100,168 L126,142 L132,162 L108,188 Z" fill="#173324"/>
+                                    <!-- Shoulder Boards / Quân hàm Đại uý (4 sao 1 gạch màu vàng) -->
+                                    <g transform="rotate(-14 60 144)">
+                                        <rect x="44" y="138" width="32" height="11" rx="2" fill="#8B1E1E" stroke="#D4AF37" stroke-width="1"/>
+                                        <line x1="65" y1="138" x2="65" y2="149" stroke="#F3E5AB" stroke-width="2"/>
+                                        <circle cx="51" cy="143.5" r="1.8" fill="#F3E5AB"/>
+                                        <circle cx="56" cy="141.5" r="1.8" fill="#F3E5AB"/>
+                                        <circle cx="56" cy="145.5" r="1.8" fill="#F3E5AB"/>
+                                        <circle cx="60.5" cy="143.5" r="1.8" fill="#F3E5AB"/>
+                                    </g>
+                                    <g transform="rotate(14 140 144)">
+                                        <rect x="124" y="138" width="32" height="11" rx="2" fill="#8B1E1E" stroke="#D4AF37" stroke-width="1"/>
+                                        <line x1="135" y1="138" x2="135" y2="149" stroke="#F3E5AB" stroke-width="2"/>
+                                        <circle cx="149" cy="143.5" r="1.8" fill="#F3E5AB"/>
+                                        <circle cx="144" cy="141.5" r="1.8" fill="#F3E5AB"/>
+                                        <circle cx="144" cy="145.5" r="1.8" fill="#F3E5AB"/>
+                                        <circle cx="139.5" cy="143.5" r="1.8" fill="#F3E5AB"/>
+                                    </g>
+                                    <!-- Hair (Back) -->
+                                    <path d="M62,102 C56,50 144,50 138,102 C138,125 130,136 122,138 L78,138 C70,136 62,125 62,102 Z" fill="#181210"/>
+                                    <!-- Neck -->
+                                    <rect x="89" y="114" width="22" height="24" rx="8" fill="#f3d2b8"/>
+                                    <!-- Face -->
+                                    <ellipse cx="100" cy="96" rx="29" ry="34" fill="#f7dac4"/>
+                                    <!-- Soft Blush -->
+                                    <ellipse cx="83" cy="103" rx="6" ry="3" fill="#e89a8d" opacity="0.35"/>
+                                    <ellipse cx="117" cy="103" rx="6" ry="3" fill="#e89a8d" opacity="0.35"/>
+                                    <!-- Eyes -->
+                                    <g fill="#261914">
+                                        <ellipse cx="88" cy="93" rx="3.8" ry="3.2"/>
+                                        <ellipse cx="112" cy="93" rx="3.8" ry="3.2"/>
+                                    </g>
+                                    <circle cx="89" cy="91.8" r="1.1" fill="#fff"/>
+                                    <circle cx="113" cy="91.8" r="1.1" fill="#fff"/>
+                                    <!-- Eyebrows -->
+                                    <path d="M81,86 Q88,83 94,86" fill="none" stroke="#261914" stroke-width="1.8" stroke-linecap="round"/>
+                                    <path d="M106,86 Q112,83 119,86" fill="none" stroke="#261914" stroke-width="1.8" stroke-linecap="round"/>
+                                    <!-- Nose -->
+                                    <path d="M100,95 L98.5,103 L101.5,103" fill="none" stroke="#d8ab8e" stroke-width="1.4" stroke-linecap="round"/>
+                                    <!-- Confident Warm Smile -->
+                                    <path d="M90,111 Q100,119 110,111" fill="none" stroke="#a64b4b" stroke-width="2.4" stroke-linecap="round"/>
+                                    <!-- Hair (Front Bangs) -->
+                                    <path d="M70,84 C74,60 126,60 130,84 C118,74 102,70 86,78 Z" fill="#1d1613"/>
+                                    <!-- Police Cap (Kê-pi Công an) -->
+                                    <path d="M63,68 Q100,52 137,68 L131,52 Q100,40 69,52 Z" fill="#1E422F" stroke="#D4AF37" stroke-width="1"/>
+                                    <rect x="65" y="65" width="70" height="7" rx="2" fill="#8B1E1E" stroke="#D4AF37" stroke-width="0.8"/>
+                                    <!-- Cap Emblem -->
+                                    <circle cx="100" cy="59" r="5" fill="#F3E5AB" stroke="#8B1E1E" stroke-width="1.2"/>
+                                    <polygon points="100,56 101.2,58.6 104,58.6 101.8,60.3 102.6,63 100,61.3 97.4,63 98.2,60.3 96,58.6 98.8,58.6" fill="#8B1E1E"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Upload Custom Portrait Button -->
+                        <label class="absolute bottom-1 right-1 w-9 h-9 rounded-full bg-gold-base hover:bg-gold-light text-police-dark flex items-center justify-center shadow-lg cursor-pointer transition border-2 border-police-dark" title="Tải ảnh chân dung Đại uý Hiền Anh thật">
+                            <i data-lucide="camera" class="w-4 h-4"></i>
+                            <input type="file" accept="image/*" class="hidden" onchange="handlePresenterUpload(event)">
+                        </label>
+                    </div>
+
+                    <!-- Presenter Name & Title -->
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-crimson-base/70 border border-gold-base/50 text-[11px] font-semibold text-gold-light uppercase tracking-wider mb-1.5">
+                            Thuyết minh viên Triển lãm
+                        </div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-gold-light">
+                            Đại uý Nguyễn Phan Hiền Anh
+                        </h3>
+                        <p class="text-xs text-parchment-dark/80 mt-0.5">
+                            Người dẫn chuyện ảo · Văn phòng Cơ quan Cảnh sát Điều tra
+                        </p>
+                    </div>
+
+                    <!-- Live Audio Waveform Indicator -->
+                    <div id="waveformBox" class="flex items-center justify-center gap-1.5 h-8 px-5 rounded-full bg-police-dark/70 border border-gold-base/25">
+                        <span class="wave-bar w-1 h-1.5 bg-gold-base rounded-full transition-all"></span>
+                        <span class="wave-bar w-1 h-1.5 bg-gold-light rounded-full transition-all"></span>
+                        <span class="wave-bar w-1 h-1.5 bg-gold-base rounded-full transition-all"></span>
+                        <span class="wave-bar w-1 h-1.5 bg-gold-light rounded-full transition-all"></span>
+                        <span class="wave-bar w-1 h-1.5 bg-gold-base rounded-full transition-all"></span>
+                        <span id="speakingStatus" class="text-[11px] text-gold-light/90 ml-2 font-medium">Sẵn sàng thuyết minh</span>
+                    </div>
+
+                    <!-- Voice Playback Controls -->
+                    <div class="w-full space-y-3 pt-2 border-t border-gold-base/20">
+                        <div class="flex items-center justify-center gap-2.5 flex-wrap">
+                            <button id="playBtn" onclick="togglePlayPause()" class="flex-1 min-w-[140px] flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-dark via-gold-base to-gold-dark hover:from-gold-base hover:to-gold-light text-police-dark font-bold text-sm shadow-lg transition transform active:scale-95">
+                                <i data-lucide="play" id="playIcon" class="w-4 h-4 fill-police-dark"></i>
+                                <span id="playBtnText">Phát thuyết minh</span>
+                            </button>
+                            <button onclick="restartNarration()" class="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-police-dark hover:bg-police-light border border-gold-base/40 text-gold-light text-sm font-medium transition" title="Đọc lại từ đầu">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                                <span>Đọc lại</span>
+                            </button>
+                        </div>
+
+                        <!-- Speed Selector -->
+                        <div class="flex items-center justify-between bg-police-dark/60 px-3.5 py-2 rounded-xl border border-gold-base/20">
+                            <span class="text-xs text-parchment-dark/80 flex items-center gap-1.5">
+                                <i data-lucide="gauge" class="w-3.5 h-3.5 text-gold-base"></i>
+                                Tốc độ đọc
+                            </span>
+                            <div class="flex items-center gap-1">
+                                <button onclick="setRate(0.9)" class="rate-btn px-2.5 py-1 rounded text-xs font-semibold transition text-parchment-dark/80 hover:text-gold-light" data-rate="0.9">0.9x</button>
+                                <button onclick="setRate(1.0)" class="rate-btn px-2.5 py-1 rounded text-xs font-semibold transition bg-gold-base text-police-dark" data-rate="1.0">1.0x</button>
+                                <button onclick="setRate(1.2)" class="rate-btn px-2.5 py-1 rounded text-xs font-semibold transition text-parchment-dark/80 hover:text-gold-light" data-rate="1.2">1.2x</button>
+                            </div>
+                        </div>
+
+                        <p class="text-[11px] text-parchment-dark/60 italic">
+                            * Mẹo: Trình duyệt sẽ tự động chọn giọng đọc tiếng Việt (Web Speech API). Bạn có thể nhấn trực tiếp vào từng đoạn kịch bản bên cạnh hoặc 3 bức ảnh phía trên để nghe ngay phần tương ứng.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Full Interactive Transcript (Karaoke Highlighting) -->
+            <div class="lg:col-span-7 bg-police-deep/90 border border-gold-base/35 rounded-2xl p-5 sm:p-6 shadow-2xl">
+                <div class="flex items-center justify-between border-b border-gold-base/25 pb-3 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <i data-lucide="scroll-text" class="w-5 h-5 text-gold-base"></i>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-gold-light">
+                            Kịch bản thuyết minh chi tiết
+                        </h3>
+                    </div>
+                    <span class="text-xs text-parchment-dark/70 hidden sm:inline">Chọn đoạn để nghe &amp; chiếu sáng tư liệu</span>
+                </div>
+
+                <!-- Transcript Segments Container -->
+                <div id="transcriptContainer" class="space-y-3 max-h-[430px] overflow-y-auto pr-2">
+                    <!-- Populated dynamically by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-12 border-t border-gold-base/25 bg-police-dark/90 py-5 text-center text-xs text-parchment-dark/70">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p class="font-serif text-gold-light/90">
+                Triển lãm Lịch sử Tương tác · 75 Năm Ngày Truyền Thống Văn Phòng Cơ Quan Cảnh Sát Điều Tra
+            </p>
+            <p>Thiết kế phục vụ bài dự thi · Hỗ trợ tải lên ảnh tư liệu cá nhân hóa</p>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL for Zooming Historical Photos -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+        <div class="relative max-w-4xl w-full bg-police-deep border-2 border-gold-base rounded-2xl p-4 sm:p-6 shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-crimson-base hover:bg-crimson-dark text-gold-light flex items-center justify-center border border-gold-base/50 transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="lightboxMedia" class="w-full max-h-[65vh] rounded-lg overflow-hidden border border-gold-base/40 bg-black flex items-center justify-center mb-4">
+                <!-- Cloned SVG or Image goes here -->
+            </div>
+            <div class="text-center">
+                <span id="lightboxDate" class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded bg-gold-base/20 text-gold-light border border-gold-base/40 mb-1.5"></span>
+                <h4 id="lightboxTitle" class="font-serif text-xl sm:text-2xl font-bold text-parchment-base"></h4>
+                <p id="lightboxDesc" class="text-sm text-parchment-dark/80 mt-2 max-w-2xl mx-auto"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- APPLICATION SCRIPT -->
+    <script>
+        // --- 1. Narration Script Data (5 exact segments) ---
+        const scriptSegments = [
+            {
+                id: 0,
+                title: "Phần 1 · Mở đầu",
+                subtitle: "Thắng lợi Cách mạng Tháng Tám 1945",
+                highlight: null,
+                text: "Kính thưa các đồng chí! Chúng ta đang đến với trang trưng bày đầu tiên, mang chủ đề: Cách mạng Tháng Tám thành công năm 1945. Thắng lợi của Cách mạng Tháng Tám năm 1945 đã mở ra một bước ngoặt vĩ đại trong lịch sử dân tộc, đưa nhân dân Việt Nam từ thân phận nô lệ trở thành người làm chủ đất nước, đồng thời mở ra một thời kỳ mới – kỷ nguyên độc lập dân tộc gắn liền với chủ nghĩa xã hội. Thắng lợi này là dấu mốc lịch sử quan trọng, tạo tiền đề cho sự ra đời và phát triển của lực lượng Công an nhân dân nói chung, lực lượng Cảnh sát điều tra nói riêng, trong đó có Văn phòng Cơ quan Cảnh sát điều tra ngày nay. Trên trang sách ảnh này, xin mời các đồng chí cùng quan sát ba hình ảnh tư liệu tiêu biểu, được bố trí theo thứ tự từ trái sang phải, tái hiện những dấu mốc quan trọng gắn với thắng lợi của Cách mạng Tháng Tám năm 1945."
+            },
+            {
+                id: 1,
+                title: "Phần 2 · Tư liệu bên trái",
+                subtitle: "Tuyên ngôn Độc lập tại Quảng trường Ba Đình (02/9/1945)",
+                highlight: "left",
+                text: "Trước tiên, xin mời các đồng chí hướng mắt về phía bên trái trang trưng bày. Đây là hình ảnh Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập tại Quảng trường Ba Đình, ngày 2 tháng 9 năm 1945. Sự kiện trọng đại này đánh dấu sự ra đời của nước Việt Nam Dân chủ Cộng hòa, khẳng định trước quốc dân, đồng bào và toàn thế giới quyền độc lập, tự do của dân tộc Việt Nam, mở ra kỷ nguyên mới – kỷ nguyên độc lập dân tộc gắn liền với chủ nghĩa xã hội."
+            },
+            {
+                id: 2,
+                title: "Phần 3 · Tư liệu trung tâm",
+                subtitle: "Nhân dân Hà Nội giành chính quyền tại Bắc Bộ Phủ (19/8/1945)",
+                highlight: "center",
+                text: "Tiếp theo, ở vị trí trung tâm là hình ảnh nhân dân Hà Nội giành chính quyền tại Bắc Bộ phủ, ngày 19 tháng 8 năm 1945. Hình ảnh này tái hiện khí thế cách mạng sục sôi của quần chúng nhân dân trong những ngày Tổng khởi nghĩa, thể hiện sức mạnh đoàn kết và tinh thần đấu tranh kiên cường của nhân dân Hà Nội trong cuộc đấu tranh giành chính quyền về tay nhân dân."
+            },
+            {
+                id: 3,
+                title: "Phần 4 · Tư liệu bên phải",
+                subtitle: "Mệnh lệnh khởi nghĩa (12/8/1945)",
+                highlight: "right",
+                text: "Và cuối cùng, ở phía bên phải là tư liệu Mệnh lệnh khởi nghĩa của Ủy ban chỉ huy lâm thời Khu giải phóng, ngày 12 tháng 8 năm 1945. Tư liệu này gắn với công tác chuẩn bị và phát động khởi nghĩa, phản ánh vai trò chỉ đạo, tổ chức của các lực lượng cách mạng trong thời khắc lịch sử trước Tổng khởi nghĩa Tháng Tám."
+            },
+            {
+                id: 4,
+                title: "Phần 5 · Kết thúc & Chuyển tiếp",
+                subtitle: "Tiền đề ra đời lực lượng Công an Nhân dân",
+                highlight: "all",
+                text: "Ba hình ảnh, ba dấu mốc lịch sử đã góp phần tái hiện tiến trình Cách mạng Tháng Tám năm 1945 – từ mệnh lệnh khởi nghĩa, khí thế nhân dân giành chính quyền, đến sự ra đời của Nhà nước Việt Nam Dân chủ Cộng hòa. Thắng lợi của Cách mạng Tháng Tám đã mở ra một nhiệm vụ lịch sử mới: xây dựng, củ cố và bảo vệ chính quyền cách mạng, giữ gìn an ninh, trật tự, bảo vệ cuộc sống bình yên của nhân dân. Đáp ứng yêu cầu đó, cùng với quá trình thiết lập chính quyền cách mạng, các tổ chức tiền thân của lực lượng Công an nhân dân lần lượt được thành lập ở ba miền đất nước, đặt nền móng cho quá trình xây dựng và phát triển lực lượng qua các thời kỳ. Từ những tổ chức đầu tiên ấy, lực lượng Công an nhân dân không ngừng được củng cố, kiện toàn và trưởng thành, từng bước đáp ứng yêu cầu nhiệm vụ trong từng giai đoạn lịch sử. Đây cũng là nền tảng lịch sử cho sự hình thành và phát triển của các tổ chức điều tra chuyên trách, với những dấu mốc quan trọng sẽ được giới thiệu trong các trang trưng bày tiếp theo. Xin kính mời các đồng chí tiếp tục theo dõi hành trình lịch sử."
+            }
+        ];
+
+        const exhibitMeta = {
+            left: {
+                date: "02 tháng 9 năm 1945",
+                title: "Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập tại Quảng trường Ba Đình",
+                desc: "Sự kiện trọng đại đánh dấu sự ra đời của nước Việt Nam Dân chủ Cộng hòa, khẳng định quyền độc lập, tự do của dân tộc Việt Nam trước toàn thế giới."
+            },
+            center: {
+                date: "19 tháng 8 năm 1945",
+                title: "Nhân dân Hà Nội giành chính quyền tại Bắc Bộ Phủ",
+                desc: "Tái hiện khí thế cách mạng sục sôi và sức mạnh đoàn kết kiên cường của quần chúng nhân dân trong những ngày Tổng khởi nghĩa Tháng Tám."
+            },
+            right: {
+                date: "12 tháng 8 năm 1945",
+                title: "Mệnh lệnh khởi nghĩa của Ủy ban chỉ huy lâm thời Khu giải phóng",
+                desc: "Tư liệu gắn với công tác chuẩn bị và phát động khởi nghĩa, phản ánh vai trò chỉ đạo, tổ chức của các lực lượng cách mạng trước giờ G."
+            }
+        };
+
+        // --- 2. Speech Synthesis & State ---
+        let currentSegmentIndex = 0;
+        let isPlaying = false;
+        let speechRate = 1.0;
+        let synth = window.speechSynthesis;
+        let selectedVoice = null;
+
+        function loadVoices() {
+            const voices = synth.getVoices();
+            // Prioritize Vietnamese female voices if available
+            selectedVoice = voices.find(v => v.lang.includes('vi') && (v.name.toLowerCase().includes('female') || v.name.toLowerCase().includes('linh') || v.name.toLowerCase().includes('an') || v.name.toLowerCase().includes('google')))
+                || voices.find(v => v.lang.includes('vi'))
+                || null;
+        }
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        // --- 3. Render Transcript ---
+        function renderTranscript() {
+            const container = document.getElementById('transcriptContainer');
+            container.innerHTML = scriptSegments.map((seg, idx) => `
+                <div id="seg-${idx}" onclick="jumpToSegment(${idx})" class="p-3.5 rounded-xl border border-gold-base/20 bg-police-dark/50 hover:bg-police-base/60 transition cursor-pointer">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-base">${seg.title}</span>
+                        <span class="text-[11px] text-gold-light/70">${idx + 1} / 5</span>
+                    </div>
+                    <p class="text-xs sm:text-sm leading-relaxed text-parchment-base/90">${seg.text}</p>
+                </div>
+            `).join('');
+            updateActiveUI(0, false);
+        }
+
+        // --- 4. Update Visual Highlights & Progress Bar ---
+        function updateActiveUI(index, speakingState = isPlaying) {
+            currentSegmentIndex = index;
+            const seg = scriptSegments[index];
+
+            // Progress Bar
+            const pct = Math.round(((index + 1) / scriptSegments.length) * 100);
+            document.getElementById('progressBar').style.width = `${pct}%`;
+            document.getElementById('progressPercent').textContent = `${pct}%`;
+            document.getElementById('progressLabel').textContent = `${seg.title}: ${seg.subtitle}`;
+
+            // Transcript active style
+            scriptSegments.forEach((_, idx) => {
+                const el = document.getElementById(`seg-${idx}`);
+                if (!el) return;
+                if (idx === index) {
+                    el.className = "p-3.5 rounded-xl border-2 border-gold-base bg-police-base/80 shadow-lg transition cursor-pointer";
+                    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else {
+                    el.className = "p-3.5 rounded-xl border border-gold-base/20 bg-police-dark/45 hover:bg-police-base/50 opacity-80 transition cursor-pointer";
+                }
+            });
+
+            // Exhibit Card Highlights
+            const cards = {
+                left: document.getElementById('exhibit-left'),
+                center: document.getElementById('exhibit-center'),
+                right: document.getElementById('exhibit-right')
+            };
+
+            Object.keys(cards).forEach(key => {
+                const card = cards[key];
+                const badge = card.querySelector('.active-badge');
+                card.classList.remove('active-highlight', 'dimmed');
+                badge.classList.add('hidden');
+
+                if (seg.highlight === 'all') {
+                    card.classList.add('active-highlight');
+                } else if (seg.highlight === key) {
+                    card.classList.add('active-highlight');
+                    badge.classList.remove('hidden');
+                } else if (seg.highlight !== null) {
+                    card.classList.add('dimmed');
+                }
+            });
+
+            // Presenter Speaking Animation
+            const avatarRing = document.getElementById('avatarRing');
+            const waveformBox = document.getElementById('waveformBox');
+            const statusText = document.getElementById('speakingStatus');
+            const playIcon = document.getElementById('playIcon');
+            const playBtnText = document.getElementById('playBtnText');
+
+            if (speakingState) {
+                avatarRing.classList.add('speaking-ring');
+                waveformBox.classList.add('speaking');
+                statusText.textContent = "Đang thuyết minh...";
+                playIcon.setAttribute('data-lucide', 'pause');
+                playBtnText.textContent = "Tạm dừng";
+            } else {
+                avatarRing.classList.remove('speaking-ring');
+                waveformBox.classList.remove('speaking');
+                statusText.textContent = "Sẵn sàng thuyết minh";
+                playIcon.setAttribute('data-lucide', 'play');
+                playBtnText.textContent = "Phát thuyết minh";
+            }
+            lucide.createIcons();
+        }
+
+        // --- 5. Playback Logic ---
+        function speakSegment(index) {
+            synth.cancel();
+            if (index >= scriptSegments.length) {
+                isPlaying = false;
+                updateActiveUI(scriptSegments.length - 1, false);
+                document.getElementById('speakingStatus').textContent = "Đã hoàn thành thuyết minh";
+                return;
+            }
+
+            isPlaying = true;
+            updateActiveUI(index, true);
+
+            const utterance = new SpeechSynthesisUtterance(scriptSegments[index].text);
+            utterance.lang = 'vi-VN';
+            utterance.rate = speechRate;
+            if (selectedVoice) utterance.voice = selectedVoice;
+
+            utterance.onend = () => {
+                if (isPlaying) {
+                    speakSegment(index + 1);
+                }
+            };
+            utterance.onerror = () => {
+                isPlaying = false;
+                updateActiveUI(index, false);
+            };
+
+            synth.speak(utterance);
+        }
+
+        function togglePlayPause() {
+            if (isPlaying) {
+                isPlaying = false;
+                synth.cancel();
+                updateActiveUI(currentSegmentIndex, false);
+                document.getElementById('speakingStatus').textContent = "Đã tạm dừng";
+            } else {
+                loadVoices();
+                speakSegment(currentSegmentIndex);
+            }
+        }
+
+        function restartNarration() {
+            synth.cancel();
+            currentSegmentIndex = 0;
+            loadVoices();
+            speakSegment(0);
+        }
+
+        function jumpToSegment(index) {
+            loadVoices();
+            speakSegment(index);
+        }
+
+        function setRate(rate) {
+            speechRate = rate;
+            document.querySelectorAll('.rate-btn').forEach(btn => {
+                if (parseFloat(btn.dataset.rate) === rate) {
+                    btn.className = "rate-btn px-2.5 py-1 rounded text-xs font-semibold transition bg-gold-base text-police-dark";
+                } else {
+                    btn.className = "rate-btn px-2.5 py-1 rounded text-xs font-semibold transition text-parchment-dark/80 hover:text-gold-light";
+                }
+            });
+            if (isPlaying) {
+                speakSegment(currentSegmentIndex);
+            }
+        }
+
+        // --- 6. Image Upload Personalization ---
+        function handleExhibitUpload(event, key) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById(`img-${key}`);
+                const svg = document.getElementById(`svg-${key}`);
+                img.src = e.target.result;
+                img.classList.remove('hidden');
+                svg.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handlePresenterUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById('presenterImg');
+                const svg = document.getElementById('presenterSvg');
+                img.src = e.target.result;
+                img.classList.remove('hidden');
+                svg.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // --- 7. Lightbox Viewer ---
+        function openLightbox(key) {
+            const modal = document.getElementById('lightboxModal');
+            const mediaBox = document.getElementById('lightboxMedia');
+            const img = document.getElementById(`img-${key}`);
+            const svg = document.getElementById(`svg-${key}`);
+
+            mediaBox.innerHTML = '';
+            if (!img.classList.contains('hidden')) {
+                const cloneImg = img.cloneNode(true);
+                cloneImg.className = "max-h-[62vh] w-auto object-contain rounded";
+                mediaBox.appendChild(cloneImg);
+            } else {
+                const cloneSvg = svg.cloneNode(true);
+                cloneSvg.className = "w-full max-w-xl aspect-[4/3]";
+                mediaBox.appendChild(cloneSvg);
+            }
+
+            document.getElementById('lightboxDate').textContent = exhibitMeta[key].date;
+            document.getElementById('lightboxTitle').textContent = exhibitMeta[key].title;
+            document.getElementById('lightboxDesc').textContent = exhibitMeta[key].desc;
+            modal.classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.add('hidden');
+        }
+
+        // --- 8. Soft Ambient Museum Pad (Web Audio API) ---
+        let audioCtx = null;
+        let bgmGain = null;
+        let bgmRunning = false;
+        let bgmTimer = null;
+
+        function toggleAmbientMusic() {
+            const icon = document.getElementById('bgmIcon');
+            const label = document.getElementById('bgmLabel');
+
+            if (!bgmRunning) {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    bgmGain = audioCtx.createGain();
+                    bgmGain.gain.value = 0.04;
+                    bgmGain.connect(audioCtx.destination);
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const chords = [
+                    [220.00, 261.63, 329.63], // Am
+                    [174.61, 220.00, 261.63], // F
+                    [196.00, 246.94, 293.66], // G
+                    [220.00, 261.63, 329.63]  // Am
+                ];
+                let step = 0;
+
+                const playPad = () => {
+                    if (!bgmRunning) return;
+                    const now = audioCtx.currentTime;
+                    chords[step % chords.length].forEach(freq => {
+                        const osc = audioCtx.createOscillator();
+                        const noteGain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.value = freq;
+                        noteGain.gain.setValueAtTime(0, now);
+                        noteGain.gain.linearRampToValueAtTime(0.35, now + 1.5);
+                        noteGain.gain.linearRampToValueAtTime(0, now + 4.8);
+                        osc.connect(noteGain);
+                        noteGain.connect(bgmGain);
+                        osc.start(now);
+                        osc.stop(now + 5);
+                    });
+                    step++;
+                };
+
+                bgmRunning = true;
+                playPad();
+                bgmTimer = setInterval(playPad, 4800);
+                icon.setAttribute('data-lucide', 'volume-2');
+                label.textContent = "Nhạc nền: Bật";
+            } else {
+                bgmRunning = false;
+                clearInterval(bgmTimer);
+                icon.setAttribute('data-lucide', 'volume-x');
+                label.textContent = "Nhạc nền: Tắt";
+            }
+            lucide.createIcons();
+        }
+
+        // --- Initialize App ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTranscript();
+            loadVoices();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

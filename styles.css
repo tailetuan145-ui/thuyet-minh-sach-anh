@@ -1,0 +1,312 @@
+/* =====================================================================
+ * TRIỂN LÃM SÁCH ẢNH TƯƠNG TÁC — 75 NĂM VĂN PHÒNG CQCSĐT
+ * Design System: Bảo tàng lịch sử trang trọng
+ * Palette:
+ *   - Nền xanh rêu đậm: #0A1811, #10241A, #1B3B2B
+ *   - Điểm nhấn vàng kim: #D4AF37, #F3E5AB
+ *   - Đỏ sẫm: #8B1E1E
+ *   - Chữ màu giấy cổ: #F8F5EC
+ * ===================================================================== */
+
+:root {
+    --police-dark: #0A1811;
+    --police-deep: #10241A;
+    --police-base: #1B3B2B;
+    --police-light: #27523C;
+    --gold-light: #F3E5AB;
+    --gold-base: #D4AF37;
+    --gold-dark: #AA8220;
+    --gold-muted: #8C6D1F;
+    --crimson-base: #8B1E1E;
+    --crimson-dark: #5E1111;
+    --parchment-base: #F8F5EC;
+    --parchment-dark: #EAE2CE;
+}
+
+/* Custom Museum Background & Textures */
+body {
+    background-color: var(--police-dark);
+    background-image:
+        radial-gradient(circle at 50% 0%, rgba(27, 59, 43, 0.85) 0%, rgba(10, 24, 17, 0.98) 70%),
+        repeating-linear-gradient(
+            45deg,
+            rgba(212, 175, 55, 0.02) 0px,
+            rgba(212, 175, 55, 0.02) 2px,
+            transparent 2px,
+            transparent 8px
+        );
+    color: var(--parchment-base);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Decorative Gold Border Corner */
+.corner-ornament {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: var(--gold-base);
+    pointer-events: none;
+    z-index: 5;
+}
+.corner-tl { top: 6px; left: 6px; border-top: 2px solid; border-left: 2px solid; }
+.corner-tr { top: 6px; right: 6px; border-top: 2px solid; border-right: 2px solid; }
+.corner-bl { bottom: 6px; left: 6px; border-bottom: 2px solid; border-left: 2px solid; }
+.corner-br { bottom: 6px; right: 6px; border-bottom: 2px solid; border-right: 2px solid; }
+
+/* Main Book Page Museum Frame */
+.page-frame-card {
+    border: 1px solid rgba(212, 175, 55, 0.42);
+    box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.65),
+        0 0 32px rgba(212, 175, 55, 0.12),
+        inset 0 0 0 1px rgba(243, 229, 171, 0.08);
+    transition: box-shadow 0.45s ease, border-color 0.45s ease;
+}
+.page-frame-card:hover {
+    border-color: rgba(243, 229, 171, 0.65);
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.72),
+        0 0 40px rgba(212, 175, 55, 0.2),
+        inset 0 0 0 1px rgba(243, 229, 171, 0.14);
+}
+
+/* Smooth fade-in when switching book page */
+.page-image-transition {
+    transition: opacity 0.28s ease, transform 0.35s ease;
+}
+.page-image-transition.is-switching {
+    opacity: 0.25;
+    transform: scale(0.992);
+}
+
+/* Flanking Prev / Next Navigation Buttons */
+.nav-arrow-btn {
+    background: linear-gradient(180deg, rgba(27, 59, 43, 0.96) 0%, rgba(16, 36, 26, 0.98) 100%);
+    border: 1.5px solid rgba(212, 175, 55, 0.55);
+    color: var(--gold-light);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-arrow-btn:hover:not(:disabled) {
+    background: linear-gradient(180deg, #D4AF37 0%, #AA8220 100%);
+    color: var(--police-dark);
+    border-color: var(--gold-light);
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 12px 30px rgba(212, 175, 55, 0.35);
+}
+.nav-arrow-btn:active:not(:disabled) {
+    transform: scale(0.97);
+}
+.nav-arrow-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    border-color: rgba(212, 175, 55, 0.2);
+}
+
+/* Voice Waveform Animation */
+@keyframes soundWave {
+    0%, 100% { height: 6px; opacity: 0.55; }
+    50% { height: 22px; opacity: 1; }
+}
+.speaking .wave-bar {
+    animation: soundWave 0.7s ease-in-out infinite;
+}
+.wave-bar:nth-child(1) { animation-delay: 0.0s; }
+.wave-bar:nth-child(2) { animation-delay: 0.15s; }
+.wave-bar:nth-child(3) { animation-delay: 0.3s; }
+.wave-bar:nth-child(4) { animation-delay: 0.45s; }
+.wave-bar:nth-child(5) { animation-delay: 0.2s; }
+
+/* Speaking Ring Pulse around Avatar */
+@keyframes pulseGold {
+    0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.72), 0 0 24px rgba(212, 175, 55, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0), 0 0 28px rgba(243, 229, 171, 0.3); }
+    100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0), 0 0 24px rgba(212, 175, 55, 0.2); }
+}
+.speaking-ring {
+    animation: pulseGold 1.8s infinite;
+}
+
+/* Custom Gold Audio Seek Bar */
+.audio-seek {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 9999px;
+    background: linear-gradient(
+        to right,
+        #D4AF37 0%,
+        #F3E5AB var(--seek-progress, 0%),
+        rgba(248, 245, 236, 0.15) var(--seek-progress, 0%),
+        rgba(248, 245, 236, 0.15) 100%
+    );
+    outline: none;
+    cursor: pointer;
+    transition: height 0.15s ease;
+}
+.audio-seek:hover:not(:disabled) {
+    height: 8px;
+}
+.audio-seek:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+.audio-seek::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #F3E5AB;
+    border: 2px solid #8C6D1F;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.7);
+    transition: transform 0.15s ease;
+}
+.audio-seek::-webkit-slider-thumb:hover {
+    transform: scale(1.18);
+}
+.audio-seek::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #F3E5AB;
+    border: 2px solid #8C6D1F;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.7);
+    transition: transform 0.15s ease;
+}
+.audio-seek::-moz-range-thumb:hover {
+    transform: scale(1.18);
+}
+
+/* Custom Auto-Next Toggle Switch */
+.toggle-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 42px;
+    height: 22px;
+    flex-shrink: 0;
+}
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.toggle-slider {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(10, 24, 17, 0.85);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+.toggle-slider::before {
+    content: "";
+    position: absolute;
+    height: 16px;
+    width: 16px;
+    left: 2px;
+    bottom: 2px;
+    background-color: #EAE2CE;
+    border-radius: 50%;
+    transition: 0.25s ease;
+}
+.toggle-switch input:checked + .toggle-slider {
+    background: linear-gradient(90deg, #AA8220, #D4AF37);
+    border-color: #F3E5AB;
+}
+.toggle-switch input:checked + .toggle-slider::before {
+    transform: translateX(20px);
+    background-color: #0A1811;
+}
+
+/* Transcript Paragraph Styling */
+.transcript-body p {
+    margin-bottom: 0.9rem;
+    text-align: justify;
+    text-justify: inter-word;
+}
+.transcript-body p:last-child {
+    margin-bottom: 0;
+}
+
+/* Modal Backdrop Transition */
+.modal-overlay {
+    animation: fadeIn 0.2s ease-out;
+}
+.modal-panel {
+    animation: slideUp 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Index Grid Card */
+.index-page-card {
+    background: rgba(16, 36, 26, 0.9);
+    border: 1px solid rgba(212, 175, 55, 0.24);
+    transition: all 0.2s ease;
+}
+.index-page-card:hover {
+    border-color: #F3E5AB;
+    background: rgba(27, 59, 43, 0.95);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+.index-page-card.is-current {
+    border: 2px solid #F3E5AB;
+    background: linear-gradient(145deg, rgba(139, 30, 30, 0.55), rgba(27, 59, 43, 0.96));
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
+}
+
+/* Subtle Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #10241A;
+}
+::-webkit-scrollbar-thumb {
+    background: #8C6D1F;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #D4AF37;
+}
+
+/* Keyboard Hint Badges */
+.kbd-hint {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 20px;
+    padding: 0 5px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--gold-light);
+    background: rgba(10, 24, 17, 0.8);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Responsive tweaks for mobile QR viewing */
+@media (max-width: 640px) {
+    .corner-ornament {
+        width: 12px;
+        height: 12px;
+    }
+    .transcript-body p {
+        text-align: left;
+    }
+}
