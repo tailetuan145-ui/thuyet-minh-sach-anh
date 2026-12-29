@@ -18,22 +18,36 @@ thuyet-minh-sach-anh/
 └── README.md           # Tài liệu hướng dẫn sử dụng
 ```
 
-## Quy ước ánh xạ ảnh từ `SÁCH ẢNH/` sang `assets/pages/`
+## Quy ước ánh xạ ảnh & audio thuyết minh (`assets/pages/` và `assets/audio/`)
 
-Toàn bộ 56 ảnh gốc trong `SÁCH ẢNH/` đã được chuyển sang định dạng JPG tối ưu (tải nhanh trên điện thoại khi quét mã QR) tại `assets/pages/`:
+Toàn bộ 56 ảnh gốc trong `SÁCH ẢNH/` đã được chuyển sang JPG tối ưu tại `assets/pages/`. Các file âm thanh MP3 cho **18 trang nội dung đầu tiên** (từ `audio-20261229T072904Z-1-001/audio/`) đã được chép chuẩn hóa vào `assets/audio/` (~27.14 MB, **15 file MP3**):
 
-| Trang web (`?page=`) | File ảnh trong `assets/pages/` | Ảnh gốc `SÁCH ẢNH/` | Nội dung |
-|---|---|---|---|
-| `?page=1` | `page-01.jpg` | `1.png` | Trang bìa: Biên niên hình ảnh kỷ niệm 75 năm |
-| `?page=2` | `page-02.jpg` | `2.png` | Lời mở đầu |
-| `?page=3` | `page-03.jpg` | `3.png` | Chương 1: Cội nguồn lịch sử |
-| `?page=4` | `page-04.jpg` | `4.png` | Trang sách số 1 (có QR): Cách mạng Tháng 8 thành công năm 1945 |
-| `?page=5` | `page-05.jpg` | `5.png` | Trang sách số 2 (có QR): Những tổ chức đầu tiên đặt nền móng cho lực lượng CAND |
-| `?page=6` | `page-06.jpg` | `6.png` | Trang sách số 3 (có QR): Thống nhất tổ chức và hoạt động bảo vệ chính quyền cách mạng |
-| ... | ... | ... | ... |
-| `?page=54` | `page-54.jpg` | `54.png` | Trang sách số 47: Tiếp bước tương lai |
-| `?page=55` | `page-55.jpg` | `55.png` | Trang sách số 48: Tiếp bước tương lai |
-| `?page=56` | `page-56.jpg` | `56.png` | Trang bìa sau: 75 năm vì sự thật và công lý |
+| Trang web (`?page=`) | Ảnh (`assets/pages/`) | Audio (`assets/audio/`) | Nguồn audio gốc | Nội dung |
+|---|---|---|---|---|
+| `?page=1` | `page-01.jpg` | — | — | Trang bìa: Biên niên hình ảnh kỷ niệm 75 năm |
+| `?page=2` | `page-02.jpg` | — | — | Lời mở đầu |
+| `?page=3` | `page-03.jpg` | — | — | Chương 1: Cội nguồn lịch sử |
+| `?page=4` | `page-04.jpg` | `page-04.mp3` | `1.mp3` | Trang sách số 1: Cách mạng Tháng Tám thành công năm 1945 |
+| `?page=5` | `page-05.jpg` | `page-05.mp3` | `2.mp3` | Trang sách số 2: Những tổ chức đầu tiên đặt nền móng cho lực lượng CAND |
+| `?page=6` | `page-06.jpg` | `page-06.mp3` | `3&4.mp3` | Trang sách số 3: Thống nhất tổ chức và hoạt động bảo vệ chính quyền cách mạng |
+| `?page=7` | `page-07.jpg` | `page-06.mp3` *(dùng chung)* | `3&4.mp3` | Trang sách số 4: Thống nhất tổ chức và hoạt động bảo vệ chính quyền cách mạng (tiếp) |
+| `?page=8` | `page-08.jpg` | `page-08.mp3` | `5.mp3` | Trang sách số 5: Bối cảnh và yêu cầu thành lập lực lượng Chấp pháp |
+| `?page=9` | `page-09.jpg` | `page-09.mp3` | `6.mp3` | Trang sách số 6: Dấu mốc hình thành Văn phòng CQCSĐT (31/12/1951) |
+| `?page=10` | `page-10.jpg` | `page-10.mp3` | `7.mp3` | Trang sách số 7: Những hoạt động đầu tiên của lực lượng Chấp pháp |
+| `?page=11` | `page-11.jpg` | `page-11.mp3` | `8&9.mp3` | Trang sách số 8: Những chiến công ngày đầu thành lập |
+| `?page=12` | `page-12.jpg` | `page-11.mp3` *(dùng chung)* | `8&9.mp3` | Trang sách số 9: Những đóng góp trong chiến thắng Điện Biên Phủ |
+| `?page=13` | `page-13.jpg` | — | — | Chương 2: Những chặng đường xây dựng và trưởng thành |
+| `?page=14` | `page-14.jpg` | `page-14.mp3` | `10.mp3` | Trang sách số 10: Bối cảnh đất nước sau Hiệp định Giơ-ne-vơ năm 1954 |
+| `?page=15` | `page-15.jpg` | `page-15.mp3` | `11.mp3` | Trang sách số 11: Triển khai nghiệp vụ sau kháng chiến |
+| `?page=16` | `page-16.jpg` | `page-16.mp3` | `12.mp3` | Trang sách số 12: Chuyên án tiễu phỉ |
+| `?page=17` | `page-17.jpg` | `page-17.mp3` | `13.mp3` | Trang sách số 13: Thành lập Cục Chấp pháp |
+| `?page=18` | `page-18.jpg` | `page-18.mp3` | `14&15.mp3` | Trang sách số 14: Đóng góp trong kháng chiến chống Mỹ |
+| `?page=19` | `page-19.jpg` | `page-18.mp3` *(dùng chung)* | `14&15.mp3` | Trang sách số 15: Đóng góp trong kháng chiến chống Mỹ (tiếp) |
+| `?page=20` | `page-20.jpg` | `page-20.mp3` | `16.mp3` | Trang sách số 16: Hiệp định Paris 1973 – Bước ngoặt tiến tới hòa bình |
+| `?page=21` | `page-21.jpg` | `page-21.mp3` | `17.mp3` | Trang sách số 17: Công tác sau ngày thống nhất |
+| `?page=22` | `page-22.jpg` | `page-22.mp3` | `18.mp3` | Trang sách số 18: Hoàn thiện cơ sở pháp lý – Kiện toàn bộ máy |
+| `?page=54..55` | `page-54..55.jpg` | — | — | Trang sách số 47..48: Tiếp bước tương lai |
+| `?page=56` | `page-56.jpg` | — | — | Trang bìa sau: 75 năm vì sự thật và công lý |
 
 ## Hướng dẫn thêm file Audio thuyết minh MP3
 

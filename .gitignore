@@ -2,6 +2,9 @@
 # Website đã dùng bộ 56 ảnh JPG tối ưu tại assets/pages/ (~27 MB).
 SÁCH ẢNH/
 
+# Bỏ qua thư mục audio gốc đã giải nén (đã chép & đổi tên chuẩn vào assets/audio/).
+audio-20261229T072904Z-1-001/
+
 # File hệ điều hành & editor
 .DS_Store
 Thumbs.db
