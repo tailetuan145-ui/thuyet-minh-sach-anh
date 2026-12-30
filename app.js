@@ -496,9 +496,14 @@
         // Reset & Handle YouTube Video Case-Study Pages vs Audio MP3 Pages
         const hasYoutube = Boolean(page.youtubeId);
         if (el.youtubeIframe) {
-            el.youtubeIframe.src = hasYoutube
-                ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(page.youtubeId)}?rel=0&modestbranding=1`
-                : '';
+            if (hasYoutube) {
+                const originParam = /^https?:\/\//i.test(window.location.origin || '')
+                    ? `&origin=${encodeURIComponent(window.location.origin)}`
+                    : '';
+                el.youtubeIframe.src = `https://www.youtube.com/embed/${encodeURIComponent(page.youtubeId)}?rel=0&playsinline=1${originParam}`;
+            } else {
+                el.youtubeIframe.src = '';
+            }
         }
         if (el.youtubeExternalLink) {
             el.youtubeExternalLink.href = page.youtubeUrl || (hasYoutube ? `https://youtu.be/${page.youtubeId}` : '#');

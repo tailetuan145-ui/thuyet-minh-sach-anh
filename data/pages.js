@@ -386,16 +386,16 @@ const customPages = {
         badge: "Trang sách số 22",
         title: "Vụ án PMU18 (2006 – 2018)",
         subtitle: "Điều tra vụ án đánh bạc, cố ý làm trái và tham ô tài sản tại Ban Quản lý các dự án PMU18 (Video tư liệu YouTube)",
-        youtubeId: "E8CfXsypdmE",
-        youtubeUrl: "https://youtube.com/shorts/E8CfXsypdmE?si=_p-raWoNAWBGsm2n",
+        youtubeId: "IF-lIxPRD2c",
+        youtubeUrl: "https://www.youtube.com/watch?v=IF-lIxPRD2c",
         transcript: "Trang trưng bày số 22 tái hiện vụ án PMU18 (2006 – 2018) liên quan đến Bùi Tiến Dũng (Dũng “con”), Tổng Giám đốc Ban Quản lý các dự án PMU18 thuộc Bộ Giao thông Vận tải. Mời các đồng chí xem video tư liệu vụ án ngay phía trên."
     },
     28: {
         badge: "Trang sách số 23",
         title: "Bài học về kỷ luật, bảo mật và trách nhiệm của cán bộ điều tra",
         subtitle: "Phiên tòa ngày 15/10/2008 liên quan quá trình xử lý thông tin vụ PMU18 (Video tư liệu YouTube)",
-        youtubeId: "E8CfXsypdmE",
-        youtubeUrl: "https://youtube.com/shorts/E8CfXsypdmE?si=_p-raWoNAWBGsm2n",
+        youtubeId: "IF-lIxPRD2c",
+        youtubeUrl: "https://www.youtube.com/watch?v=IF-lIxPRD2c",
         transcript: "Trang trưng bày số 23 nêu bài học sâu sắc về kỷ luật, bảo mật thông tin và trách nhiệm nghề nghiệp của cán bộ điều tra qua phiên tòa xét xử ngày 15/10/2008. Mời các đồng chí xem video tư liệu ngay phía trên."
     },
     29: {
@@ -426,8 +426,8 @@ const customPages = {
         badge: "Trang sách số 27",
         title: "Vụ án Vũ “Nhôm” (2017 – 2020)",
         subtitle: "Điều tra, truy nã quốc tế và xét xử Phan Văn Anh Vũ liên quan đất công tại Đà Nẵng và TP. HCM (Video tư liệu YouTube)",
-        youtubeId: "s0RabBIKmzk",
-        youtubeUrl: "https://youtu.be/s0RabBIKmzk?si=9qtCj7zzE_qhAfhw",
+        youtubeId: "s0RabBlKmzk",
+        youtubeUrl: "https://youtu.be/s0RabBlKmzk?si=9qtCj7zzE_qhAfhw",
         transcript: "Trang trưng bày số 27 tái hiện vụ án Phan Văn Anh Vũ (Vũ “Nhôm”), quyết định truy nã, việc tạm giữ và trục xuất từ Singapore cùng phiên tòa xét xử. Mời các đồng chí xem video tư liệu vụ án ngay phía trên."
     },
     33: {
@@ -450,8 +450,8 @@ const customPages = {
         badge: "Trang sách số 30",
         title: "Vụ án Rance Pharma, Hacofood (2025)",
         subtitle: "Đấu tranh, kiểm kê, niêm phong tang vật và làm rõ đường dây sản xuất, tiêu thụ sữa giả (Video tư liệu YouTube)",
-        youtubeId: "4ZeivN9_lv8",
-        youtubeUrl: "https://youtu.be/4ZeivN9_lv8?si=Wp9rm_rimzwSn-f4",
+        youtubeId: "4ZeivN9_Iv8",
+        youtubeUrl: "https://youtu.be/4ZeivN9_Iv8?si=Wp9rm_rimzwSn-f4",
         transcript: "Trang trưng bày số 30 tái hiện vụ án Rance Pharma, Hacofood (2025) với hoạt động kiểm kê, niêm phong tang vật và làm việc với các đối tượng liên quan đường dây sữa giả. Mời các đồng chí xem video tư liệu vụ án ngay phía trên."
     },
     36: {
