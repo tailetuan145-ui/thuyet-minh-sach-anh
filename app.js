@@ -77,6 +77,7 @@
         'avatarRing', 'presenterStage', 'lipClosedImg', 'lipHalfImg', 'lipOpenImg', 'presenterImg', 'presenterSvg', 'presenterUploadInput',
         'waveformBox', 'speakingStatus',
         'seekBar', 'currentTimeLabel', 'durationLabel', 'audioSourceTag',
+        'audioControlsBox', 'youtubeBox', 'youtubeIframe', 'youtubeExternalLink',
         'playBtn', 'playIconSlot', 'playBtnText', 'restartBtn',
         'autoNextToggle',
         'audioFallbackNotice', 'expectedAudioPath', 'fallbackTtsBtn',
@@ -473,16 +474,38 @@
             });
         }
 
+        // Reset & Handle YouTube Video Case-Study Pages vs Audio MP3 Pages
+        const hasYoutube = Boolean(page.youtubeId);
+        if (el.youtubeIframe) {
+            el.youtubeIframe.src = hasYoutube
+                ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(page.youtubeId)}?rel=0&modestbranding=1`
+                : '';
+        }
+        if (el.youtubeExternalLink) {
+            el.youtubeExternalLink.href = page.youtubeUrl || (hasYoutube ? `https://youtu.be/${page.youtubeId}` : '#');
+        }
+        if (el.youtubeBox) el.youtubeBox.classList.toggle('hidden', !hasYoutube);
+        if (el.audioControlsBox) el.audioControlsBox.classList.toggle('hidden', hasYoutube);
+
         // Reset & Load HTML5 MP3 Audio
         audioAvailable = false;
         el.audioFallbackNotice.classList.add('hidden');
         el.expectedAudioPath.textContent = page.audioSrc;
         el.durationLabel.textContent = '00:00';
         el.currentTimeLabel.textContent = '00:00';
-        el.audioSourceTag.textContent = 'Đang kiểm tra audio...';
         el.seekBar.disabled = true;
         updateSeekBarVisual(0);
 
+        if (hasYoutube) {
+            // Stop MP3 loading on video-only case-study pages
+            el.narrationAudio.removeAttribute('src');
+            el.narrationAudio.load();
+            el.audioSourceTag.textContent = 'Video YouTube';
+            setSpeakingVisual(false, 'Xem video tư liệu vụ án');
+            return;
+        }
+
+        el.audioSourceTag.textContent = 'Đang kiểm tra audio...';
         el.narrationAudio.src = page.audioSrc;
         el.narrationAudio.playbackRate = playbackRate;
         pendingAutoPlay = Boolean(autoPlay);
@@ -583,7 +606,11 @@
             handleAutoNext();
         });
 
+        // Guard: ignore spurious error events fired when src is cleared on YouTube pages
         audio.addEventListener('error', () => {
+            if (!audio.getAttribute('src') || (getPageData(currentPageNumber) && getPageData(currentPageNumber).youtubeId)) {
+                return;
+            }
             audioAvailable = false;
             pendingAutoPlay = false;
             el.seekBar.disabled = true;
@@ -660,6 +687,10 @@
     }
 
     function togglePlayPause() {
+        const curPage = getPageData(currentPageNumber);
+        if (curPage && curPage.youtubeId) {
+            return;
+        }
         if (isSpeakingMode === 'tts') {
             if ('speechSynthesis' in window && window.speechSynthesis.speaking && !isTtsPaused) {
                 window.speechSynthesis.pause();
@@ -782,12 +813,12 @@
         window.speechSynthesis.speak(utterance);
     }
 
-    // --- Auto-Next Page (skips duplicate shared audio tracks so narration flows seamlessly) ---
+    // --- Auto-Next Page (skips duplicate shared audio tracks & YouTube-only pages) ---
     function findNextAutoPage(fromPage) {
         const currentAudio = getPageData(fromPage).audioSrc;
         for (let n = fromPage + 1; n <= TOTAL_PAGES; n++) {
             const candidate = getPageData(n);
-            if (candidate.audioSrc && candidate.audioSrc !== currentAudio) {
+            if (!candidate.youtubeId && candidate.audioSrc && candidate.audioSrc !== currentAudio) {
                 return n;
             }
         }
@@ -851,6 +882,7 @@
             .map((p) => {
                 const padded = pad2(p.pageNumber);
                 const hasText = Boolean((p.transcript || '').trim());
+                const hasVideo = Boolean(p.youtubeId);
                 return `
                     <button type="button" data-page="${p.pageNumber}" class="index-page-card text-left rounded-xl p-2 flex flex-col gap-2 focus:outline-none focus:ring-2 focus:ring-gold-light">
                         <div class="relative w-full aspect-[2000/1414] rounded-lg overflow-hidden bg-police-dark border border-gold-base/30">
@@ -858,7 +890,9 @@
                             <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded bg-crimson-base/95 border border-gold-light/70 text-[10px] font-bold text-gold-light shadow">
                                 ${padded}
                             </span>
-                            ${hasText ? '<span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-gold-light border border-police-dark shadow" title="Đã có kịch bản thuyết minh"></span>' : ''}
+                            ${hasVideo
+                                ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-red-600/95 border border-white/60 text-[9px] font-bold text-white shadow" title="Có video tư liệu YouTube">VIDEO</span>'
+                                : (hasText ? '<span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-gold-light border border-police-dark shadow" title="Đã có kịch bản thuyết minh"></span>' : '')}
                         </div>
                         <div class="px-0.5">
                             <p class="text-[10px] uppercase tracking-wider text-gold-base font-semibold truncate">${escapeHtml(p.badge || `Trang ${padded}`)}</p>

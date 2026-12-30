@@ -352,11 +352,107 @@ const customPages = {
             "Những dấu mốc từ năm 1988 đến năm 2004 và quá trình bổ sung sau đó cho thấy hệ thống pháp luật về tố tụng và tổ chức điều tra hình sự ngày càng được hoàn thiện. Việc chính thức ghi nhận Văn phòng Cơ quan Cảnh sát điều tra về mặt pháp lý đã tạo nền tảng vững chắc để đơn vị không ngừng lớn mạnh, phát huy vai trò tham mưu, hướng dẫn, kiểm tra và phối hợp trong hoạt động điều tra, đáp ứng yêu cầu đấu tranh phòng, chống tội phạm qua từng giai đoạn."
         ].join("\n\n")
     },
+    23: {
+        badge: "Chương 3",
+        title: "Chương 3: Chiến công, thành tích và đóng góp tiêu biểu",
+        subtitle: "Những chuyên án, đại án tiêu biểu khẳng định bản lĩnh và tinh thần thượng tôn pháp luật của lực lượng Cảnh sát điều tra",
+        transcript: ""
+    },
+    24: {
+        badge: "Trang sách số 19",
+        title: "Chuyên án K596 – Khánh Trắng (1996 – 1997)",
+        subtitle: "Đấu tranh triệt phá băng đảng xã hội đen Dương Văn Khánh (Khánh Trắng) tại Hà Nội (Video tư liệu YouTube)",
+        youtubeId: "YwG4BumQGfA",
+        youtubeUrl: "https://www.youtube.com/live/YwG4BumQGfA?si=dv_dRa3AVDZirAoQ",
+        transcript: "Trang trưng bày số 19 tái hiện Chuyên án K596 – Khánh Trắng (1996 – 1997): lực lượng Cảnh sát điều tra thu thập hồ sơ, đấu tranh triệt phá băng đảng xã hội đen do Dương Văn Khánh cầm đầu tại Hà Nội và phiên tòa xét xử năm 1997. Mời các đồng chí xem video tư liệu vụ án ngay phía trên."
+    },
+    25: {
+        badge: "Trang sách số 20",
+        title: "Chuyên án Z501 – Năm Cam (2001 – 2003)",
+        subtitle: "Chuyên án đặc biệt lớn triệt phá tổ chức tội phạm của Trương Văn Cam (Năm Cam) và đồng bọn (Video tư liệu YouTube)",
+        youtubeId: "elGYNbGjwMg",
+        youtubeUrl: "https://youtu.be/elGYNbGjwMg?si=32b9Zre0omuM9v_q",
+        transcript: "Trang trưng bày số 20 tái hiện Chuyên án Z501 – Năm Cam (2001 – 2003) dưới sự chỉ đạo của Trung tướng Nguyễn Việt Thành, đưa hơn 150 bị cáo ra trước vành móng ngựa. Mời các đồng chí xem video tư liệu vụ án ngay phía trên."
+    },
+    26: {
+        badge: "Trang sách số 21",
+        title: "Vụ án Lã Thị Kim Oanh (2002 – 2003)",
+        subtitle: "Vụ án tham ô, cố ý làm trái tại Bộ Nông nghiệp và Phát triển nông thôn (Video tư liệu YouTube)",
+        youtubeId: "E8CfXsypdmE",
+        youtubeUrl: "https://youtube.com/shorts/E8CfXsypdmE?si=_p-raWoNAWBGsm2n",
+        transcript: "Trang trưng bày số 21 tái hiện quá trình điều tra, thẩm vấn và xét xử bị cáo Lã Thị Kim Oanh cùng các bị cáo liên quan tại Bộ Nông nghiệp và Phát triển nông thôn (2002 – 2003). Mời các đồng chí xem video tư liệu vụ án ngay phía trên."
+    },
+    27: {
+        badge: "Trang sách số 22",
+        title: "Vụ án PMU18 (2006 – 2018)",
+        subtitle: "Điều tra vụ án đánh bạc, cố ý làm trái và tham ô tài sản tại Ban Quản lý các dự án PMU18 (Video tư liệu YouTube)",
+        youtubeId: "E8CfXsypdmE",
+        youtubeUrl: "https://youtube.com/shorts/E8CfXsypdmE?si=_p-raWoNAWBGsm2n",
+        transcript: "Trang trưng bày số 22 tái hiện vụ án PMU18 (2006 – 2018) liên quan đến Bùi Tiến Dũng (Dũng “con”), Tổng Giám đốc Ban Quản lý các dự án PMU18 thuộc Bộ Giao thông Vận tải. Mời các đồng chí xem video tư liệu vụ án ngay phía trên."
+    },
+    28: {
+        badge: "Trang sách số 23",
+        title: "Bài học về kỷ luật, bảo mật và trách nhiệm của cán bộ điều tra",
+        subtitle: "Phiên tòa ngày 15/10/2008 liên quan quá trình xử lý thông tin vụ PMU18 (Video tư liệu YouTube)",
+        youtubeId: "E8CfXsypdmE",
+        youtubeUrl: "https://youtube.com/shorts/E8CfXsypdmE?si=_p-raWoNAWBGsm2n",
+        transcript: "Trang trưng bày số 23 nêu bài học sâu sắc về kỷ luật, bảo mật thông tin và trách nhiệm nghề nghiệp của cán bộ điều tra qua phiên tòa xét xử ngày 15/10/2008. Mời các đồng chí xem video tư liệu ngay phía trên."
+    },
+    29: {
+        badge: "Trang sách số 24",
+        title: "Vụ án Trịnh Xuân Thanh – Đinh La Thăng (2017 – 2018)",
+        subtitle: "Điều tra, truy nã quốc tế và xét xử bị cáo Trịnh Xuân Thanh tại PVC – Tập đoàn Dầu khí Quốc gia (Video tư liệu YouTube)",
+        youtubeId: "XikbTUr78YU",
+        youtubeUrl: "https://youtu.be/XikbTUr78YU?si=c6fpH0GQm0CbR-OI",
+        transcript: "Trang trưng bày số 24 tái hiện quá trình điều tra, truy nã quốc tế và xét xử bị cáo Trịnh Xuân Thanh (Nguyên Chủ tịch HĐQT Tổng công ty CP Xây lắp Dầu khí Việt Nam PVC). Mời các đồng chí xem video tư liệu vụ án ngay phía trên."
+    },
+    30: {
+        badge: "Trang sách số 25",
+        title: "Vụ án Trịnh Xuân Thanh – Đinh La Thăng (2017 – 2018) (tiếp)",
+        subtitle: "Điều tra, khám xét và xét xử bị cáo Đinh La Thăng liên quan các sai phạm kinh tế tại PVN (Video tư liệu YouTube)",
+        youtubeId: "XikbTUr78YU",
+        youtubeUrl: "https://youtu.be/XikbTUr78YU?si=c6fpH0GQm0CbR-OI",
+        transcript: "Trang trưng bày số 25 tiếp tục tái hiện quá trình điều tra, dẫn giải và xét xử bị cáo Đinh La Thăng liên quan sai phạm kinh tế tại PVN và Dự án Nhiệt điện Thái Bình 2. Mời các đồng chí xem video tư liệu vụ án ngay phía trên."
+    },
+    31: {
+        badge: "Trang sách số 26",
+        title: "Vụ án Nguyễn Thành Tài (2018)",
+        subtitle: "Sai phạm đấu thầu dự án tại khu đất vàng số 8–12 Lê Duẩn, Quận 1, TP. Hồ Chí Minh (Video tư liệu YouTube)",
+        youtubeId: "65en8b9vuTc",
+        youtubeUrl: "https://youtube.com/shorts/65en8b9vuTc?si=rPz0p4yFAhvh2AQI",
+        transcript: "Trang trưng bày số 26 tái hiện vụ án Nguyễn Thành Tài (Nguyên Phó Chủ tịch UBND TP. HCM) về sai phạm tại khu đất số 8–12 Lê Duẩn, Quận 1, TP. Hồ Chí Minh. Mời các đồng chí xem video tư liệu vụ án ngay phía trên."
+    },
+    32: {
+        badge: "Trang sách số 27",
+        title: "Vụ án Vũ “Nhôm” (2017 – 2020)",
+        subtitle: "Điều tra, truy nã quốc tế và xét xử Phan Văn Anh Vũ liên quan đất công tại Đà Nẵng và TP. HCM (Video tư liệu YouTube)",
+        youtubeId: "s0RabBIKmzk",
+        youtubeUrl: "https://youtu.be/s0RabBIKmzk?si=9qtCj7zzE_qhAfhw",
+        transcript: "Trang trưng bày số 27 tái hiện vụ án Phan Văn Anh Vũ (Vũ “Nhôm”), quyết định truy nã, việc tạm giữ và trục xuất từ Singapore cùng phiên tòa xét xử. Mời các đồng chí xem video tư liệu vụ án ngay phía trên."
+    },
+    33: {
+        badge: "Trang sách số 28",
+        title: "Vụ án Trịnh Văn Quyết FLC (2022)",
+        subtitle: "Điều tra hành vi thao túng thị trường chứng khoán và lừa đảo chiếm đoạt tài sản tại Tập đoàn FLC (Video tư liệu YouTube)",
+        youtubeId: "YfrTYDHW5L8",
+        youtubeUrl: "https://youtu.be/YfrTYDHW5L8?si=xLsJz8K6ISv5-QMS",
+        transcript: "Trang trưng bày số 28 tái hiện quá trình khám xét, thu giữ tài liệu điện tử và xét xử Trịnh Văn Quyết (Nguyên Chủ tịch HĐQT Công ty CP Tập đoàn FLC). Mời các đồng chí xem video tư liệu vụ án ngay phía trên."
+    },
+    34: {
+        badge: "Trang sách số 29",
+        title: "Vụ án Kẹo Kera (2025)",
+        subtitle: "Điều tra hành vi lừa dối khách hàng liên quan kẹo rau củ Kera (Video tư liệu YouTube)",
+        youtubeId: "XBuJKFnEx1o",
+        youtubeUrl: "https://youtu.be/XBuJKFnEx1o?si=Zrke4AGE2xqXgNaN",
+        transcript: "Trang trưng bày số 29 tái hiện quá trình kiểm nghiệm, bắt giữ, thu giữ tang vật và xét xử sơ thẩm vụ án Kẹo Kera (2025) về hành vi lừa dối khách hàng. Mời các đồng chí xem video tư liệu vụ án ngay phía trên."
+    },
     35: {
         badge: "Trang sách số 30",
         title: "Vụ án Rance Pharma, Hacofood (2025)",
-        subtitle: "Đấu tranh, kiểm kê, niêm phong tang vật và làm rõ đường dây sản xuất, tiêu thụ sữa giả",
-        transcript: ""
+        subtitle: "Đấu tranh, kiểm kê, niêm phong tang vật và làm rõ đường dây sản xuất, tiêu thụ sữa giả (Video tư liệu YouTube)",
+        youtubeId: "4ZeivN9_lv8",
+        youtubeUrl: "https://youtu.be/4ZeivN9_lv8?si=Wp9rm_rimzwSn-f4",
+        transcript: "Trang trưng bày số 30 tái hiện vụ án Rance Pharma, Hacofood (2025) với hoạt động kiểm kê, niêm phong tang vật và làm việc với các đối tượng liên quan đường dây sữa giả. Mời các đồng chí xem video tư liệu vụ án ngay phía trên."
     },
     36: {
         badge: "Trang sách số 31",
@@ -548,6 +644,7 @@ const customPages = {
         badge: "Trang bìa sau",
         title: "75 năm vì sự thật và công lý",
         subtitle: "Biên niên hình ảnh kỷ niệm 75 năm Ngày truyền thống Văn phòng Cơ quan Cảnh sát điều tra (31/12/1951 – 31/12/2026)",
+        audioSrc: "./assets/audio/page-56.mp3",
         transcript: [
             "Kính thưa các đồng chí! Chúng ta vừa cùng nhau đi qua trọn vẹn 56 trang của Biên niên hình ảnh kỷ niệm 75 năm Ngày truyền thống Văn phòng Cơ quan Cảnh sát điều tra.",
             "75 năm vì sự thật và công lý — truyền thống anh hùng của các thế hệ đi trước sẽ mãi là ngọn lửa soi đường cho thế hệ cán bộ, chiến sĩ hôm nay và mai sau tiếp tục phấn đấu, hoàn thành xuất sắc mọi nhiệm vụ được Đảng, Nhà nước và Nhân dân giao phó.",
@@ -569,6 +666,8 @@ const pagesData = Array.from({ length: 56 }, (_, idx) => {
         subtitle: custom.subtitle || "Đang cập nhật mô tả tư liệu lịch sử — vui lòng bổ sung trong file data/pages.js",
         pageImage: `./assets/pages/page-${padded}.jpg`,
         audioSrc: custom.audioSrc || `./assets/audio/page-${padded}.mp3`,
+        youtubeId: custom.youtubeId || "",
+        youtubeUrl: custom.youtubeUrl || "",
         transcript: custom.transcript !== undefined ? custom.transcript : ""
     };
 });
