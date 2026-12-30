@@ -15,15 +15,21 @@
     'use strict';
 
     const TOTAL_PAGES = Array.isArray(window.pagesData) ? window.pagesData.length : 56;
-    const STORAGE_KEY_AUTO_NEXT = 'vp_cqcsdt_auto_next';
+    const STORAGE_KEY_AUTO_NEXT = 'vp_cqcsdt_auto_next_v2';
     const STORAGE_KEY_RATE = 'vp_cqcsdt_playback_rate';
 
     // --- State ---
     let currentPageNumber = 1;
     let playbackRate = parseFloat(localStorage.getItem(STORAGE_KEY_RATE) || '1.0') || 1.0;
-    let autoNext = localStorage.getItem(STORAGE_KEY_AUTO_NEXT) === 'true';
+    const storedAutoNext = localStorage.getItem(STORAGE_KEY_AUTO_NEXT);
+    let autoNext = storedAutoNext === null ? true : storedAutoNext === 'true';
 
     let audioAvailable = false;
+    let pendingAutoPlay = false;
+    let wasAutoAdvancing = false;
+    let autoSkipCount = 0;
+    let autoplayUnlockBound = false;
+    let autoNextTimer = null;
     let isSeeking = false;
     let isSpeakingMode = 'none'; // 'none' | 'mp3' | 'tts'
     let isTtsSpeaking = false;
@@ -300,6 +306,12 @@
 
     // --- Stop Everything (Audio MP3 & Browser TTS) ---
     function stopAllNarration() {
+        pendingAutoPlay = false;
+        if (autoNextTimer) {
+            clearTimeout(autoNextTimer);
+            autoNextTimer = null;
+        }
+
         // Stop MP3
         el.narrationAudio.pause();
         try {
@@ -322,14 +334,72 @@
         setSpeakingVisual(false, 'Sẵn sàng thuyết minh');
     }
 
+    // One-time unlock listener for browsers that block unmuted autoplay before first tap
+    function bindAutoplayUnlockOnce() {
+        if (autoplayUnlockBound) return;
+        autoplayUnlockBound = true;
+        const unlock = (e) => {
+            // Skip if user clicked directly on play/nav/index/bgm controls (they handle themselves)
+            const t = e.target;
+            if (t && t.closest && t.closest('button, input, label, a')) {
+                cleanup();
+                return;
+            }
+            cleanup();
+            if (isSpeakingMode === 'none' && audioAvailable && el.narrationAudio.paused) {
+                playMp3OrFallback();
+            }
+        };
+        const cleanup = () => {
+            document.removeEventListener('pointerdown', unlock, true);
+            document.removeEventListener('keydown', unlock, true);
+            autoplayUnlockBound = false;
+        };
+        document.addEventListener('pointerdown', unlock, true);
+        document.addEventListener('keydown', unlock, true);
+    }
+
+    function attemptAutoPlay() {
+        if (!pendingAutoPlay) return;
+        const audio = el.narrationAudio;
+        if (!audioAvailable && audio.readyState < 1) return;
+
+        pendingAutoPlay = false;
+        stopTtsOnly();
+        ensureLipAnalyser();
+        isSpeakingMode = 'mp3';
+        audio.playbackRate = playbackRate;
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+            playPromise.catch((err) => {
+                if (err && err.name === 'NotAllowedError') {
+                    isSpeakingMode = 'none';
+                    setSpeakingVisual(false, 'Chạm màn hình hoặc nhấn Phát');
+                    bindAutoplayUnlockOnce();
+                } else {
+                    audioAvailable = false;
+                    isSpeakingMode = 'none';
+                    el.seekBar.disabled = true;
+                    el.audioSourceTag.textContent = 'Chưa có MP3';
+                    el.audioFallbackNotice.classList.remove('hidden');
+                    setSpeakingVisual(false, 'Chưa có file audio MP3');
+                }
+            });
+        }
+    }
+
     // --- Load Page ---
     function loadPage(pageNumber, options = {}) {
-        const { autoPlay = false, updateHistory = true } = options;
+        const { autoPlay = true, updateHistory = true, fromAutoNext = false } = options;
         const target = Math.max(1, Math.min(TOTAL_PAGES, Number(pageNumber) || 1));
         const page = getPageData(target);
 
         currentPageNumber = target;
         stopAllNarration();
+        wasAutoAdvancing = Boolean(fromAutoNext);
+        if (!fromAutoNext) {
+            autoSkipCount = 0;
+        }
 
         if (updateHistory) {
             syncUrlWithPage(target);
@@ -415,14 +485,31 @@
 
         el.narrationAudio.src = page.audioSrc;
         el.narrationAudio.playbackRate = playbackRate;
+        pendingAutoPlay = Boolean(autoPlay);
         el.narrationAudio.load();
 
+        // Try immediate play (succeeds cleanly when called inside a click/key gesture!)
         if (autoPlay) {
-            // Try playing MP3 right away when auto-advancing
-            setTimeout(() => {
-                if (currentPageNumber !== target) return;
-                playMp3OrFallback();
-            }, 350);
+            ensureLipAnalyser();
+            const directPromise = el.narrationAudio.play();
+            if (directPromise !== undefined) {
+                directPromise
+                    .then(() => {
+                        pendingAutoPlay = false;
+                        isSpeakingMode = 'mp3';
+                    })
+                    .catch((err) => {
+                        if (currentPageNumber !== target) return;
+                        if (err && err.name === 'NotAllowedError') {
+                            pendingAutoPlay = false;
+                            isSpeakingMode = 'none';
+                            setSpeakingVisual(false, 'Chạm màn hình hoặc nhấn Phát');
+                            bindAutoplayUnlockOnce();
+                        }
+                        // For AbortError/NotSupportedError while loading, keep pendingAutoPlay
+                        // so loadedmetadata/canplay will retry once MP3 finishes buffering
+                    });
+            }
         }
     }
 
@@ -449,11 +536,13 @@
 
         audio.addEventListener('loadedmetadata', () => {
             audioAvailable = true;
+            autoSkipCount = 0;
             el.audioFallbackNotice.classList.add('hidden');
             el.seekBar.disabled = false;
             el.durationLabel.textContent = formatTime(audio.duration);
             el.audioSourceTag.textContent = 'Audio MP3';
             audio.playbackRate = playbackRate;
+            attemptAutoPlay();
         });
 
         audio.addEventListener('canplay', () => {
@@ -461,6 +550,7 @@
             el.audioFallbackNotice.classList.add('hidden');
             el.seekBar.disabled = false;
             el.audioSourceTag.textContent = 'Audio MP3';
+            attemptAutoPlay();
         });
 
         audio.addEventListener('play', () => {
@@ -495,6 +585,7 @@
 
         audio.addEventListener('error', () => {
             audioAvailable = false;
+            pendingAutoPlay = false;
             el.seekBar.disabled = true;
             el.durationLabel.textContent = '00:00';
             el.audioSourceTag.textContent = 'Chưa có MP3';
@@ -502,6 +593,17 @@
             if (isSpeakingMode === 'mp3') {
                 isSpeakingMode = 'none';
                 setSpeakingVisual(false, 'Chưa có file audio MP3');
+            }
+            // If we arrived via Auto-Next and this page has no MP3, smoothly skip to next page with audio
+            if (wasAutoAdvancing && autoNext && currentPageNumber < TOTAL_PAGES && autoSkipCount < TOTAL_PAGES) {
+                autoSkipCount++;
+                const nextPage = findNextAutoPage(currentPageNumber);
+                if (nextPage) {
+                    el.speakingStatus.textContent = `Bỏ qua trang chưa có audio → ${pad2(nextPage)}...`;
+                    loadPage(nextPage, { autoPlay: true, fromAutoNext: true });
+                } else {
+                    wasAutoAdvancing = false;
+                }
             }
         });
 
@@ -680,18 +782,32 @@
         window.speechSynthesis.speak(utterance);
     }
 
-    // --- Auto-Next Page ---
+    // --- Auto-Next Page (skips duplicate shared audio tracks so narration flows seamlessly) ---
+    function findNextAutoPage(fromPage) {
+        const currentAudio = getPageData(fromPage).audioSrc;
+        for (let n = fromPage + 1; n <= TOTAL_PAGES; n++) {
+            const candidate = getPageData(n);
+            if (candidate.audioSrc && candidate.audioSrc !== currentAudio) {
+                return n;
+            }
+        }
+        return fromPage < TOTAL_PAGES ? fromPage + 1 : null;
+    }
+
     function handleAutoNext() {
         if (!autoNext) return;
-        if (currentPageNumber >= TOTAL_PAGES) {
+        const nextPage = findNextAutoPage(currentPageNumber);
+        if (!nextPage) {
             el.speakingStatus.textContent = 'Đã hoàn thành toàn bộ 56 trang!';
             return;
         }
-        el.speakingStatus.textContent = `Đang chuyển sang trang ${pad2(currentPageNumber + 1)}...`;
+        el.speakingStatus.textContent = `Tự chuyển sang trang ${pad2(nextPage)}...`;
         const scheduledPage = currentPageNumber;
-        setTimeout(() => {
+        if (autoNextTimer) clearTimeout(autoNextTimer);
+        autoNextTimer = setTimeout(() => {
+            autoNextTimer = null;
             if (autoNext && currentPageNumber === scheduledPage && isSpeakingMode === 'none') {
-                loadPage(currentPageNumber + 1, { autoPlay: true });
+                loadPage(nextPage, { autoPlay: true, fromAutoNext: true });
             }
         }, 1200);
     }
@@ -718,13 +834,13 @@
     // --- Navigation ---
     function goPrev() {
         if (currentPageNumber > 1) {
-            loadPage(currentPageNumber - 1);
+            loadPage(currentPageNumber - 1, { autoPlay: true });
         }
     }
 
     function goNext() {
         if (currentPageNumber < TOTAL_PAGES) {
-            loadPage(currentPageNumber + 1);
+            loadPage(currentPageNumber + 1, { autoPlay: true });
         }
     }
 
@@ -757,7 +873,7 @@
             btn.addEventListener('click', () => {
                 const pageNum = Number(btn.dataset.page);
                 closeIndexModal();
-                loadPage(pageNum);
+                loadPage(pageNum, { autoPlay: true });
             });
         });
 
@@ -1042,6 +1158,6 @@
         setPlaybackRate(playbackRate);
 
         const initialPage = getInitialPageFromUrl();
-        loadPage(initialPage, { updateHistory: true });
+        loadPage(initialPage, { autoPlay: true, updateHistory: true });
     });
 })();
