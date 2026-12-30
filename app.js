@@ -8,7 +8,7 @@
  * 3. Trình phát Audio MP3 HTML5 chuyên nghiệp (Play/Pause, Restart, Seek bar, 0.9x–1.5x, Auto-next)
  * 4. Tự động kích hoạt hiệu ứng sóng âm & vòng sáng vàng kim quanh ảnh Đại uý Nguyễn Phan Hiền Anh
  * 5. Dự phòng giọng đọc AI trình duyệt (Web Speech API) khi file MP3 chưa được tải lên
- * 6. Lightbox phóng to toàn màn hình & Nhạc nền bảo tàng (Web Audio API)
+ * 6. Lightbox phóng to toàn màn hình & Nhạc nền bảo tàng (Playlist 3 ca khúc CAND + tự giảm âm khi thuyết minh)
  */
 
 (function () {
@@ -17,6 +17,16 @@
     const TOTAL_PAGES = Array.isArray(window.pagesData) ? window.pagesData.length : 56;
     const STORAGE_KEY_AUTO_NEXT = 'vp_cqcsdt_auto_next_v2';
     const STORAGE_KEY_RATE = 'vp_cqcsdt_playback_rate';
+    const STORAGE_KEY_BGM = 'vp_cqcsdt_bgm_enabled_v1';
+    const STORAGE_KEY_BGM_TRACK = 'vp_cqcsdt_bgm_track_v1';
+
+    const BGM_TRACKS = [
+        { src: './assets/bgm/bgm-01.mp3', shortLabel: 'Nhạc 1/3', title: 'Nhạc nền 1/3 (Hành khúc / Hòa tấu CAND)' },
+        { src: './assets/bgm/bgm-02.mp3', shortLabel: 'Nhạc 2/3', title: 'Nhạc nền 2/3 (Ca khúc truyền thống CAND)' },
+        { src: './assets/bgm/bgm-03.mp3', shortLabel: 'Nhạc 3/3', title: 'Nhạc nền 3/3 — Giữ cho cuộc sống bình yên' }
+    ];
+    const BGM_VOL_IDLE = 0.22;
+    const BGM_VOL_DUCK = 0.06;
 
     // --- State ---
     let currentPageNumber = 1;
@@ -40,11 +50,16 @@
     let touchStartX = null;
     let touchStartY = null;
 
-    // Web Audio API Ambient Pad
-    let audioCtx = null;
-    let bgmGain = null;
-    let bgmRunning = false;
-    let bgmTimer = null;
+    // Background Music Playlist (HTML5 <audio> with smart ducking & YouTube auto-pause)
+    const storedBgm = localStorage.getItem(STORAGE_KEY_BGM);
+    let bgmEnabled = storedBgm === null ? true : storedBgm === 'true';
+    let bgmTrackIndex = parseInt(localStorage.getItem(STORAGE_KEY_BGM_TRACK) || '0', 10);
+    if (Number.isNaN(bgmTrackIndex) || bgmTrackIndex < 0 || bgmTrackIndex >= BGM_TRACKS.length) {
+        bgmTrackIndex = 0;
+    }
+    let bgmFadeTimer = null;
+    let bgmErrorCount = 0;
+    let bgmBlockedByAutoplay = false;
 
     // Real-time Lip-Sync Engine (Web Audio API AnalyserNode + TTS fallback cadence)
     let lipCtx = null;
@@ -62,8 +77,8 @@
     // --- DOM References ---
     const el = {};
     const ids = [
-        'narrationAudio',
-        'toggleBgmBtn', 'bgmIconSlot', 'bgmLabel',
+        'narrationAudio', 'bgmAudio',
+        'toggleBgmBtn', 'nextBgmBtn', 'bgmIconSlot', 'bgmLabel',
         'pageCounterBadge', 'progressLabel', 'progressPercent', 'progressBar',
         'pageBadgeText', 'pageTitle', 'pageSubtitle',
         'frameLabel', 'copyLinkBtn', 'copyLinkIconSlot', 'copyLinkText', 'zoomBtn',
@@ -295,6 +310,7 @@
         if (statusText) {
             el.speakingStatus.textContent = statusText;
         }
+        updateBgmDucking(active);
     }
 
     function updateSeekBarVisual(percent) {
@@ -349,6 +365,9 @@
             cleanup();
             if (isSpeakingMode === 'none' && audioAvailable && el.narrationAudio.paused) {
                 playMp3OrFallback();
+            }
+            if (bgmEnabled && bgmBlockedByAutoplay && !isCurrentPageYoutube()) {
+                startBgmPlayback();
             }
         };
         const cleanup = () => {
@@ -502,8 +521,11 @@
             el.narrationAudio.load();
             el.audioSourceTag.textContent = 'Video YouTube';
             setSpeakingVisual(false, 'Xem video tư liệu vụ án');
+            syncBgmForPage();
             return;
         }
+
+        syncBgmForPage();
 
         el.audioSourceTag.textContent = 'Đang kiểm tra audio...';
         el.narrationAudio.src = page.audioSrc;
@@ -1013,60 +1035,159 @@
         reader.readAsDataURL(file);
     }
 
-    // --- Soft Ambient Museum Music (Web Audio API) ---
-    function toggleAmbientMusic() {
-        if (!bgmRunning) {
-            if (!audioCtx) {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) return;
-                audioCtx = new AudioCtx();
-                bgmGain = audioCtx.createGain();
-                // Very soft background level so it never overpowers narration
-                bgmGain.gain.value = 0.032;
-                bgmGain.connect(audioCtx.destination);
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
+    // --- Museum Background Music Playlist (HTML5 <audio> + smart ducking) ---
+    function isCurrentPageYoutube() {
+        const p = getPageData(currentPageNumber);
+        return Boolean(p && p.youtubeId);
+    }
 
-            const chords = [
-                [220.0, 261.63, 329.63], // Am
-                [174.61, 220.0, 261.63], // F
-                [196.0, 246.94, 293.66], // G
-                [220.0, 261.63, 329.63]  // Am
-            ];
-            let step = 0;
-
-            const playPad = () => {
-                if (!bgmRunning) return;
-                const now = audioCtx.currentTime;
-                chords[step % chords.length].forEach((freq) => {
-                    const osc = audioCtx.createOscillator();
-                    const noteGain = audioCtx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.value = freq;
-                    noteGain.gain.setValueAtTime(0, now);
-                    noteGain.gain.linearRampToValueAtTime(0.32, now + 1.5);
-                    noteGain.gain.linearRampToValueAtTime(0, now + 4.8);
-                    osc.connect(noteGain);
-                    noteGain.connect(bgmGain);
-                    osc.start(now);
-                    osc.stop(now + 5);
-                });
-                step++;
-            };
-
-            bgmRunning = true;
-            playPad();
-            bgmTimer = setInterval(playPad, 4800);
-            setIcon(el.bgmIconSlot, 'volume-2', 'w-3.5 h-3.5 sm:w-4 sm:h-4');
-            el.bgmLabel.textContent = 'Nhạc nền: Bật';
-        } else {
-            bgmRunning = false;
-            clearInterval(bgmTimer);
-            setIcon(el.bgmIconSlot, 'volume-x', 'w-3.5 h-3.5 sm:w-4 sm:h-4');
-            el.bgmLabel.textContent = 'Nhạc nền: Tắt';
+    function fadeBgmVolume(targetVol) {
+        const bgm = el.bgmAudio;
+        if (!bgm) return;
+        if (bgmFadeTimer) {
+            clearInterval(bgmFadeTimer);
+            bgmFadeTimer = null;
         }
+        const target = Math.max(0, Math.min(1, targetVol));
+        const start = bgm.volume;
+        if (Math.abs(target - start) < 0.005) {
+            bgm.volume = target;
+            return;
+        }
+        const steps = 10;
+        let step = 0;
+        bgmFadeTimer = setInterval(() => {
+            step++;
+            const ratio = step / steps;
+            bgm.volume = Math.max(0, Math.min(1, start + (target - start) * ratio));
+            if (step >= steps) {
+                clearInterval(bgmFadeTimer);
+                bgmFadeTimer = null;
+            }
+        }, 35);
+    }
+
+    function updateBgmDucking(isNarrationActive) {
+        if (!el.bgmAudio || !bgmEnabled || isCurrentPageYoutube()) return;
+        fadeBgmVolume(isNarrationActive ? BGM_VOL_DUCK : BGM_VOL_IDLE);
+    }
+
+    function updateBgmUi(pausedForVideo = false) {
+        if (!el.bgmIconSlot || !el.bgmLabel || !el.toggleBgmBtn) return;
+        const track = BGM_TRACKS[bgmTrackIndex];
+        if (!bgmEnabled) {
+            setIcon(el.bgmIconSlot, 'volume-x', 'w-3.5 h-3.5');
+            el.bgmLabel.textContent = 'Nhạc nền: Tắt';
+            el.toggleBgmBtn.title = 'Bật nhạc nền bảo tàng';
+            if (el.nextBgmBtn) el.nextBgmBtn.classList.add('hidden');
+            if (el.nextBgmBtn) el.nextBgmBtn.classList.remove('flex');
+        } else if (pausedForVideo) {
+            setIcon(el.bgmIconSlot, 'volume-1', 'w-3.5 h-3.5');
+            el.bgmLabel.textContent = 'Nhạc: Tạm ngắt';
+            el.toggleBgmBtn.title = 'Tạm ngắt nhạc nền khi xem video tư liệu (nhấn để tắt hẳn)';
+            if (el.nextBgmBtn) el.nextBgmBtn.classList.add('hidden');
+            if (el.nextBgmBtn) el.nextBgmBtn.classList.remove('flex');
+        } else {
+            setIcon(el.bgmIconSlot, 'volume-2', 'w-3.5 h-3.5');
+            el.bgmLabel.textContent = track.shortLabel;
+            el.toggleBgmBtn.title = `${track.title} — Nhấn để tắt`;
+            if (el.nextBgmBtn) {
+                el.nextBgmBtn.classList.remove('hidden');
+                el.nextBgmBtn.classList.add('flex');
+                const nextTrack = BGM_TRACKS[(bgmTrackIndex + 1) % BGM_TRACKS.length];
+                el.nextBgmBtn.title = `Chuyển sang: ${nextTrack.title}`;
+            }
+        }
+    }
+
+    function loadBgmTrack(index, autoPlay = false) {
+        const bgm = el.bgmAudio;
+        if (!bgm) return;
+        bgmTrackIndex = ((index % BGM_TRACKS.length) + BGM_TRACKS.length) % BGM_TRACKS.length;
+        localStorage.setItem(STORAGE_KEY_BGM_TRACK, String(bgmTrackIndex));
+        const track = BGM_TRACKS[bgmTrackIndex];
+        bgm.src = track.src;
+        bgm.volume = isSpeakingMode !== 'none' ? BGM_VOL_DUCK : BGM_VOL_IDLE;
+        updateBgmUi(isCurrentPageYoutube());
+        if (autoPlay && bgmEnabled && !isCurrentPageYoutube()) {
+            startBgmPlayback();
+        }
+    }
+
+    function startBgmPlayback() {
+        const bgm = el.bgmAudio;
+        if (!bgm || !bgmEnabled || isCurrentPageYoutube()) return;
+        const track = BGM_TRACKS[bgmTrackIndex];
+        if (!bgm.getAttribute('src')) {
+            bgm.src = track.src;
+        }
+        bgm.volume = isSpeakingMode !== 'none' ? BGM_VOL_DUCK : BGM_VOL_IDLE;
+        const p = bgm.play();
+        if (p !== undefined) {
+            p.then(() => {
+                bgmBlockedByAutoplay = false;
+                bgmErrorCount = 0;
+                updateBgmUi(false);
+            }).catch((err) => {
+                if (err && err.name === 'NotAllowedError') {
+                    bgmBlockedByAutoplay = true;
+                    updateBgmUi(false);
+                    bindAutoplayUnlockOnce();
+                }
+            });
+        }
+    }
+
+    function syncBgmForPage() {
+        const bgm = el.bgmAudio;
+        if (!bgm) return;
+        if (!bgmEnabled) {
+            bgm.pause();
+            updateBgmUi(false);
+            return;
+        }
+        if (isCurrentPageYoutube()) {
+            bgm.pause();
+            updateBgmUi(true);
+            return;
+        }
+        updateBgmUi(false);
+        startBgmPlayback();
+    }
+
+    function toggleAmbientMusic() {
+        bgmEnabled = !bgmEnabled;
+        localStorage.setItem(STORAGE_KEY_BGM, String(bgmEnabled));
+        if (bgmEnabled) {
+            if (isCurrentPageYoutube()) {
+                updateBgmUi(true);
+            } else {
+                startBgmPlayback();
+            }
+        } else {
+            bgmBlockedByAutoplay = false;
+            if (el.bgmAudio) el.bgmAudio.pause();
+            updateBgmUi(false);
+        }
+    }
+
+    function nextBgmTrack() {
+        bgmErrorCount = 0;
+        loadBgmTrack(bgmTrackIndex + 1, bgmEnabled && !isCurrentPageYoutube());
+    }
+
+    function bindBgmEvents() {
+        const bgm = el.bgmAudio;
+        if (!bgm) return;
+        bgm.addEventListener('ended', () => {
+            if (!bgmEnabled || isCurrentPageYoutube()) return;
+            loadBgmTrack(bgmTrackIndex + 1, true);
+        });
+        bgm.addEventListener('error', () => {
+            if (!bgmEnabled || bgmErrorCount >= BGM_TRACKS.length) return;
+            bgmErrorCount++;
+            loadBgmTrack(bgmTrackIndex + 1, !isCurrentPageYoutube());
+        });
     }
 
     // --- Event Listeners ---
@@ -1124,8 +1245,11 @@
         // Presenter upload
         el.presenterUploadInput.addEventListener('change', handlePresenterUpload);
 
-        // BGM toggle
+        // BGM toggle & next track
         el.toggleBgmBtn.addEventListener('click', toggleAmbientMusic);
+        if (el.nextBgmBtn) {
+            el.nextBgmBtn.addEventListener('click', nextBgmTrack);
+        }
 
         // Keyboard shortcuts
         window.addEventListener('keydown', (e) => {
@@ -1188,8 +1312,10 @@
         }
         loadVoices();
         bindAudioEvents();
+        bindBgmEvents();
         bindEvents();
         setPlaybackRate(playbackRate);
+        loadBgmTrack(bgmTrackIndex, false);
 
         const initialPage = getInitialPageFromUrl();
         loadPage(initialPage, { autoPlay: true, updateHistory: true });
