@@ -53,7 +53,7 @@
     </script>
 
     <!-- Custom Museum Styles -->
-    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./styles.css?v=20261230e">
 </head>
 <body class="font-sans antialiased h-[100dvh] overflow-hidden flex flex-col">
 
@@ -84,7 +84,7 @@
                             75 NĂM NGÀY TRUYỀN THỐNG VĂN PHÒNG CQCSĐT
                         </h1>
                         <p class="hidden sm:block text-[10px] text-gold-light/75 truncate leading-tight">
-                            <span id="progressLabel">Trang 01/59</span> · <span id="progressPercent" class="font-semibold text-gold-light">2%</span>
+                            <span id="progressLabel">Sách ảnh · Trang 01/56</span> · <span id="progressPercent" class="font-semibold text-gold-light">2%</span>
                         </p>
                     </div>
                 </div>
@@ -93,7 +93,7 @@
                 <div class="flex items-center gap-1.5 shrink-0">
                     <button id="openIndexBtn" type="button" class="flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-full bg-police-base hover:bg-police-light border border-gold-base/45 hover:border-gold-light text-[10px] sm:text-xs font-semibold text-gold-light transition shadow">
                         <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
-                        <span class="hidden sm:inline">Mục lục (59)</span>
+                        <span class="hidden sm:inline">Mục lục</span>
                         <span class="sm:hidden">Mục lục</span>
                     </button>
 
@@ -108,11 +108,33 @@
                     </div>
 
                     <span id="pageCounterBadge" class="px-2 sm:px-2.5 py-1 rounded-full bg-crimson-base/90 border border-gold-base/55 text-[10px] sm:text-[11px] font-bold tracking-wider text-gold-light shadow whitespace-nowrap">
-                        TRANG 01 / 59
+                        TRANG 01 / 56
                     </span>
                 </div>
             </div>
         </div>
+
+        <!-- Compact Section Switcher Tabs (4 distinct exhibition sections) -->
+        <nav id="sectionNavBar" class="border-t border-gold-base/20 bg-police-dark/70" aria-label="Chuyển đổi giữa Sách ảnh và 3 Infographic">
+            <div class="max-w-[1600px] mx-auto px-2.5 sm:px-4 py-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <button type="button" data-section="book" data-target-page="1" class="section-tab is-active" title="Sách ảnh lịch sử (56 trang)">
+                    <i data-lucide="book-open" class="w-3 h-3"></i>
+                    <span>Sách ảnh (56)</span>
+                </button>
+                <button type="button" data-section="info-1" data-target-page="57" class="section-tab" title="Infographic: 75 năm – Dòng chảy tổ chức qua các thời kỳ">
+                    <i data-lucide="bar-chart-3" class="w-3 h-3"></i>
+                    <span>75 năm – Dòng chảy tổ chức qua các thời kỳ</span>
+                </button>
+                <button type="button" data-section="info-2" data-target-page="58" class="section-tab" title="Infographic: Bản lĩnh – Chiến công">
+                    <i data-lucide="award" class="w-3 h-3"></i>
+                    <span>Bản lĩnh – Chiến công</span>
+                </button>
+                <button type="button" data-section="info-3" data-target-page="59" class="section-tab" title="Infographic: Chuyển đổi số – Tầm nhìn 2030">
+                    <i data-lucide="cpu" class="w-3 h-3"></i>
+                    <span>Chuyển đổi số – Tầm nhìn 2030</span>
+                </button>
+            </div>
+        </nav>
 
         <!-- Ultra-slim Gold Progress Bar -->
         <div class="w-full h-[3px] bg-police-dark overflow-hidden">
@@ -145,7 +167,7 @@
                                 <span id="pageBadgeText">Trang bìa</span>
                             </span>
                             <span id="frameLabel" class="text-[10px] uppercase tracking-wider text-gold-base/85 font-semibold truncate">
-                                Tư liệu 01 / 59
+                                Tư liệu 01 / 56
                             </span>
                         </div>
                         <h2 id="pageTitle" class="font-serif text-sm sm:text-base lg:text-lg font-bold text-parchment-base leading-snug truncate">
@@ -206,7 +228,7 @@
                 <!-- Hidden Mobile Nav References (bottom bar below serves both!) -->
                 <div class="hidden">
                     <button id="prevPageMobile" type="button"></button>
-                    <button id="mobileIndexBtn" type="button"><span id="mobileCounter">01/59</span></button>
+                    <button id="mobileIndexBtn" type="button"><span id="mobileCounter">01/56</span></button>
                     <button id="nextPageMobile" type="button"></button>
                 </div>
 
@@ -348,7 +370,7 @@
                         Lời thuyết minh
                     </h4>
                     <span id="transcriptPageTag" class="text-[10px] px-2 py-0.5 rounded-full bg-police-base border border-gold-base/30 text-gold-light font-medium">
-                        Trang 01 / 59
+                        Trang 01 / 56
                     </span>
                 </div>
 
@@ -373,7 +395,7 @@
                         <span>Trang trước</span>
                     </button>
                     <button id="openIndexBottom" type="button" class="px-2.5 py-1.5 rounded-lg bg-crimson-base/65 hover:bg-crimson-base/95 border border-gold-base/40 text-[11px] font-semibold text-gold-light transition whitespace-nowrap">
-                        Mục lục (59)
+                        Mục lục
                     </button>
                     <button id="nextPageBottom" type="button" class="flex-1 sm:flex-none flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-police-dark hover:bg-police-base border border-gold-base/35 text-[11px] font-semibold text-gold-light transition disabled:opacity-35 disabled:cursor-not-allowed">
                         <span>Trang sau</span>
@@ -393,7 +415,7 @@
                 <div>
                     <h3 id="indexModalTitle" class="font-serif text-lg sm:text-2xl font-bold text-gold-light flex items-center gap-2">
                         <i data-lucide="book-open" class="w-5 h-5 text-gold-base"></i>
-                        Mục lục Sách ảnh &amp; Tranh trưng bày (56 + 3)
+                        Mục lục Triển lãm: Sách ảnh &amp; 3 Infographic
                     </h3>
                     <p class="text-xs text-parchment-dark/75 mt-0.5">Chọn nhanh bất kỳ trang nào hoặc tìm theo số trang / tiêu đề</p>
                 </div>
@@ -413,8 +435,8 @@
                 </div>
             </div>
 
-            <div id="indexGrid" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 flex-1">
-                <!-- Populated dynamically by app.js -->
+            <div id="indexGrid" class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-6">
+                <!-- Populated dynamically by app.js into separated sections -->
             </div>
         </div>
     </div>
@@ -449,7 +471,7 @@
     </div>
 
     <!-- Scripts -->
-    <script src="./data/pages.js?v=20261230d"></script>
-    <script src="./app.js?v=20261230d"></script>
+    <script src="./data/pages.js?v=20261230e"></script>
+    <script src="./app.js?v=20261230e"></script>
 </body>
 </html>

@@ -14,7 +14,9 @@
 (function () {
     'use strict';
 
-    const TOTAL_PAGES = Array.isArray(window.pagesData) ? window.pagesData.length : 56;
+    const TOTAL_PAGES = Array.isArray(window.pagesData) ? window.pagesData.length : 59;
+    const BOOK_PAGES = 56;
+    const INFOGRAPHIC_PAGES = [57, 58, 59];
     const STORAGE_KEY_AUTO_NEXT = 'vp_cqcsdt_auto_next_v2';
     const STORAGE_KEY_RATE = 'vp_cqcsdt_playback_rate';
     const STORAGE_KEY_BGM = 'vp_cqcsdt_bgm_enabled_v1';
@@ -30,6 +32,7 @@
 
     // --- State ---
     let currentPageNumber = 1;
+    let lastBookPage = 1;
     let playbackRate = parseFloat(localStorage.getItem(STORAGE_KEY_RATE) || '1.0') || 1.0;
     const storedAutoNext = localStorage.getItem(STORAGE_KEY_AUTO_NEXT);
     let autoNext = storedAutoNext === null ? true : storedAutoNext === 'true';
@@ -79,7 +82,7 @@
     const ids = [
         'narrationAudio', 'bgmAudio',
         'toggleBgmBtn', 'nextBgmBtn', 'bgmIconSlot', 'bgmLabel',
-        'pageCounterBadge', 'progressLabel', 'progressPercent', 'progressBar',
+        'pageCounterBadge', 'progressLabel', 'progressPercent', 'progressBar', 'sectionNavBar',
         'pageBadgeText', 'pageTitle', 'pageSubtitle',
         'frameLabel', 'copyLinkBtn', 'copyLinkIconSlot', 'copyLinkText', 'zoomBtn',
         'pageImageViewport', 'pageImage', 'pageImageFallback', 'missingImagePath',
@@ -145,12 +148,36 @@
         return window.pagesData.find((p) => p.pageNumber === pageNumber) || window.pagesData[0];
     }
 
+    function getSectionKey(pageNumber) {
+        if (pageNumber === 57) return 'info-1';
+        if (pageNumber === 58) return 'info-2';
+        if (pageNumber === 59) return 'info-3';
+        return 'book';
+    }
+
+    function updateSectionTabs(pageNumber) {
+        if (!el.sectionNavBar) return;
+        const activeKey = getSectionKey(pageNumber);
+        el.sectionNavBar.querySelectorAll('.section-tab').forEach((tab) => {
+            const isActive = tab.dataset.section === activeKey;
+            tab.classList.toggle('is-active', isActive);
+            tab.setAttribute('aria-current', isActive ? 'page' : 'false');
+            if (isActive && tab.scrollIntoView) {
+                tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+        });
+    }
+
     function getInitialPageFromUrl() {
         const params = new URLSearchParams(window.location.search);
         const raw = parseInt(params.get('page'), 10);
         if (!Number.isNaN(raw) && raw >= 1 && raw <= TOTAL_PAGES) {
             return raw;
         }
+        const section = (params.get('section') || '').toLowerCase();
+        if (section === 'info-1' || section === 'infographic-1') return 57;
+        if (section === 'info-2' || section === 'infographic-2') return 58;
+        if (section === 'info-3' || section === 'infographic-3') return 59;
         return 1;
     }
 
@@ -415,6 +442,9 @@
         const page = getPageData(target);
 
         currentPageNumber = target;
+        if (target <= BOOK_PAGES) {
+            lastBookPage = target;
+        }
         stopAllNarration();
         wasAutoAdvancing = Boolean(fromAutoNext);
         if (!fromAutoNext) {
@@ -424,23 +454,39 @@
         if (updateHistory) {
             syncUrlWithPage(target);
         }
+        updateSectionTabs(target);
 
-        // Header badges & progress bar (pageNumber / 56)
+        // Section-aware Header badges & progress bar (Sách ảnh 1..56 vs 3 Infographics 57..59)
         const padded = pad2(target);
-        const pct = Math.round((target / TOTAL_PAGES) * 100);
-        el.pageCounterBadge.textContent = `TRANG ${padded} / ${TOTAL_PAGES}`;
-        el.mobileCounter.textContent = `${padded}/${TOTAL_PAGES}`;
-        el.transcriptPageTag.textContent = `Trang ${padded} / ${TOTAL_PAGES}`;
-        el.frameLabel.textContent = `${page.badge || `Trang ${padded}`} · ${padded} / ${TOTAL_PAGES}`;
-        el.progressLabel.textContent = `Trang ${padded}/${TOTAL_PAGES}: ${page.title}`;
-        el.progressPercent.textContent = `${pct}%`;
-        el.progressBar.style.width = `${pct}%`;
+        const isInfographic = target > BOOK_PAGES;
+        if (isInfographic) {
+            const infoIdx = target - BOOK_PAGES;
+            const infoTotal = INFOGRAPHIC_PAGES.length;
+            const pct = Math.round((infoIdx / infoTotal) * 100);
+            el.pageCounterBadge.textContent = `INFOGRAPHIC ${infoIdx} / ${infoTotal}`;
+            el.mobileCounter.textContent = `IF ${infoIdx}/${infoTotal}`;
+            el.transcriptPageTag.textContent = `Infographic ${infoIdx} / ${infoTotal}`;
+            el.frameLabel.textContent = `Infographic ${infoIdx} / ${infoTotal}`;
+            el.progressLabel.textContent = `Infographic ${infoIdx}/${infoTotal}: ${page.title}`;
+            el.progressPercent.textContent = `${pct}%`;
+            el.progressBar.style.width = `${pct}%`;
+            document.title = `Infographic ${infoIdx}/${infoTotal} — ${page.title} | Triển lãm 75 năm VP CQCSĐT`;
+        } else {
+            const pct = Math.round((target / BOOK_PAGES) * 100);
+            el.pageCounterBadge.textContent = `TRANG ${padded} / ${BOOK_PAGES}`;
+            el.mobileCounter.textContent = `${padded}/${BOOK_PAGES}`;
+            el.transcriptPageTag.textContent = `Trang ${padded} / ${BOOK_PAGES}`;
+            el.frameLabel.textContent = `${page.badge || `Trang ${padded}`} · ${padded} / ${BOOK_PAGES}`;
+            el.progressLabel.textContent = `Sách ảnh · Trang ${padded}/${BOOK_PAGES}: ${page.title}`;
+            el.progressPercent.textContent = `${pct}%`;
+            el.progressBar.style.width = `${pct}%`;
+            document.title = `Trang ${padded}/${BOOK_PAGES} — ${page.title} | Sách ảnh 75 năm VP CQCSĐT`;
+        }
 
         // Page Banner Text
         el.pageBadgeText.textContent = page.badge || `Trang trưng bày số ${padded}`;
         el.pageTitle.textContent = page.title;
         el.pageSubtitle.textContent = page.subtitle;
-        document.title = `Trang ${padded}/${TOTAL_PAGES} — ${page.title} | Triển lãm 75 năm VP CQCSĐT`;
 
         // Nav Buttons Disabled State
         const atStart = target <= 1;
@@ -840,23 +886,26 @@
         window.speechSynthesis.speak(utterance);
     }
 
-    // --- Auto-Next Page (skips duplicate shared audio tracks & YouTube-only pages) ---
+    // --- Auto-Next Page (stops cleanly at end of Sách ảnh & plays each Infographic standalone) ---
     function findNextAutoPage(fromPage) {
+        if (fromPage >= BOOK_PAGES) return null;
         const currentAudio = getPageData(fromPage).audioSrc;
-        for (let n = fromPage + 1; n <= TOTAL_PAGES; n++) {
+        for (let n = fromPage + 1; n <= BOOK_PAGES; n++) {
             const candidate = getPageData(n);
             if (!candidate.youtubeId && candidate.audioSrc && candidate.audioSrc !== currentAudio) {
                 return n;
             }
         }
-        return fromPage < TOTAL_PAGES ? fromPage + 1 : null;
+        return null;
     }
 
     function handleAutoNext() {
         if (!autoNext) return;
         const nextPage = findNextAutoPage(currentPageNumber);
         if (!nextPage) {
-            el.speakingStatus.textContent = `Đã hoàn thành toàn bộ ${TOTAL_PAGES} trang & tranh!`;
+            el.speakingStatus.textContent = currentPageNumber > BOOK_PAGES
+                ? 'Đã hoàn thành thuyết minh Infographic!'
+                : 'Đã hoàn thành toàn bộ 56 trang Sách ảnh!';
             return;
         }
         el.speakingStatus.textContent = `Tự chuyển sang trang ${pad2(nextPage)}...`;
@@ -902,36 +951,72 @@
         }
     }
 
-    // --- 56-Page Index Modal ---
+    // --- Separated Exhibition Index Modal (Sách ảnh 56 trang + 3 Infographics) ---
+    function buildIndexCardHtml(p, isInfographic = false) {
+        const padded = pad2(p.pageNumber);
+        const hasText = Boolean((p.transcript || '').trim());
+        const hasVideo = Boolean(p.youtubeId);
+        const infoIdx = p.pageNumber - BOOK_PAGES;
+        if (isInfographic) {
+            return `
+                <button type="button" data-page="${p.pageNumber}" class="index-page-card text-left rounded-xl p-2.5 flex flex-col gap-2 focus:outline-none focus:ring-2 focus:ring-gold-light">
+                    <div class="relative w-full aspect-[1467/2200] rounded-lg overflow-hidden bg-police-dark border border-gold-base/40">
+                        <img src="${p.pageImage}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-contain bg-police-dark" onerror="this.style.display='none'">
+                        <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-gold-base text-police-dark border border-police-dark text-[10px] font-bold shadow">
+                            Infographic ${infoIdx}
+                        </span>
+                    </div>
+                    <div class="px-0.5">
+                        <p class="text-[10px] uppercase tracking-wider text-gold-base font-semibold">Infographic số ${infoIdx} / 3</p>
+                        <p class="font-serif text-sm font-bold text-parchment-base leading-snug mt-0.5">${escapeHtml(p.title)}</p>
+                    </div>
+                </button>
+            `;
+        }
+        return `
+            <button type="button" data-page="${p.pageNumber}" class="index-page-card text-left rounded-xl p-2 flex flex-col gap-2 focus:outline-none focus:ring-2 focus:ring-gold-light">
+                <div class="relative w-full aspect-[2000/1414] rounded-lg overflow-hidden bg-police-dark border border-gold-base/30">
+                    <img src="${p.pageImage}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                    <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded bg-crimson-base/95 border border-gold-light/70 text-[10px] font-bold text-gold-light shadow">
+                        ${padded}
+                    </span>
+                    ${hasVideo
+                        ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-red-600/95 border border-white/60 text-[9px] font-bold text-white shadow" title="Có video tư liệu YouTube">VIDEO</span>'
+                        : (hasText ? '<span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-gold-light border border-police-dark shadow" title="Đã có kịch bản thuyết minh"></span>' : '')}
+                </div>
+                <div class="px-0.5">
+                    <p class="text-[10px] uppercase tracking-wider text-gold-base font-semibold truncate">${escapeHtml(p.badge || `Trang ${padded}`)}</p>
+                    <p class="font-serif text-xs sm:text-[13px] font-bold text-parchment-base leading-snug line-clamp-2 mt-0.5">${escapeHtml(p.title)}</p>
+                </div>
+            </button>
+        `;
+    }
+
     function buildIndexGrid() {
         if (indexRendered) return;
-        el.indexGrid.innerHTML = window.pagesData
-            .map((p) => {
-                const padded = pad2(p.pageNumber);
-                const hasText = Boolean((p.transcript || '').trim());
-                const hasVideo = Boolean(p.youtubeId);
-                const isPoster = p.pageNumber > 56;
-                return `
-                    <button type="button" data-page="${p.pageNumber}" class="index-page-card text-left rounded-xl p-2 flex flex-col gap-2 focus:outline-none focus:ring-2 focus:ring-gold-light">
-                        <div class="relative w-full aspect-[2000/1414] rounded-lg overflow-hidden bg-police-dark border border-gold-base/30">
-                            <img src="${p.pageImage}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full ${isPoster ? 'object-contain bg-police-dark' : 'object-cover'}" onerror="this.style.display='none'">
-                            <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded bg-crimson-base/95 border border-gold-light/70 text-[10px] font-bold text-gold-light shadow">
-                                ${padded}
-                            </span>
-                            ${hasVideo
-                                ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-red-600/95 border border-white/60 text-[9px] font-bold text-white shadow" title="Có video tư liệu YouTube">VIDEO</span>'
-                                : (isPoster
-                                    ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-gold-base text-police-dark border border-police-dark text-[9px] font-bold shadow" title="Tranh infographic trưng bày">TRANH</span>'
-                                    : (hasText ? '<span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-gold-light border border-police-dark shadow" title="Đã có kịch bản thuyết minh"></span>' : ''))}
-                        </div>
-                        <div class="px-0.5">
-                            <p class="text-[10px] uppercase tracking-wider text-gold-base font-semibold truncate">${escapeHtml(p.badge || `Trang ${padded}`)}</p>
-                            <p class="font-serif text-xs sm:text-[13px] font-bold text-parchment-base leading-snug line-clamp-2 mt-0.5">${escapeHtml(p.title)}</p>
-                        </div>
-                    </button>
-                `;
-            })
-            .join('');
+        const bookPages = window.pagesData.filter((p) => p.pageNumber <= BOOK_PAGES);
+        const infoPages = window.pagesData.filter((p) => p.pageNumber > BOOK_PAGES);
+
+        el.indexGrid.innerHTML = `
+            <section id="indexSectionInfo" class="index-section-group">
+                <h4 class="index-section-heading text-base sm:text-lg">
+                    <span class="px-2 py-0.5 rounded bg-gold-base text-police-dark text-[10px] font-sans font-bold uppercase tracking-wider">3 mục</span>
+                    <span>Infographic trưng bày</span>
+                </h4>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+                    ${infoPages.map((p) => buildIndexCardHtml(p, true)).join('')}
+                </div>
+            </section>
+            <section id="indexSectionBook" class="index-section-group">
+                <h4 class="index-section-heading text-base sm:text-lg">
+                    <span class="px-2 py-0.5 rounded bg-crimson-base text-gold-light border border-gold-base/40 text-[10px] font-sans font-bold uppercase tracking-wider">56 trang</span>
+                    <span>Sách ảnh lịch sử (75 năm Ngày truyền thống)</span>
+                </h4>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                    ${bookPages.map((p) => buildIndexCardHtml(p, false)).join('')}
+                </div>
+            </section>
+        `;
 
         el.indexGrid.querySelectorAll('.index-page-card').forEach((btn) => {
             btn.addEventListener('click', () => {
@@ -980,15 +1065,25 @@
             if (match) visibleCount++;
         });
 
-        el.indexResultCount.textContent = `Hiển thị ${visibleCount} / ${TOTAL_PAGES} trang`;
+        el.indexGrid.querySelectorAll('.index-section-group').forEach((sec) => {
+            const visibleInSection = sec.querySelectorAll('.index-page-card:not(.hidden)').length;
+            sec.classList.toggle('hidden', visibleInSection === 0);
+        });
+
+        el.indexResultCount.textContent = `Hiển thị ${visibleCount} / ${TOTAL_PAGES} mục (56 trang sách ảnh + 3 infographic)`;
     }
 
     // --- Lightbox ---
     function syncLightboxContent(page) {
         const padded = pad2(page.pageNumber);
+        const isInfographic = page.pageNumber > BOOK_PAGES;
         el.lightboxImage.src = page.pageImage;
-        el.lightboxImage.alt = `${page.title} (Trang ${padded}/${TOTAL_PAGES})`;
-        el.lightboxBadge.textContent = `${page.badge || `Trang ${padded}`} · ${padded} / ${TOTAL_PAGES}`;
+        el.lightboxImage.alt = isInfographic
+            ? `${page.title} (Infographic ${page.pageNumber - BOOK_PAGES}/3)`
+            : `${page.title} (Trang ${padded}/${BOOK_PAGES})`;
+        el.lightboxBadge.textContent = isInfographic
+            ? `Infographic ${page.pageNumber - BOOK_PAGES} / 3 · ${page.badge}`
+            : `${page.badge || `Trang ${padded}`} · ${padded} / ${BOOK_PAGES}`;
         el.lightboxTitle.textContent = page.title;
         el.lightboxSubtitle.textContent = page.subtitle;
     }
@@ -1200,6 +1295,21 @@
 
     // --- Event Listeners ---
     function bindEvents() {
+        // Section Switcher Tabs (Sách ảnh + 3 Infographics)
+        if (el.sectionNavBar) {
+            el.sectionNavBar.querySelectorAll('.section-tab').forEach((tab) => {
+                tab.addEventListener('click', () => {
+                    const section = tab.dataset.section;
+                    const targetPage = section === 'book'
+                        ? lastBookPage
+                        : Number(tab.dataset.targetPage);
+                    if (targetPage && targetPage !== currentPageNumber) {
+                        loadPage(targetPage, { autoPlay: true });
+                    }
+                });
+            });
+        }
+
         // Navigation buttons
         [el.prevPageDesktop, el.prevPageMobile, el.prevPageBottom, el.lightboxPrevBtn].forEach((btn) => {
             btn.addEventListener('click', (e) => {
