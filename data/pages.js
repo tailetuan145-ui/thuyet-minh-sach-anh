@@ -27,6 +27,51 @@
 
 const pad2 = (n) => String(n).padStart(2, '0');
 
+// Các đoạn kịch bản dùng chung cho cụm trang liên tiếp (khớp với file audio gộp)
+const sharedTranscripts = {
+    p34_36: [
+        "Kính thưa các đồng chí!",
+        "Trải qua 75 năm xây dựng, chiến đấu và trưởng thành, bằng tinh thần đoàn kết, bản lĩnh, trí tuệ và sự cống hiến không ngừng nghỉ của các thế hệ cán bộ, chiến sĩ, lực lượng Văn phòng Cơ quan Cảnh sát điều tra đã lập nên nhiều chiến công xuất sắc trong sự nghiệp bảo vệ an ninh quốc gia, giữ gìn trật tự, an toàn xã hội và đấu tranh phòng, chống tội phạm. Ghi nhận những đóng góp đó, Đảng, Nhà nước và Chính phủ đã trao tặng lực lượng nhiều phần thưởng và danh hiệu cao quý.",
+        "Năm 2016, nhân kỷ niệm 65 năm Ngày truyền thống, Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an vinh dự đón nhận Huân chương Chiến công hạng Nhất, cùng nhiều Huân chương Chiến công và Bằng khen trao cho các tập thể, cá nhân xuất sắc. Năm 2021, đơn vị được trao tặng Cờ thi đua của Chính phủ trong phong trào thi đua “Vì an ninh Tổ quốc”. Đến năm 2025, thành tích tiếp tục được nối dài khi Phòng 3 thuộc Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an đón nhận Huân chương Chiến công hạng Nhất và tập thể Văn phòng tiếp tục nhận Cờ thi đua xuất sắc của Chính phủ.",
+        "Đặc biệt, năm 2026 đánh dấu một cột mốc lịch sử vẻ vang. Sáng ngày 20/12/2026, tại Hà Nội, Bộ Công an long trọng tổ chức Lễ kỷ niệm 75 năm Ngày truyền thống lực lượng Văn phòng Cơ quan Cảnh sát điều tra. Tại buổi lễ trọng đại này, lực lượng Văn phòng Cơ quan Cảnh sát điều tra vinh dự đón nhận Huân chương Hồ Chí Minh; đồng thời Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an được trao tặng danh hiệu Anh hùng Lực lượng vũ trang nhân dân – phần thưởng đặc biệt ghi nhận những công lao to lớn của đơn vị qua các thời kỳ.",
+        "Đằng sau mỗi tấm huân chương, mỗi danh hiệu cao quý là biết bao ngày đêm miệt mài, là bản lĩnh, lòng trung thành và sự hy sinh thầm lặng của các thế hệ cán bộ điều tra. Phát huy truyền thống ấy, mỗi cán bộ, chiến sĩ hôm nay càng khắc sâu trách nhiệm kế thừa những giá trị tốt đẹp của thế hệ đi trước; không ngừng rèn luyện bản lĩnh chính trị, đạo đức, nâng cao trình độ nghiệp vụ và chủ động đổi mới. 75 năm – một chặng đường vẻ vang, một truyền thống đáng tự hào và là điểm tựa để lực lượng Văn phòng Cơ quan Cảnh sát điều tra vững bước trên hành trình mới, xứng đáng với niềm tin yêu của Đảng, Nhà nước và Nhân dân!"
+    ].join("\n\n"),
+    p38_39: [
+        "Kính thưa các đồng chí!",
+        "Trong bối cảnh hội nhập quốc tế ngày càng sâu rộng, tội phạm xuyên quốc gia liên tục lợi dụng biên giới giữa các nước để gây án và lẩn trốn. Nhận thức rõ hợp tác quốc tế là yêu cầu tất yếu, Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an, thông qua Văn phòng In-tơ-pôn Việt Nam, đã chủ động phát huy vai trò đầu mối, đưa quan hệ phối hợp đi vào chiều sâu – từ trao đổi thông tin đến xác minh, điều tra, truy bắt và bàn giao đối tượng truy nã.",
+        "Dấu ấn nổi bật trong hợp tác song phương là Hội nghị In-tơ-pôn song phương Việt Nam – Hàn Quốc diễn ra tại Hà Nội ngày 14/05/2025, do Thiếu tướng Trần Văn Toản, Phó Chánh Văn phòng và ngài Pắc Che Xớc, Phó Cục trưởng Cục Hợp tác quốc tế, Cơ quan Cảnh sát quốc gia Hàn Quốc đồng chủ trì. Từ thực tiễn tháo gỡ các vướng mắc, hội nghị thống nhất bảy phương hướng trọng tâm: đẩy nhanh xác minh, truy bắt và bàn giao đối tượng truy nã; nâng cao hiệu quả hỗ trợ điều tra; tăng cường trao đổi thông tin về công dân vi phạm pháp luật; thiết lập đường dây nóng giữa Văn phòng In-tơ-pôn hai nước và duy trì cơ chế hội nghị thường niên.",
+        "Trên bình diện đa phương, Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an đã chủ trì tổ chức Khóa tập huấn dành cho sĩ quan Cảnh sát cấp cao A-xê-an lần thứ 29. Khóa tập huấn quy tụ 34 đại biểu đến từ 10 quốc gia thành viên, Ban Thư ký cùng nhiều chuyên gia trong nước và quốc tế. Tại lễ khai mạc, Trung tướng Đỗ Văn Hoành, Nguyên Chánh Văn phòng đã nhấn mạnh vai trò của hợp tác quốc tế và tương trợ tư pháp về hình sự. Sự kiện không chỉ nâng cao năng lực nghiệp vụ, củng cố lòng tin mà còn khẳng định vị thế và trách nhiệm chủ động của Công an nhân dân Việt Nam trong khu vực.",
+        "Hiệu quả hợp tác quốc tế còn được minh chứng trực tiếp qua công tác truy tìm, bắt giữ và bàn giao các đối tượng truy nã. Tiêu biểu, cuối tháng 11/2018, tại Cửa khẩu sân bay quốc tế Tân Sơn Nhất, Văn phòng đã bàn giao cho Cảnh sát Hàn Quốc đối tượng Chu Xê Hun – kẻ bị truy nã về tội lừa đảo chiếm đoạt tài sản và ẩn náu dưới vỏ bọc doanh nhân tại Thành phố Hồ Chí Minh. Tiếp đó, ngày 03/12/2018, cũng tại sân bay Tân Sơn Nhất, đơn vị phối hợp bàn giao Tu-rét A-phu-đa Cơ-xê-ni-a để phía Nga dẫn độ truy cứu trách nhiệm hình sự về hành vi liên quan đến mua bán, sản xuất trái phép chất ma túy.",
+        "Có thể thấy, hợp tác quốc tế của Văn phòng được triển khai chặt chẽ trên ba phương diện: duy trì cơ chế song phương thường xuyên, chủ động đóng góp vào các cơ chế đa phương, và đưa hợp tác đi vào giải quyết hiệu quả các vụ việc thực tiễn. Trước xu thế tội phạm xuyên biên giới ngày càng phức tạp, hợp tác quốc tế đã trở thành nền tảng để lực lượng Văn phòng Cơ quan Cảnh sát điều tra tiếp tục đổi mới, nâng cao vị thế và đáp ứng yêu cầu bảo vệ an ninh quốc gia, trật tự, an toàn xã hội trong tình hình mới."
+    ].join("\n\n"),
+    p40_41: [
+        "Kính thưa các đồng chí!",
+        "Trải qua 75 năm xây dựng, chiến đấu và trưởng thành, mỗi chặng đường của lực lượng Văn phòng Cơ quan Cảnh sát điều tra đều in đậm lòng trung thành, bản lĩnh, trí tuệ và sự hy sinh thầm lặng của bao thế hệ cán bộ, chiến sĩ dưới sự lãnh đạo sâu sát của Đảng, Nhà nước, Đảng ủy Công an Trung ương và lãnh đạo Bộ Công an.",
+        "Ngày 20/12/2026, tại Thủ đô Hà Nội, Bộ Công an long trọng tổ chức Lễ kỷ niệm 75 năm Ngày truyền thống lực lượng Văn phòng Cơ quan Cảnh sát điều tra. Buổi lễ vinh dự đón đồng chí Tô Lâm, Tổng Bí thư, Chủ tịch nước cùng các đồng chí lãnh đạo Đảng, Nhà nước, Quốc hội, Chính phủ, lãnh đạo Bộ Công an và đại diện các ban, bộ, ngành Trung ương đến dự, chúc mừng.",
+        "Trình bày diễn văn tại buổi lễ, Trung tướng Trần Minh Tiến, Chánh Văn phòng, Phó Thủ trưởng Thường trực Cơ quan Cảnh sát điều tra Bộ Công an đã ôn lại chặng đường 75 năm từ những tổ chức Chấp pháp đầu tiên trong kháng chiến đến lực lượng hôm nay; dù mô hình tổ chức và tên gọi qua từng thời kỳ có thay đổi nhưng tinh thần trách nhiệm, bản lĩnh và sứ mệnh đấu tranh phòng, chống tội phạm luôn được kế thừa, phát huy.",
+        "Phát biểu chỉ đạo tại buổi lễ, đồng chí Tô Lâm biểu dương những thành tích xuất sắc của lực lượng, đồng thời nhấn mạnh yêu cầu tiếp tục đổi mới mạnh mẽ tư duy, phương pháp công tác; khẳng định vững chắc vị thế là “trái tim”, “đầu não”, “hệ thần kinh trung ương” tham mưu, điều phối toàn diện công tác điều tra của lực lượng Cảnh sát nhân dân. Đồng chí đặt ra những định hướng chiến lược cho giai đoạn mới: chủ động nhận diện, dự báo chính xác tình hình tội phạm từ sớm, từ xa, từ cơ sở; kịp thời tham mưu hoàn thiện thể chế, pháp luật; nâng cao chất lượng điều tra bảo đảm khách quan, toàn diện, đúng pháp luật; đẩy mạnh chuyển đổi số trong tố tụng hình sự, làm chủ công nghệ và dữ liệu lớn; tăng cường hợp tác quốc tế và xây dựng lực lượng cách mạng, chính quy, tinh nhuệ, hiện đại.",
+        "Đặc biệt, tại buổi lễ trọng đại này, lực lượng Văn phòng Cơ quan Cảnh sát điều tra vinh dự đón nhận Huân chương Hồ Chí Minh; đồng thời Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an được trao tặng danh hiệu Anh hùng Lực lượng vũ trang nhân dân. Đây là phần thưởng cao quý của Đảng, Nhà nước ghi nhận công lao to lớn, chiến công bền bỉ và niềm tự hào chung của các thế hệ lãnh đạo, chỉ huy, cán bộ, chiến sĩ qua các thời kỳ.",
+        "Phát huy truyền thống Anh hùng Lực lượng vũ trang nhân dân, lực lượng Văn phòng Cơ quan Cảnh sát điều tra quyết tâm tiếp tục đoàn kết, đổi mới, giữ vững kỷ cương, thượng tôn pháp luật và nâng cao chất lượng tham mưu, hướng dẫn, kiểm tra, điều phối hoạt động điều tra. Với niềm tin, bản lĩnh và trách nhiệm được trao gửi, mỗi cán bộ, chiến sĩ hôm nay nguyện kế thừa xứng đáng truyền thống của thế hệ đi trước, hoàn thành xuất sắc mọi nhiệm vụ mà Đảng, Nhà nước và Nhân dân tin tưởng giao phó.",
+        "75 năm tự hào – vững bước tương lai!"
+    ].join("\n\n"),
+    p45_46: [
+        "Kính thưa các đồng chí!",
+        "Trên hành trình xây dựng lực lượng Công an nhân dân chính quy, tinh nhuệ, hiện đại, phẩm chất người chiến sĩ không chỉ được tôi luyện qua những chiến công đấu tranh với tội phạm mà còn được khẳng định qua từng việc làm cụ thể vì Nhân dân. Hưởng ứng phong trào thi đua “Ba nhất: Kỷ luật nhất – Trung thành nhất – Gần dân nhất”, Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an xác định đây là chuẩn mực định hướng nhận thức, hành động và trách nhiệm của mỗi cán bộ, chiến sĩ.",
+        "Trong đó, kỷ luật nhất là giữ vững nguyên tắc, chấp hành nghiêm điều lệnh, quy trình công tác và đề cao vai trò nêu gương. Trung thành nhất là tuyệt đối trung thành với Đảng, Tổ quốc và Nhân dân, kiên định lý tưởng cách mạng cùng bản lĩnh chính trị. Còn gần dân nhất là gắn bó với cơ sở, lắng nghe, sẻ chia, chủ động bảo vệ quyền, lợi ích hợp pháp và lấy sự bình yên, hạnh phúc của Nhân dân làm mục tiêu phấn đấu.",
+        "Những chuẩn mực ấy được thể hiện trước hết trong công tác xây dựng Đảng và xây dựng đơn vị đoàn kết, vững mạnh – từ việc bầu cử Ban Chấp hành Đảng ủy, phát huy dân chủ đến các buổi đối thoại giữa lãnh đạo đơn vị với đoàn viên, hội viên, tạo môi trường công tác kỷ cương, trách nhiệm. Cùng với đó, phong trào hiến máu nhân đạo tiếp tục lan tỏa nghĩa cử cao đẹp và tinh thần tương thân tương ái với cộng đồng.",
+        "Đặc biệt, tinh thần vì Nhân dân phục vụ còn hiện hữu sinh động qua các hoạt động an sinh xã hội thiết thực: tặng quà, khám bệnh, cấp phát thuốc cho hộ nghèo, hộ cận nghèo và gia đình chính sách; xây dựng nhà Đại đoàn kết, mái ấm nghĩa tình giúp gia đình khó khăn; thăm hỏi, trao gửi yêu thương đến các em học sinh có hoàn cảnh đặc biệt. Mỗi công trình, mỗi phần quà tuy bình dị nhưng đong đầy nghĩa tình, góp phần cải thiện đời sống người dân và vun đắp niềm tin bền chặt với lực lượng Công an.",
+        "Bởi bản lĩnh, nghiệp vụ là sức mạnh đấu tranh với tội phạm, còn sự tin yêu, ủng hộ của Nhân dân chính là nền tảng bền vững nhất. Phát huy truyền thống 75 năm xây dựng, chiến đấu và trưởng thành, mỗi cán bộ, chiến sĩ Văn phòng Cơ quan Cảnh sát điều tra tiếp tục nêu cao tinh thần “Kỷ luật nhất – Trung thành nhất – Gần dân nhất”, dựa vào Nhân dân để công tác và hết lòng phục vụ Nhân dân – lan tỏa hình ảnh người chiến sĩ Công an bản lĩnh, nhân văn, vì nước quên thân, vì dân phục vụ, xứng đáng với niềm tin yêu của Đảng, Nhà nước và Nhân dân!"
+    ].join("\n\n"),
+    p47_48: [
+        "Kính thưa các đồng chí!",
+        "Trên hành trình 75 năm xây dựng, chiến đấu và trưởng thành, truyền thống vẻ vang của Văn phòng Cơ quan Cảnh sát điều tra không chỉ được lưu giữ trong lịch sử mà còn được trao truyền, tiếp nối qua từng thế hệ. Nếu thế hệ đi trước đã bồi đắp truyền thống bằng lòng trung thành, bản lĩnh, trí tuệ và những chiến công thầm lặng, thì thế hệ hôm nay mang trọng trách kế thừa và viết tiếp những trang sử vẻ vang ấy.",
+        "Nhận thức sâu sắc vai trò của lực lượng kế cận, Văn phòng Cơ quan Cảnh sát điều tra chú trọng phối hợp với Học viện Cảnh sát nhân dân nghiên cứu khoa học, trao đổi kinh nghiệm thực tiễn và đổi mới phương pháp đào tạo nghiệp vụ điều tra hình sự. Qua giảng dạy, hướng dẫn nghiên cứu, bảo vệ khóa luận, tọa đàm khoa học và hội thi nghiệp vụ, lý luận được gắn chặt với thực tiễn, trang bị cho học viên chuyên môn vững vàng, tư duy khoa học và bản lĩnh đáp ứng yêu cầu nhiệm vụ sau khi tốt nghiệp.",
+        "Song hành với đào tạo nghiệp vụ là công tác giáo dục chính trị, tư tưởng và truyền thống tại các địa chỉ đỏ, lan tỏa những câu chuyện hy sinh, cống hiến của thế hệ đi trước, khơi dậy niềm tự hào và ý thức trách nhiệm của tuổi trẻ. Cùng với đó, các hoạt động nghiên cứu khoa học, tọa đàm chuyên môn bằng ngoại ngữ và giao lưu học thuật đã mở rộng tư duy độc lập, sáng tạo, nâng cao năng lực hội nhập để cán bộ trẻ tiếp cận tri thức và phương pháp điều tra hiện đại.",
+        "Đặc biệt, các mô hình dân vận khéo kết hợp tuyên truyền pháp luật với phòng, chống tội phạm trên không gian mạng đã đưa kiến thức pháp luật đến gần người dân, nâng cao cảnh giác trước thủ đoạn lừa đảo trực tuyến; đồng thời giúp thế hệ trẻ trải nghiệm thực tiễn, rèn luyện ý thức gần dân, hiểu dân, trọng dân và biết dựa vào Nhân dân để hoàn thành nhiệm vụ.",
+        "Tiếp bước truyền thống không chỉ là niềm tự hào mà còn là trách nhiệm thể hiện qua từng giờ học, công trình nghiên cứu và trải nghiệm thực tiễn. Phát huy truyền thống Anh hùng, Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an quyết tâm tiếp tục chú trọng đào tạo đội ngũ cán bộ trẻ vững bản lĩnh chính trị, trong sáng về đạo đức, tinh thông nghiệp vụ, xây dựng lực lượng chính quy, tinh nhuệ, hiện đại – để ngọn lửa truyền thống 75 năm mãi được gìn giữ, lan tỏa và tỏa sáng trên những chặng đường phía trước!"
+    ].join("\n\n")
+};
+
 // Nội dung biên tập đầy đủ theo sách ảnh và tài liệu thuyết minh gốc
 const customPages = {
     1: {
@@ -318,21 +363,43 @@ const customPages = {
         title: "Đấu tranh với tội phạm ma túy và các đường dây tội phạm xuyên quốc gia",
         subtitle: "Phối hợp INTERPOL, bắt giữ và bàn giao đối tượng truy nã quốc tế, triệt phá đường dây ma túy",
         audioSrc: "./assets/audio/page-36.mp3",
-        transcript: ""
+        transcript: [
+            "Kính thưa các đồng chí!",
+            "Trong đấu tranh phòng, chống tội phạm ma túy và tội phạm xuyên quốc gia, trước phương thức hoạt động ngày càng tinh vi, lực lượng Cảnh sát điều tra không chỉ bắt giữ người trực tiếp phạm tội mà còn kiên quyết truy xét toàn bộ đường dây, làm rõ từng mắt xích và truy tìm kẻ cầm đầu bỏ trốn ra nước ngoài.",
+            "Trên mặt trận hợp tác quốc tế, Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an giữ vai trò đầu mối quan trọng thông qua Văn phòng INTERPOL Việt Nam – đơn vị trực thuộc phụ trách hướng dẫn, đôn đốc phòng, chống tội phạm có yếu tố nước ngoài và kết nối hợp tác trong khuôn khổ INTERPOL, ASEANAPOL cùng cơ quan thực thi pháp luật các nước. Nhờ cơ chế trao đổi thông tin, xác minh và phối hợp đồng bộ này, lực lượng chức năng đã vượt qua rào cản địa lý và khác biệt pháp lý để truy tìm, hỗ trợ bắt giữ, tiếp nhận nhiều đối tượng truy nã, không để tội phạm lợi dụng biên giới trốn tránh pháp luật.",
+            "Song hành với hợp tác quốc tế, lực lượng tại địa phương cũng trực tiếp triệt phá nhiều đường dây, tụ điểm ma túy phức tạp. Tiêu biểu, khoảng 4 giờ sáng ngày 06/12/2017, thực hiện chuyên án 12M-2017, Văn phòng Cơ quan Cảnh sát điều tra Công an tỉnh Hải Dương đã bắt giữ Trương Thị Thạch trên quốc lộ 10, đoạn Quý Cao, huyện Tứ Kỳ khi vận chuyển ma túy từ Thanh Hóa qua Hải Dương về Hải Phòng tiêu thụ; thu giữ 3 bánh heroin, gần 2 ki-lô-gam ma túy đá và 2.000 viên ma túy tổng hợp.",
+            "Cũng tại Hải Dương, từ việc bắt quả tang Trịnh Ngọc Hồi mua bán trái phép chất ma túy, đơn vị đã mở rộng điều tra, làm rõ kẻ đứng sau điều hành là Lý Hoàng Cung. Dù đối tượng chống trả quyết liệt nhằm bỏ trốn, lực lượng Công an vẫn kịp thời bắt giữ và khám xét khẩn cấp nơi ở của Cung, minh chứng rõ nét cho quyết tâm bóc gỡ tận gốc các đường dây tội phạm.",
+            "Từ điều phối hợp tác quốc tế đến trực tiếp phá án tại cơ sở, những chiến công ấy tiếp tục khẳng định vai trò nòng cốt của lực lượng Văn phòng Cơ quan Cảnh sát điều tra trong bảo vệ cuộc sống bình yên của Nhân dân; đồng thời đặt ra yêu cầu không ngừng đổi mới phương thức, nâng cao năng lực nghiệp vụ trước những thách thức mới!"
+        ].join("\n\n")
     },
     37: {
         badge: "Trang sách số 32",
         title: "Đấu tranh với tội phạm trên không gian mạng",
         subtitle: "Triệt phá đường dây cho vay lãi nặng xuyên quốc gia trên 600 tỷ đồng và lừa đảo chiếm đoạt tài sản online",
         audioSrc: "./assets/audio/page-37.mp3",
-        transcript: ""
+        transcript: [
+            "Kính thưa các đồng chí!",
+            "Bước vào thời kỳ chuyển đổi số, không gian mạng đang trở thành địa bàn hoạt động của nhiều loại tội phạm với thủ đoạn ngày càng tinh vi. Từ cho vay lãi nặng trực tuyến, lừa đảo qua mạng đến việc núp bóng doanh nghiệp và ứng dụng công nghệ, nhiều đường dây được vận hành có tổ chức, sử dụng hệ thống tài khoản, nền tảng trung gian để che giấu dấu vết. Thực tiễn đó đòi hỏi lực lượng điều tra vừa phát huy kinh nghiệm truyền thống, vừa làm chủ kỹ năng phân tích dữ liệu điện tử, truy vết dòng tiền và phối hợp liên địa bàn, xuyên quốc gia.",
+            "Tiêu biểu là chuyên án đấu tranh với tổ chức cho vay lãi nặng xuyên quốc gia do Văn phòng Cơ quan Cảnh sát điều tra Công an tỉnh Thanh Hóa phát hiện trong năm 2026. Tổ chức này chịu sự điều hành từ nước ngoài, đặt máy chủ ở nước ngoài và triển khai tại Việt Nam thông qua nhiều doanh nghiệp có tư cách pháp nhân riêng, chia nhau các khâu từ tư vấn, cho vay, xử lý phần mềm đến thu phí và mua bán nợ. Trên nền tảng website Moneyveo.vn và ứng dụng EVO Moneyveo, các đối tượng lách luật bằng cách ghi lãi suất hợp đồng khoảng 18,25% mỗi năm, nhưng buộc khách hàng ký thêm hợp đồng dịch vụ với hàng loạt khoản phí như tư vấn tài chính, xử lý dữ liệu, lưu trữ thông tin và quản lý khoản vay. Cộng dồn lãi và phí thực tế lên tới hơn 1.000% mỗi năm. Riêng hai năm 2025 và 2026, Công ty trách nhiệm hữu hạn Moneyveo Việt Nam đã giải ngân hơn 1.900 tỷ đồng trên cả nước, ước tính thu lợi bất chính khoảng 600 tỷ đồng.",
+            "Ngày 01/12/2026, Ban chuyên án Công an tỉnh Thanh Hóa phối hợp với Công an Thành phố Hồ Chí Minh đồng loạt khám xét cơ sở của công ty tại Thành phố Hồ Chí Minh, bắt giữ, triệu tập hơn 80 đối tượng và thu giữ hơn 80 máy tính cùng nhiều dữ liệu điện tử. Đến ngày 10/12/2026, Cơ quan Cảnh sát điều tra Công an tỉnh Thanh Hóa đã khởi tố vụ án, khởi tố bị can và bắt tạm giam các đối tượng cầm đầu về tội Cho vay lãi nặng trong giao dịch dân sự, đồng thời tiếp tục truy vết dòng tiền và mở rộng điều tra.",
+            "Tại Quảng Ninh, Văn phòng Cơ quan Cảnh sát điều tra Công an tỉnh cũng xác lập chuyên án đấu tranh với nhóm đối tượng lừa đảo chiếm đoạt tài sản qua mạng xã hội và ứng dụng nhắn tin. Một mặt, chúng giả danh nhân viên ngân hàng, công ty tài chính, quảng cáo vay vốn giải ngân nhanh, không cần thế chấp để yêu cầu bị hại chuyển trước các loại phí hồ sơ, bảo hiểm hay xác minh tài khoản rồi cắt liên lạc. Mặt khác, chúng dựng chiêu trò “săn sale” thiết bị điện tử giá rẻ trên sàn thương mại điện tử bằng ảnh hàng thật, hóa đơn giả và hội thoại dàn dựng, rồi chiếm đoạt tiền đặt cọc hoặc tiền thanh toán trước của người mua. Ngày 21/05/2026, Cơ quan Cảnh sát điều tra Công an tỉnh Quảng Ninh đã khởi tố bị can và bắt tạm giam Lê Minh Đạt cùng Trình Xuân Đông Thành về tội Lừa đảo chiếm đoạt tài sản.",
+            "Hai chuyên án tại Thanh Hóa và Quảng Ninh cho thấy tội phạm công nghệ cao đang triệt để khai thác độ phủ rộng, tốc độ giao dịch nhanh và tính ẩn danh của môi trường số. Điều này đặt ra yêu cầu lực lượng điều tra phải kịp thời thu thập, bảo quản chứng cứ điện tử, truy vết dòng tiền, làm rõ kẻ điều hành phía sau và phối hợp đồng bộ từ trong nước đến quốc tế.",
+            "Qua đó, hệ lực lượng Văn phòng Cơ quan Cảnh sát điều tra tiếp tục khẳng định vai trò vừa trực tiếp phá án tại cơ sở, vừa tham mưu, hướng dẫn và điều phối nghiệp vụ trong những vụ án phức tạp, phạm vi rộng. Làm chủ công nghệ, nhạy bén thích ứng với phương thức phạm tội mới chính là bản lĩnh của người cán bộ điều tra trong kỷ nguyên số, góp phần bảo vệ vững chắc quyền và lợi ích hợp pháp của Nhà nước, tổ chức và Nhân dân."
+        ].join("\n\n")
     },
     38: {
         badge: "Trang sách số 33",
         title: "Hiệp đồng, phối hợp trong điều tra tội phạm",
         subtitle: "Phối hợp cùng Bộ Quốc phòng, Thanh tra Chính phủ, Viện kiểm sát nhân dân tối cao, Tòa án nhân dân tối cao và các cục nghiệp vụ",
         audioSrc: "./assets/audio/page-38.mp3",
-        transcript: ""
+        transcript: [
+            "Kính thưa các đồng chí!",
+            "Bên cạnh bản lĩnh và trình độ nghiệp vụ của từng đơn vị, yếu tố có ý nghĩa đặc biệt quan trọng quyết định chất lượng công tác điều tra hình sự chính là sự hiệp đồng, phối hợp chặt chẽ giữa Cơ quan Cảnh sát điều tra với các cơ quan, lực lượng chức năng trong và ngoài ngành Công an. Thực tiễn cho thấy, những vụ án nghiêm trọng, phức tạp liên quan đến nhiều địa bàn và nhiều lĩnh vực như kinh tế, tài chính, đất đai hay giám định chuyên môn không thể giải quyết hiệu quả nếu chỉ dựa vào một đơn vị độc lập.",
+            "Trong phối hợp liên ngành, Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an giữ vai trò tham mưu, hướng dẫn và kết nối hoạt động giữa Cơ quan Cảnh sát điều tra với Bộ Quốc phòng, Thanh tra Chính phủ, Tòa án nhân dân tối cao, Viện kiểm sát nhân dân tối cao và các cơ quan tư pháp. Thông qua các quy chế, cơ chế phối hợp, từng cơ quan phát huy đúng chức năng, thẩm quyền: phối hợp với Viện kiểm sát bảo đảm hoạt động tố tụng tuân thủ pháp luật và kịp thời tháo gỡ vướng mắc; phối hợp với Tòa án trong chuyển giao hồ sơ, giải quyết vụ án đúng trình tự; và phối hợp với các cơ quan thanh tra, kiểm toán, quản lý chuyên ngành để xác minh các vấn đề về tài chính, đất đai, tài sản công.",
+            "Bên cạnh đó, sự hiệp đồng giữa các lực lượng nghiệp vụ trong ngành Công an trực tiếp tạo nên sức mạnh hỗ trợ đắc lực cho công tác điều tra. Lực lượng Kỹ thuật hình sự đồng hành từ khâu khám nghiệm hiện trường, thu thập dấu vết, vật chứng đến giám định sinh học, vân tay, cơ học và tài liệu, giúp xác định phương thức gây án và kiểm chứng lời khai. Lực lượng Cảnh sát giao thông hỗ trợ xác minh phương tiện, người điều khiển và hành trình di chuyển trong các vụ tai nạn giao thông, vận chuyển hàng cấm hay ma túy. Đồng thời, tùy tính chất vụ án, cơ quan điều tra còn phối hợp chặt chẽ với các lực lượng nghiệp vụ khác trong công tác trinh sát, truy tìm tang vật, truy xét dòng tiền và giám định dữ liệu điện tử. Khi thế mạnh chuyên môn của từng lực lượng được kết nối đồng bộ, cơ quan điều tra sẽ có cái nhìn toàn diện và hạn chế tối đa khoảng trống trong đánh giá chứng cứ.",
+            "Kính thưa các đồng chí!",
+            "Sự phối hợp nhịp nhàng ấy không chỉ rút ngắn thời gian xác minh và nâng cao chất lượng chứng cứ, mà quan trọng hơn là bảo đảm nguyên tắc thượng tôn pháp luật – xử lý đúng người, đúng tội, đúng pháp luật, không bỏ lọt tội phạm và không làm oan người vô tội. Với vai trò đầu mối tham mưu, hướng dẫn, điều hòa và kết nối thường xuyên cho toàn hệ lực lượng, Văn phòng Cơ quan Cảnh sát điều tra tiếp tục củng cố nền tảng hiệp đồng vững chắc, hướng tới mục tiêu bảo vệ công lý, giữ vững an ninh, trật tự và quyền, lợi ích hợp pháp của Nhà nước, tổ chức và Nhân dân trong tình hình mới!"
+        ].join("\n\n")
     },
     39: {
         badge: "Chương 4",
@@ -345,56 +412,62 @@ const customPages = {
         title: "Bảng vàng thi đua",
         subtitle: "Danh hiệu Anh hùng LLVTND (2026), Huân chương Hồ Chí Minh (2026), Cờ thi đua của Chính phủ (Audio chung trang 34, 35, 36)",
         audioSrc: "./assets/audio/page-40.mp3",
-        transcript: ""
+        transcript: sharedTranscripts.p34_36
     },
     41: {
         badge: "Trang sách số 35",
         title: "Bảng vàng thi đua (tiếp)",
         subtitle: "Lễ kỷ niệm 65 năm Ngày truyền thống lực lượng Văn phòng Cơ quan Cảnh sát điều tra (2016) (Audio chung trang 34, 35, 36)",
         audioSrc: "./assets/audio/page-40.mp3",
-        transcript: ""
+        transcript: sharedTranscripts.p34_36
     },
     42: {
         badge: "Trang sách số 36",
         title: "Bảng vàng thi đua (tiếp)",
         subtitle: "Cờ thi đua của Chính phủ (2021) và Huân chương Chiến công hạng Nhất tặng Phòng 3 (2025) (Audio chung trang 34, 35, 36)",
         audioSrc: "./assets/audio/page-40.mp3",
-        transcript: ""
+        transcript: sharedTranscripts.p34_36
     },
     43: {
         badge: "Trang sách số 37",
         title: "Lễ khánh thành trụ sở mới",
         subtitle: "Lễ cắt nóc (02/2025) và Lễ khánh thành, gắn biển Trụ sở Cơ quan Cảnh sát điều tra Bộ Công an",
         audioSrc: "./assets/audio/page-43.mp3",
-        transcript: ""
+        transcript: [
+            "Kính thưa các đồng chí!",
+            "Khép lại hành trình nhìn lại 75 năm xây dựng, chiến đấu và trưởng thành, xin kính mời các đồng chí hướng tới một dấu mốc có ý nghĩa đặc biệt trong tiến trình phát triển của lực lượng, đó là công trình Trụ sở Cơ quan Cảnh sát điều tra Bộ Công an. Đây không chỉ là công trình hiện đại về quy mô, kiến trúc mà còn thể hiện sự quan tâm sâu sắc của Đảng ủy Công an Trung ương và lãnh đạo Bộ Công an trong chiến lược xây dựng lực lượng Công an nhân dân chính quy, tinh nhuệ, hiện đại, đáp ứng yêu cầu bảo đảm an ninh, trật tự trong tình hình mới.",
+            "Được khởi công ngày 16/08/2024 tại xã Tam Hưng, thành phố Hà Nội trên tổng diện tích 10,3 héc-ta, dự án được quy hoạch đồng bộ với nhiều hạng mục quan trọng gồm tòa nhà văn phòng, Trung tâm kiểm định môi trường, khu doanh trại, nhà ăn, khu trực ban tiếp dân cùng hệ thống hạ tầng kỹ thuật và các công trình phụ trợ. Với tinh thần thi công khẩn trương, khoa học và quyết liệt, sau gần 12 tháng, công trình đã hoàn thành 100% khối lượng theo thiết kế, vượt tiến độ 242 ngày so với kế hoạch, bảo đảm các yêu cầu về chất lượng, kỹ thuật, mỹ thuật và an toàn.",
+            "Ngày 09/08/2025, Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an long trọng tổ chức Lễ khánh thành và gắn biển công trình. Tham dự buổi lễ có đồng chí Nguyễn Duy Ngọc, khi đó là Ủy viên Bộ Chính trị, Bí thư Trung ương Đảng, Chủ nhiệm Ủy ban Kiểm tra Trung ương; các đồng chí Thứ trưởng Bộ Công an cùng đại diện lãnh đạo các đơn vị, địa phương. Tại buổi lễ, các đại biểu đã thực hiện nghi thức cắt băng khánh thành, gắn biển công trình, tham quan các hạng mục và trồng cây lưu niệm trong khuôn viên trụ sở.",
+            "Giá trị lâu dài của công trình nằm ở tầm nhìn quy hoạch đồng bộ, tạo dựng môi trường làm việc tập trung, chuyên nghiệp, phục vụ hiệu quả công tác tiếp dân, giải quyết vụ án, ứng dụng khoa học, công nghệ, chuyển đổi số và hiện đại hóa phương thức chỉ huy, điều hành, hiệp đồng giữa các đơn vị. Tuy nhiên, giá trị lớn nhất của một trụ sở hiện đại vẫn được khẳng định bằng chất lượng công tác và sự trưởng thành của đội ngũ cán bộ, chiến sĩ. Từ nền tảng cơ sở vật chất mới, mỗi cán bộ, chiến sĩ càng nêu cao trách nhiệm đổi mới tư duy, làm chủ công nghệ, giữ vững kỷ luật, kỷ cương và phát huy tinh thần đoàn kết, tận tụy, quyết tâm tiếp tục rèn luyện phẩm chất người Công an cách mạng, hoàn thành xuất sắc mọi nhiệm vụ mà Đảng, Nhà nước và Nhân dân tin tưởng giao phó."
+        ].join("\n\n")
     },
     44: {
         badge: "Trang sách số 38",
         title: "Hội nhập quốc tế — Hội nghị INTERPOL Việt Nam – Hàn Quốc",
         subtitle: "Hội nghị INTERPOL song phương Việt Nam – Hàn Quốc lần thứ 8 tại Hà Nội (Audio chung trang 38 & 39)",
         audioSrc: "./assets/audio/page-44.mp3",
-        transcript: ""
+        transcript: sharedTranscripts.p38_39
     },
     45: {
         badge: "Trang sách số 39",
         title: "Hội nhập quốc tế — Hợp tác ASEANPOL & INTERPOL",
         subtitle: "Tập huấn Sĩ quan Cảnh sát cấp cao ASEAN, Hội nghị ASEANPOL và bàn giao đối tượng truy nã quốc tế (Audio chung trang 38 & 39)",
         audioSrc: "./assets/audio/page-44.mp3",
-        transcript: ""
+        transcript: sharedTranscripts.p38_39
     },
     46: {
         badge: "Trang sách số 40",
         title: "Dấu ấn 75 năm",
         subtitle: "Lễ kỷ niệm 75 năm Ngày truyền thống lực lượng Văn phòng Cơ quan Cảnh sát điều tra, Bộ Công an (Audio chung trang 40 & 41)",
         audioSrc: "./assets/audio/page-46.mp3",
-        transcript: ""
+        transcript: sharedTranscripts.p40_41
     },
     47: {
         badge: "Trang sách số 41",
         title: "Dấu ấn 75 năm (tiếp)",
         subtitle: "Phát biểu chỉ đạo của Tổng Bí thư, Chủ tịch nước Tô Lâm và Lễ trao danh hiệu Anh hùng LLVTND (Audio chung trang 40 & 41)",
         audioSrc: "./assets/audio/page-46.mp3",
-        transcript: ""
+        transcript: sharedTranscripts.p40_41
     },
     48: {
         badge: "Chương 5",
@@ -407,49 +480,69 @@ const customPages = {
         title: "Vững vàng từ truyền thống",
         subtitle: "Sáu điều Chủ tịch Hồ Chí Minh dạy Công an nhân dân và lời căn dặn đối với lực lượng",
         audioSrc: "./assets/audio/page-49.mp3",
-        transcript: ""
+        transcript: [
+            "Kính thưa các đồng chí!",
+            "Trên hành trình 75 năm xây dựng, chiến đấu và trưởng thành, điểm tựa tinh thần luôn được các thế hệ cán bộ, chiến sĩ Văn phòng Cơ quan Cảnh sát điều tra gìn giữ, phát huy chính là truyền thống vẻ vang của lực lượng Công an nhân dân, được soi đường bởi tư tưởng, đạo đức, phong cách Hồ Chí Minh – đặc biệt là Sáu điều Bác Hồ kính yêu căn dặn.",
+            "Ngày 11/03/1948, trong thư gửi đồng chí Hoàng Mai, Giám đốc Công an Khu 12, Chủ tịch Hồ Chí Minh đã nêu Sáu điều về “Tư cách người Công an cách mệnh”: đối với tự mình phải cần, kiệm, liêm, chính; đối với đồng sự phải thân ái giúp đỡ; đối với Chính phủ phải tuyệt đối trung thành; đối với Nhân dân phải kính trọng, lễ phép; đối với công việc phải tận tụy; đối với địch phải cương quyết, khôn khéo. Trải qua mọi thời kỳ cách mạng, những lời dạy giản dị mà sâu sắc ấy luôn là chuẩn mực để mỗi cán bộ, chiến sĩ tự soi, tự sửa và không ngừng rèn luyện.",
+            "Đối với lực lượng Văn phòng Cơ quan Cảnh sát điều tra, học tập và thực hiện Sáu điều Bác Hồ dạy không chỉ là tu dưỡng đạo đức mà phải được thể hiện cụ thể trong từng nhiệm vụ chuyên môn. Đó là lòng trung thành tuyệt đối với Đảng, Tổ quốc và Nhân dân; là tinh thần tận tụy, khách quan, thận trọng, chính xác trong tham mưu, hướng dẫn, kiểm tra và điều phối hoạt động điều tra; là sự kiên quyết, khôn khéo trong đấu tranh phòng, chống tội phạm và ý thức nghiêm túc chấp hành pháp luật. Bởi mỗi hoạt động nghiệp vụ đều gắn trực tiếp với yêu cầu thực thi pháp luật nghiêm minh và bảo vệ quyền, lợi ích hợp pháp của tổ chức, cá nhân.",
+            "75 năm đã qua, dù bối cảnh đất nước đổi mới và phương thức phạm tội ngày càng tinh vi, phức tạp, lời dạy của Bác vẫn vẹn nguyên giá trị soi đường. Vững vàng từ truyền thống để kiên định trước thử thách, lấy lời dạy của Bác làm nền tảng tu dưỡng và lấy niềm tin của Nhân dân làm mục tiêu phấn đấu – đó chính là cội nguồn sức mạnh để lực lượng Văn phòng Cơ quan Cảnh sát điều tra tiếp tục xây dựng đội ngũ trong sạch, vững mạnh, chính quy, tinh nhuệ, hiện đại, xứng đáng với niềm tin yêu của Đảng, Nhà nước và Nhân dân!"
+        ].join("\n\n")
     },
     50: {
         badge: "Trang sách số 43",
         title: "Bứt phá bằng trí tuệ",
         subtitle: "Ứng dụng phần mềm điều tra hình sự hiện đại, phòng thí nghiệm và hợp tác quốc tế INTERPOL, ASEANPOL",
         audioSrc: "./assets/audio/page-50.mp3",
-        transcript: ""
+        transcript: [
+            "Kính thưa các đồng chí!",
+            "Kế thừa truyền thống vẻ vang qua 75 năm xây dựng, chiến đấu và trưởng thành, Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an luôn xác định: muốn đáp ứng yêu cầu trong tình hình mới, phải không ngừng đổi mới tư duy, phát huy trí tuệ và làm chủ khoa học, công nghệ. Trong bối cảnh chuyển đổi số sâu rộng và cuộc Cách mạng công nghiệp lần thứ tư, khi tội phạm ngày càng lợi dụng không gian mạng để gây án và che giấu dấu vết, mỗi cán bộ điều tra không chỉ cần bản lĩnh chính trị, kinh nghiệm thực tiễn mà còn phải có tư duy khoa học cùng năng lực ứng dụng công nghệ hiện đại.",
+            "Nhận thức rõ yêu cầu đó, Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an đã chủ động nghiên cứu, ứng dụng công nghệ thông tin nhằm chuẩn hóa quy trình, kết nối dữ liệu và đổi mới phương thức chỉ đạo, hướng dẫn, kiểm tra, điều phối trong toàn lực lượng. Dấu ấn tiêu biểu là việc triển khai phần mềm Điều tra hình sự gắn với tập huấn tại Công an các đơn vị, địa phương, trong đó có hoạt động hướng dẫn trực tiếp cho lực lượng Công an cấp xã tại tỉnh Lào Cai. Bước đi thiết thực này đã đưa công nghệ số đến gần thực tiễn cơ sở, bảo đảm sự thống nhất trong quản lý và phối hợp điều tra từ cấp cơ sở đến cấp Bộ.",
+            "Không chỉ đổi mới công tác quản lý, các phần mềm chuyên dụng, phương tiện kỹ thuật hiện đại và phương pháp phân tích dữ liệu còn hỗ trợ đắc lực cho việc thu thập, đánh giá chứng cứ điện tử và dữ liệu số, nâng cao tính khách quan, chính xác trong điều tra. Bên cạnh đó, thông qua hợp tác quốc tế, hội nghị và hội thảo chuyên môn, lực lượng chủ động tiếp thu thành tựu khoa học tiên tiến của thế giới để ứng phó hiệu quả với tội phạm công nghệ cao và tội phạm xuyên quốc gia.",
+            "Tuy nhiên, công nghệ chỉ thực sự phát huy hiệu quả khi được vận hành bởi những con người có tri thức, bản lĩnh và trách nhiệm. Vì vậy, cùng với đầu tư kỹ thuật, đơn vị luôn chú trọng đào tạo kỹ năng công nghệ thông tin và phân tích dữ liệu, để mỗi cán bộ, chiến sĩ vận dụng công nghệ một cách khoa học, an toàn, đúng pháp luật.",
+            "Bứt phá bằng trí tuệ, đổi mới bằng khoa học, công nghệ trên nền tảng truyền thống 75 năm là con đường tất yếu để xây dựng lực lượng Văn phòng Cơ quan Cảnh sát điều tra chính quy, tinh nhuệ, hiện đại – quyết tâm vững bước vào tương lai, bảo vệ Đảng, Nhà nước, giữ vững an ninh, trật tự và cuộc sống bình yên, hạnh phúc của Nhân dân!"
+        ].join("\n\n")
     },
     51: {
         badge: "Trang sách số 44",
         title: "Nòng cốt xây dựng xã hội không tội phạm",
         subtitle: "Bám dân, bám cơ sở, mô hình camera an ninh cộng đồng và tuyên truyền pháp luật tại trường học",
         audioSrc: "./assets/audio/page-51.mp3",
-        transcript: ""
+        transcript: [
+            "Kính thưa các đồng chí!",
+            "Trong sự nghiệp bảo vệ an ninh, trật tự, mục tiêu cao nhất không chỉ là điều tra, xử lý nghiêm minh hành vi vi phạm pháp luật, mà quan trọng hơn là chủ động phòng ngừa từ sớm, từ xa, từng bước loại trừ nguyên nhân, điều kiện phát sinh tội phạm, giữ gìn cuộc sống bình yên cho Nhân dân.",
+            "Quán triệt chỉ đạo của đồng chí Tô Lâm, Tổng Bí thư, Chủ tịch nước tại Lễ kỷ niệm 75 năm Ngày truyền thống, lực lượng Cảnh sát điều tra đi đầu trong cả đấu tranh lẫn phòng ngừa xã hội. Trên cơ sở nắm chắc tình hình, dự báo nguy cơ và làm rõ nguyên nhân phát sinh tội phạm, lực lượng kịp thời tham mưu cấp ủy, chính quyền phối hợp các ban, ngành, đoàn thể triển khai giải pháp căn cơ, sát từng địa bàn, đối tượng.",
+            "Tại cơ sở, công tác phòng ngừa được cụ thể hóa bằng những hoạt động gần dân, sát dân: bám địa bàn tuyên truyền, vận động Nhân dân nâng cao cảnh giác, tố giác tội phạm; phát huy mô hình camera an ninh cộng đồng; đồng thời phối hợp nhà trường phổ biến pháp luật, trang bị kỹ năng phòng tránh vi phạm cho thế hệ trẻ.",
+            "Đối với Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an, phòng ngừa là nhiệm vụ chiến lược, lâu dài. Thực hiện chức năng tham mưu, hướng dẫn, kiểm tra và điều phối, đơn vị chú trọng tổng kết thực tiễn, nhận diện những sơ hở trong quản lý nhà nước và bất cập về cơ chế, chính sách để kiến nghị khắc phục. Đặc biệt, kết quả điều tra mỗi vụ án không chỉ làm rõ sự thật, xử lý đúng người, đúng tội, mà còn chuyển hóa thành bài học thực tiễn để cảnh báo nguy cơ, ngăn chặn vi phạm tương tự một cách hệ thống, bền vững.",
+            "Thành công của công tác Công an không chỉ đo bằng số vụ án được khám phá, mà còn ở những nguy cơ được ngăn chặn kịp thời và những địa bàn, cuộc sống được giữ vững bình yên. Chủ động phòng ngừa, kiên quyết đấu tranh bảo vệ công lý, lấy hạnh phúc của Nhân dân làm mục tiêu cao nhất – Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an tiếp tục phát huy vai trò tham mưu, điều phối, góp phần xây dựng xã hội an toàn, kỷ cương, lành mạnh, xứng đáng với truyền thống 75 năm vẻ vang!"
+        ].join("\n\n")
     },
     52: {
         badge: "Trang sách số 45",
         title: "Kỷ luật nhất – Trung thành nhất – Gần dân nhất",
         subtitle: "Công tác Đảng, đối thoại đoàn viên, hiến máu nhân đạo và bàn giao nhà Đại đoàn kết (Audio chung trang 45 & 46)",
         audioSrc: "./assets/audio/page-52.mp3",
-        transcript: ""
+        transcript: sharedTranscripts.p45_46
     },
     53: {
         badge: "Trang sách số 46",
         title: "Kỷ luật nhất – Trung thành nhất – Gần dân nhất (tiếp)",
         subtitle: "Hoạt động an sinh xã hội, khám chữa bệnh tại Hà Nam và khánh thành mái ấm, thăm học sinh tại Cà Mau (Audio chung trang 45 & 46)",
         audioSrc: "./assets/audio/page-52.mp3",
-        transcript: ""
+        transcript: sharedTranscripts.p45_46
     },
     54: {
         badge: "Trang sách số 47",
         title: "Tiếp bước tương lai",
         subtitle: "Lễ ra mắt mô hình dân vận khéo và khóa luận tốt nghiệp chuyên ngành Điều tra tội phạm về trật tự xã hội (Audio chung trang 47 & 48)",
         audioSrc: "./assets/audio/page-54.mp3",
-        transcript: ""
+        transcript: sharedTranscripts.p47_48
     },
     55: {
         badge: "Trang sách số 48",
         title: "Tiếp bước tương lai (tiếp)",
         subtitle: "Cuộc thi Olympic Điều tra hình sự, tọa đàm khoa học quốc tế và sinh hoạt chính trị của sinh viên Cảnh sát (Audio chung trang 47 & 48)",
         audioSrc: "./assets/audio/page-54.mp3",
-        transcript: ""
+        transcript: sharedTranscripts.p47_48
     },
     56: {
         badge: "Trang bìa sau",
