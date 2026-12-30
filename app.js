@@ -440,7 +440,7 @@
         el.pageBadgeText.textContent = page.badge || `Trang trưng bày số ${padded}`;
         el.pageTitle.textContent = page.title;
         el.pageSubtitle.textContent = page.subtitle;
-        document.title = `Trang ${padded}/56 — ${page.title} | Triển lãm 75 năm VP CQCSĐT`;
+        document.title = `Trang ${padded}/${TOTAL_PAGES} — ${page.title} | Triển lãm 75 năm VP CQCSĐT`;
 
         // Nav Buttons Disabled State
         const atStart = target <= 1;
@@ -856,7 +856,7 @@
         if (!autoNext) return;
         const nextPage = findNextAutoPage(currentPageNumber);
         if (!nextPage) {
-            el.speakingStatus.textContent = 'Đã hoàn thành toàn bộ 56 trang!';
+            el.speakingStatus.textContent = `Đã hoàn thành toàn bộ ${TOTAL_PAGES} trang & tranh!`;
             return;
         }
         el.speakingStatus.textContent = `Tự chuyển sang trang ${pad2(nextPage)}...`;
@@ -910,16 +910,19 @@
                 const padded = pad2(p.pageNumber);
                 const hasText = Boolean((p.transcript || '').trim());
                 const hasVideo = Boolean(p.youtubeId);
+                const isPoster = p.pageNumber > 56;
                 return `
                     <button type="button" data-page="${p.pageNumber}" class="index-page-card text-left rounded-xl p-2 flex flex-col gap-2 focus:outline-none focus:ring-2 focus:ring-gold-light">
                         <div class="relative w-full aspect-[2000/1414] rounded-lg overflow-hidden bg-police-dark border border-gold-base/30">
-                            <img src="${p.pageImage}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                            <img src="${p.pageImage}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full ${isPoster ? 'object-contain bg-police-dark' : 'object-cover'}" onerror="this.style.display='none'">
                             <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded bg-crimson-base/95 border border-gold-light/70 text-[10px] font-bold text-gold-light shadow">
                                 ${padded}
                             </span>
                             ${hasVideo
                                 ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-red-600/95 border border-white/60 text-[9px] font-bold text-white shadow" title="Có video tư liệu YouTube">VIDEO</span>'
-                                : (hasText ? '<span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-gold-light border border-police-dark shadow" title="Đã có kịch bản thuyết minh"></span>' : '')}
+                                : (isPoster
+                                    ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-gold-base text-police-dark border border-police-dark text-[9px] font-bold shadow" title="Tranh infographic trưng bày">TRANH</span>'
+                                    : (hasText ? '<span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-gold-light border border-police-dark shadow" title="Đã có kịch bản thuyết minh"></span>' : ''))}
                         </div>
                         <div class="px-0.5">
                             <p class="text-[10px] uppercase tracking-wider text-gold-base font-semibold truncate">${escapeHtml(p.badge || `Trang ${padded}`)}</p>

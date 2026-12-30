@@ -650,18 +650,65 @@ const customPages = {
             "75 năm vì sự thật và công lý — truyền thống anh hùng của các thế hệ đi trước sẽ mãi là ngọn lửa soi đường cho thế hệ cán bộ, chiến sĩ hôm nay và mai sau tiếp tục phấn đấu, hoàn thành xuất sắc mọi nhiệm vụ được Đảng, Nhà nước và Nhân dân giao phó.",
             "Xin trân trọng cảm ơn các đồng chí đã lắng nghe và đồng hành cùng triển lãm!"
         ].join("\n\n")
+    },
+    57: {
+        badge: "Tranh trưng bày số 1",
+        title: "75 năm – Dòng chảy tổ chức qua các thời kỳ",
+        subtitle: "Infographic dòng thời gian tổ chức lực lượng Văn phòng Cơ quan Cảnh sát điều tra (31/12/1951 – 31/12/2026)",
+        audioSrc: "./assets/audio/page-57.mp3",
+        transcript: [
+            "Kính thưa các đồng chí!",
+            "Bức tranh đầu tiên đưa chúng ta đi dọc hành trình 75 năm xây dựng, chiến đấu và trưởng thành của lực lượng Văn phòng Cơ quan Cảnh sát điều tra. Dòng chảy xuyên suốt ở trung tâm kết nối các dấu mốc lịch sử qua từng thời kỳ – dù tên gọi và mô hình tổ chức nhiều lần thay đổi theo yêu cầu nhiệm vụ, mạch nguồn truyền thống vẫn luôn được gìn giữ, kế thừa và phát huy.",
+            "Giai đoạn buổi đầu hình thành, từ năm 1951 đến năm 1961, mở ra từ ngày 31/12/1951 khi Bộ Nội vụ, nay là Bộ Công an, quyết nghị thành lập Phòng Chấp pháp thuộc Ty Bảo vệ chính trị, Nha Công an Trung ương và Ban Chấp pháp ở các Liên khu, với nhiệm vụ bắt, hỏi cung đối tượng thuộc các vụ án. Năm 1953, theo Sắc lệnh số 141 của Chủ tịch Hồ Chí Minh, Nha Công an đổi thành Thứ Bộ Công an; Phòng Chấp pháp tách thành Vụ Chấp pháp, sau là Vụ Chấp pháp và Lao cải; từ ngày 27/08/1953 đến ngày 29/08/1953, Thứ Bộ Công an đổi tên thành Bộ Công an. Tiếp đó, ngày 17/02/1955, đơn vị tách thành Phòng Chấp pháp làm nhiệm vụ điều tra và Vụ Lao cải quản lý trại giam. Tháng 4 năm 1957, Phòng Chấp pháp trực thuộc Bộ Công an, được nâng lên thành Vụ Chấp pháp ngày 28/08/1959 và chuyển thành Cục Chấp pháp ngày 29/09/1961, đánh dấu bước phát triển mới về tổ chức và chức năng, nhiệm vụ.",
+            "Bước sang giai đoạn kiện toàn tổ chức và pháp chế hóa hoạt động điều tra, từ năm 1981 đến năm 2004. Năm 1981, thực hiện Nghị định số 250, Cục Chấp pháp tách thành Cục An ninh điều tra xét hỏi và Cục Cảnh sát điều tra xét hỏi, đánh dấu bước chuyên môn hóa. Tiếp đó, hệ thống pháp luật từng bước hoàn thiện với Bộ luật Tố tụng hình sự đầu tiên thông qua ngày 28/06/1988 và Pháp lệnh Tổ chức điều tra hình sự ban hành tháng 4 năm 1989. Ngày 27/03/1992, tổ chức Cục Cảnh sát điều tra được quy định cụ thể, cùng Phòng Cảnh sát điều tra ở cấp tỉnh và Đội Cảnh sát điều tra ở cấp huyện. Đến ngày 20/08/2004, Pháp lệnh Tổ chức điều tra hình sự mới được ban hành. Từ ngày 01/10/2004, Phòng Cảnh sát điều tra đổi tên thành Văn phòng Cơ quan Cảnh sát điều tra và cấp huyện thành lập Đội Điều tra tổng hợp – dấu mốc chính thức ghi nhận tên gọi của lực lượng trong hệ thống tổ chức.",
+            "Giai đoạn hội nhập, đổi mới và tỏa sáng, từ năm 2015 đến năm 2026, bắt đầu với Luật Tổ chức cơ quan điều tra hình sự năm 2015 tiếp tục khẳng định vị trí của đơn vị ở các cấp. Ngày 06/08/2018, thực hiện Nghị định số 01 năm 2018, Văn phòng Cơ quan Cảnh sát điều tra trực thuộc Bộ Công an, đồng thời đảm nhiệm chức năng Văn phòng In-tơ-pôn Việt Nam, mở rộng hợp tác quốc tế phòng, chống tội phạm. Ngày 01/03/2025, đơn vị được kiện toàn theo mô hình hai cấp gồm cấp Bộ và cấp tỉnh, đáp ứng yêu cầu tinh gọn bộ máy trong tình hình mới. Đặc biệt, ngày 05/12/2026, Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an vinh dự được Chủ tịch nước tặng danh hiệu Anh hùng Lực lượng vũ trang nhân dân – tiếp nối bảng vàng thành tích giai đoạn 2015 đến 2025 với 2 Huân chương Quân công, 4 Huân chương Chiến công hạng Nhất, 6 Cờ thi đua của Chính phủ và 10 Cờ thi đua của Bộ Công an.",
+            "Kính thưa các đồng chí!",
+            "Bảy mươi lăm năm đổi mới, kiện toàn và phát triển đã hun đúc nên bản lĩnh, ý chí và niềm tự hào sâu sắc của lực lượng Văn phòng Cơ quan Cảnh sát điều tra. Dòng chảy truyền thống vẻ vang ấy chính là nền tảng vững chắc để các thế hệ cán bộ, chiến sĩ hôm nay và mai sau tiếp tục kế thừa, phát huy và viết tiếp những trang sử tự hào trên chặng đường phía trước!"
+        ].join("\n\n")
+    },
+    58: {
+        badge: "Tranh trưng bày số 2",
+        title: "Bản lĩnh – Chiến công",
+        subtitle: "Bảng vàng phần thưởng cao quý, những con số ấn tượng và các chiến công tiêu biểu của Văn phòng Cơ quan Cảnh sát điều tra",
+        audioSrc: "./assets/audio/page-58.mp3",
+        transcript: [
+            "Kính thưa các đồng chí!",
+            "Dừng chân trước bức tranh thứ hai, chúng ta cùng chiêm ngưỡng bảng vàng những phần thưởng cao quý, những con số ấn tượng và các chiến công tiêu biểu – minh chứng sống động cho bản lĩnh, trí tuệ và tinh thần trách nhiệm của các thế hệ cán bộ, chiến sĩ Văn phòng Cơ quan Cảnh sát điều tra.",
+            "Mở đầu cho hành trình vẻ vang ấy là dấu mốc ngày 31/12/1951, được xác định là Ngày truyền thống của lực lượng theo Quyết định số 3032 ngày 01/10/2009 của Bộ trưởng Bộ Công an. Ghi nhận 75 năm cống hiến bền bỉ, ngày 05/12/2026, Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an vinh dự được Chủ tịch nước tặng danh hiệu Anh hùng Lực lượng vũ trang nhân dân. Tiếp đó, ngày 20/12/2026, tại Lễ kỷ niệm 75 năm Ngày truyền thống tổ chức trọng thể tại Hà Nội dưới sự chủ trì của Đại tướng Lương Tam Quang, Bộ trưởng Bộ Công an, đồng chí Tổng Bí thư, Chủ tịch nước Tô Lâm đã trao tặng lực lượng Huân chương Hồ Chí Minh. Bảng vàng thành tích của đơn vị còn rực rỡ với 6 Huân chương Quân công, 4 Huân chương Chiến công, 6 Cờ thi đua của Chính phủ và 10 Cờ thi đua của Bộ Công an.",
+            "Đằng sau những phần thưởng cao quý là hiệu quả công tác được khẳng định qua những con số biết nói. Trong giai đoạn từ năm 2020 đến năm 2025, lực lượng đã tiếp nhận, phân loại và chuyển giải quyết 5.099 lượt tin báo, tố giác về tội phạm và kiến nghị khởi tố, hoàn thành 97,1% số vụ việc thuộc thẩm quyền. Riêng năm 2025, đơn vị trực tiếp điều tra, giải quyết 25 vụ án với 342 bị can cùng 13 vụ việc, trong đó có 5 vụ án thuộc diện Ban Chỉ đạo Trung ương theo dõi, chỉ đạo.",
+            "Nhìn lại thời kỳ Đổi mới, bản lĩnh kiên quyết của lực lượng được khắc họa rõ nét qua nhiều chuyên án lớn chấn động dư luận, tiêu biểu như chuyên án Năm Cam với 183 bị can, triệt phá băng nhóm tội phạm có tổ chức khét tiếng, hay chuyên án Khánh “trắng” xử lý hơn 40 đối tượng. Không chỉ tấn công quyết liệt với tội phạm, lực lượng còn đề cao tinh thần bảo vệ công lý và khắc phục oan sai, góp phần minh oan cho các ông Huỳnh Văn Nén, Nguyễn Thanh Chấn và Trần Văn Thêm. Trước yêu cầu của tình hình mới, mặt trận đấu tranh tiếp tục được mở rộng sang nhiều loại tội phạm phức tạp, đặc biệt là tội phạm công nghệ cao và tội phạm trong lĩnh vực môi trường.",
+            "Bước sang giai đoạn từ năm 2015 đến năm 2025, lực lượng giữ vững vai trò nòng cốt trong cuộc chiến chống tham nhũng, tội phạm kinh tế với nhiều vụ án đặc biệt nghiêm trọng. Có thể kể đến vụ Phan Văn Anh Vũ gây thiệt hại ngân sách hơn 5.424 tỷ đồng, đã kê biên, phong tỏa hơn 6.250 tỷ đồng; vụ án tại Sabeco liên quan khu đất số 2, 4, 6 Hai Bà Trưng trị giá hơn 3.816 tỷ đồng với 11 bị can; hay vụ FLC thao túng thị trường chứng khoán với 51 bị can. Đáng chú ý, trong vụ Trần Quý Thanh, lực lượng đã tổ chức 15 cuộc họp liên ngành nhằm phân định ranh giới giữa quan hệ dân sự và hành vi phạm tội. Từ thực tiễn điều tra các vụ án liên quan đến Tổng Công ty Nông nghiệp Sài Gòn và nhiều dự án đất đai, đơn vị còn chủ động kiến nghị hoàn thiện quy định pháp luật về giá đất – thể hiện rõ vai trò không chỉ xử lý tội phạm mà còn góp phần hoàn thiện thể chế, phòng ngừa vi phạm từ gốc.",
+            "Trên mặt trận chống hàng giả, năm 2025 ghi dấu nhiều vụ án lớn như vụ kẹo rau củ Kera; vụ TSL, Avitech và Cục An toàn thực phẩm với 100 bị can, liên quan hơn 200.000 phiếu kiểm nghiệm giả; cùng vụ Rance Pharma, Hancofood Group và Herbitech với 29 bị can. Trên trường quốc tế, chuyên án Mattfeuter đã triệt phá đường dây tội phạm xuyên quốc gia chiếm hưởng khoảng 200 triệu đô la Mỹ. Song hành với đó, công tác truy bắt đối tượng truy nã tiếp tục khẳng định tinh thần kiên quyết: không có vùng cấm và không có nơi ẩn náu an toàn cho những kẻ trốn tránh pháp luật.",
+            "Từ những phần thưởng cao quý đến những chiến công thầm lặng, từ cuộc đấu tranh với tội phạm truyền thống đến những mặt trận mới đầy cam go, tất cả đã khắc họa trọn vẹn bản lĩnh, trí tuệ và tinh thần trách nhiệm của các thế hệ cán bộ, chiến sĩ Văn phòng Cơ quan Cảnh sát điều tra!"
+        ].join("\n\n")
+    },
+    59: {
+        badge: "Tranh trưng bày số 3",
+        title: "Chuyển đổi số – Tầm nhìn 2030",
+        subtitle: "Bốn định hướng lớn: Số hóa toàn trình, bộ máy gọn – cơ sở mạnh, xã hội không tội phạm và hiện đại hóa trước năm 2030",
+        audioSrc: "./assets/audio/page-59.mp3",
+        transcript: [
+            "Kính thưa các đồng chí!",
+            "Nếu bức tranh thứ nhất đưa chúng ta trở về với hành trình lịch sử và truyền thống 75 năm vẻ vang, thì bức tranh thứ ba với tông màu xanh công nghệ mở ra tầm nhìn hướng tới tương lai, khái quát bốn định hướng lớn về chuyển đổi số, đổi mới tổ chức và hiện đại hóa lực lượng Văn phòng Cơ quan Cảnh sát điều tra.",
+            "Định hướng đầu tiên là số hóa toàn trình hoạt động điều tra. Theo Quyết định số 422 ngày 10/03/2026 của Thủ tướng Chính phủ phê duyệt Đề án chuyển đổi số trong tố tụng hình sự và thi hành án hình sự, mỗi vụ án hình sự sẽ có một mã hồ sơ điện tử duy nhất, được quản lý xuyên suốt từ điều tra, truy tố, xét xử đến thi hành án. Lộ trình triển khai được xác định rõ ràng theo từng chặng: hết tháng 6 năm 2027 hoàn thành cơ sở dữ liệu tập trung từng ngành và dùng chung; tháng 7 năm 2027 thí điểm, đánh giá, điều chỉnh; hết tháng 9 năm 2027 thí điểm tại đơn vị cấp Cục và một số địa phương; để đến hết tháng 12 năm 2027 chính thức vận hành toàn trình trên phạm vi toàn quốc.",
+            "Song hành với chuyển đổi số là định hướng xây dựng bộ máy gọn, cơ sở mạnh theo phương châm “tỉnh toàn diện, xã vững mạnh, bám cơ sở”. Thực hiện Phương án số 01 ngày 18/02/2025 và Hướng dẫn số 30 ngày 22/06/2025, 8 nhóm nhiệm vụ đã được chuyển lên cấp tỉnh và 3 nhóm nhiệm vụ được chuyển về cấp xã. Đồng thời, đầu mối Văn phòng Cơ quan Cảnh sát điều tra tiếp tục được tinh gọn qua các giai đoạn từ 10 xuống 8 rồi còn 6, tương ứng các mốc năm 2018, 2020 và 2023 – khẳng định bước chuyển mạnh mẽ sang bộ máy tinh gọn, hiệu lực, hiệu quả và tăng cường năng lực cho cơ sở.",
+            "Định hướng thứ ba là mục tiêu đầy nhân văn: hướng tới một xã hội không tội phạm, với lộ trình xây dựng xã không tội phạm vào năm 2027 và tỉnh không tội phạm vào năm 2030. Quán triệt chỉ đạo ngày 20/12/2026 của đồng chí Tổng Bí thư, Chủ tịch nước Tô Lâm về việc sớm xây dựng chiến lược tổng thể, chủ động nhận diện, dự báo tội phạm từ sớm, từ xa, từ cơ sở, lực lượng đang chuyển hướng mạnh mẽ từ tư duy xử lý sang chủ động phòng ngừa và ngăn chặn tội phạm ngay từ gốc.",
+            "Và định hướng thứ tư là quyết tâm hiện đại hóa lực lượng trước năm 2030 theo phương châm cách mạng, chính quy, tinh nhuệ, hiện đại, tập trung vào ba trọng tâm lớn. Một là, làm chủ dữ liệu lớn, nâng cao năng lực điều tra, truy vết dòng tiền và tài sản số. Hai là, chủ động đấu tranh với tội phạm lừa đảo trực tuyến, trong đó tham mưu thành lập Trung tâm phòng, chống tội phạm lừa đảo trực tuyến. Và ba là, đẩy mạnh hợp tác quốc tế, từng bước vươn lên giữ vai trò dẫn dắt trong hợp tác quốc tế về phòng, chống tội phạm.",
+            "Kính thưa các đồng chí!",
+            "Bức tranh khép lại bằng thông điệp: “Phát huy truyền thống – Đổi mới sáng tạo – Vững bước tương lai”. Đó không chỉ là tầm nhìn phát triển, mà còn là quyết tâm sắt son của lực lượng Văn phòng Cơ quan Cảnh sát điều tra trên hành trình tiếp nối truyền thống, đổi mới toàn diện và hoàn thành xuất sắc mọi yêu cầu nhiệm vụ trong tình hình mới!"
+        ].join("\n\n")
     }
 };
 
-// Khởi tạo chuẩn mảng 56 phần tử (pageNumber: 1 -> 56)
-const pagesData = Array.from({ length: 56 }, (_, idx) => {
+// Khởi tạo chuẩn mảng 59 phần tử (56 trang sách ảnh + 3 tranh trưng bày, pageNumber: 1 -> 59)
+const pagesData = Array.from({ length: 59 }, (_, idx) => {
     const pageNumber = idx + 1;
     const padded = pad2(pageNumber);
     const custom = customPages[pageNumber] || {};
 
     return {
         pageNumber,
-        badge: custom.badge || `Trang ${padded} / 56`,
+        badge: custom.badge || `Trang ${padded} / 59`,
         title: custom.title || `Trang trưng bày số ${padded}`,
         subtitle: custom.subtitle || "Đang cập nhật mô tả tư liệu lịch sử — vui lòng bổ sung trong file data/pages.js",
         pageImage: `./assets/pages/page-${padded}.jpg`,

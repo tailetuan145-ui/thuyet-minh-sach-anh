@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Triển lãm Sách ảnh Tương tác 56 trang phục vụ Cuộc thi tìm hiểu truyền thống 75 năm Ngày truyền thống Văn phòng Cơ quan Cảnh sát điều tra.">
+    <meta name="description" content="Triển lãm Sách ảnh Tương tác gồm 56 trang sách ảnh và 3 tranh trưng bày phục vụ Cuộc thi tìm hiểu truyền thống 75 năm Ngày truyền thống Văn phòng Cơ quan Cảnh sát điều tra.">
     <title>Triển lãm Sách ảnh: 75 Năm Ngày Truyền Thống Văn Phòng Cơ Quan Cảnh Sát Điều Tra</title>
 
     <!-- Tailwind CSS -->
@@ -84,7 +84,7 @@
                             75 NĂM NGÀY TRUYỀN THỐNG VĂN PHÒNG CQCSĐT
                         </h1>
                         <p class="hidden sm:block text-[10px] text-gold-light/75 truncate leading-tight">
-                            <span id="progressLabel">Trang 01/56</span> · <span id="progressPercent" class="font-semibold text-gold-light">2%</span>
+                            <span id="progressLabel">Trang 01/59</span> · <span id="progressPercent" class="font-semibold text-gold-light">2%</span>
                         </p>
                     </div>
                 </div>
@@ -93,7 +93,7 @@
                 <div class="flex items-center gap-1.5 shrink-0">
                     <button id="openIndexBtn" type="button" class="flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-full bg-police-base hover:bg-police-light border border-gold-base/45 hover:border-gold-light text-[10px] sm:text-xs font-semibold text-gold-light transition shadow">
                         <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
-                        <span class="hidden sm:inline">Mục lục 56 trang</span>
+                        <span class="hidden sm:inline">Mục lục (59)</span>
                         <span class="sm:hidden">Mục lục</span>
                     </button>
 
@@ -108,7 +108,7 @@
                     </div>
 
                     <span id="pageCounterBadge" class="px-2 sm:px-2.5 py-1 rounded-full bg-crimson-base/90 border border-gold-base/55 text-[10px] sm:text-[11px] font-bold tracking-wider text-gold-light shadow whitespace-nowrap">
-                        TRANG 01 / 56
+                        TRANG 01 / 59
                     </span>
                 </div>
             </div>
@@ -145,7 +145,7 @@
                                 <span id="pageBadgeText">Trang bìa</span>
                             </span>
                             <span id="frameLabel" class="text-[10px] uppercase tracking-wider text-gold-base/85 font-semibold truncate">
-                                Tư liệu 01 / 56
+                                Tư liệu 01 / 59
                             </span>
                         </div>
                         <h2 id="pageTitle" class="font-serif text-sm sm:text-base lg:text-lg font-bold text-parchment-base leading-snug truncate">
@@ -206,7 +206,7 @@
                 <!-- Hidden Mobile Nav References (bottom bar below serves both!) -->
                 <div class="hidden">
                     <button id="prevPageMobile" type="button"></button>
-                    <button id="mobileIndexBtn" type="button"><span id="mobileCounter">01/56</span></button>
+                    <button id="mobileIndexBtn" type="button"><span id="mobileCounter">01/59</span></button>
                     <button id="nextPageMobile" type="button"></button>
                 </div>
 
@@ -348,7 +348,7 @@
                         Lời thuyết minh
                     </h4>
                     <span id="transcriptPageTag" class="text-[10px] px-2 py-0.5 rounded-full bg-police-base border border-gold-base/30 text-gold-light font-medium">
-                        Trang 01 / 56
+                        Trang 01 / 59
                     </span>
                 </div>
 
@@ -373,7 +373,7 @@
                         <span>Trang trước</span>
                     </button>
                     <button id="openIndexBottom" type="button" class="px-2.5 py-1.5 rounded-lg bg-crimson-base/65 hover:bg-crimson-base/95 border border-gold-base/40 text-[11px] font-semibold text-gold-light transition whitespace-nowrap">
-                        Mục lục (56)
+                        Mục lục (59)
                     </button>
                     <button id="nextPageBottom" type="button" class="flex-1 sm:flex-none flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-police-dark hover:bg-police-base border border-gold-base/35 text-[11px] font-semibold text-gold-light transition disabled:opacity-35 disabled:cursor-not-allowed">
                         <span>Trang sau</span>
@@ -393,7 +393,7 @@
                 <div>
                     <h3 id="indexModalTitle" class="font-serif text-lg sm:text-2xl font-bold text-gold-light flex items-center gap-2">
                         <i data-lucide="book-open" class="w-5 h-5 text-gold-base"></i>
-                        Mục lục Sách ảnh (56 trang)
+                        Mục lục Sách ảnh &amp; Tranh trưng bày (56 + 3)
                     </h3>
                     <p class="text-xs text-parchment-dark/75 mt-0.5">Chọn nhanh bất kỳ trang nào hoặc tìm theo số trang / tiêu đề</p>
                 </div>
@@ -408,7 +408,7 @@
                     <input id="indexSearchInput" type="search" placeholder="Tìm theo tiêu đề hoặc số trang (ví dụ: 4, Cách mạng, Lời mở đầu...)" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-police-dark border border-gold-base/40 focus:border-gold-light focus:outline-none focus:ring-1 focus:ring-gold-light text-sm text-parchment-base placeholder:text-parchment-dark/50">
                 </div>
                 <div class="flex items-center justify-between text-[11px] text-parchment-dark/70 mt-2">
-                    <span id="indexResultCount">Hiển thị 56 / 56 trang</span>
+                    <span id="indexResultCount">Hiển thị 59 / 59 mục</span>
                     <span class="hidden sm:inline">Nhấn phím <kbd class="kbd-hint">Esc</kbd> để đóng</span>
                 </div>
             </div>
@@ -449,7 +449,7 @@
     </div>
 
     <!-- Scripts -->
-    <script src="./data/pages.js?v=20261230c"></script>
-    <script src="./app.js?v=20261230c"></script>
+    <script src="./data/pages.js?v=20261230d"></script>
+    <script src="./app.js?v=20261230d"></script>
 </body>
 </html>
