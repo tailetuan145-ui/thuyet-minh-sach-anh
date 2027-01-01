@@ -1218,6 +1218,7 @@
     }
 
     function startBgmPlayback() {
+        if (window.__SITE_LOCKED__) return;
         const bgm = el.bgmAudio;
         if (!bgm || !bgmEnabled || isCurrentPageYoutube()) return;
         const track = BGM_TRACKS[bgmTrackIndex];
